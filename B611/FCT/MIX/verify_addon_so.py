@@ -207,7 +207,7 @@ def main(argv):
         if e["type"] == 3:
             if expect_init not in e["init_syms"]:
                 issues.append("未导出 %s (实际 %s)" %
-                              (expect_init, ",".join(e["init_syms"]) or "无"))
+                              (expect_init, ",".join(e["init_syms"]) or u"无"))
 
         # 4) 不得链接 libpython
         for nd in e["needed"]:
@@ -227,11 +227,16 @@ def main(argv):
             problems.append("%s: %s" % (rel, "; ".join(issues)))
             log("  %-42s <<< %s" % (rel, "; ".join(issues)))
         else:
+            # 注意 u"" 前缀：e["init_syms"] / e["needed"] 里的元素是
+            # unicode（.decode() 的结果）。在 py2 里，unicode 与字节串
+            # 混用做 % 格式化时，字节串会按 ascii 解码 —— 非 ASCII 的
+            # 字节串（例如中文）会抛 UnicodeDecodeError。
+            # 只有"无动态依赖"这一支会走到中文分支，所以之前一直没暴露。
             log("  %-42s OK   %s | init=%s | %s" % (
                 rel,
                 "%s %s" % (bits, "ARM"),
-                ",".join(e["init_syms"]) or "-",
-                ",".join(e["needed"]) or "静态"))
+                ",".join(e["init_syms"]) or u"-",
+                ",".join(e["needed"]) or u"静态(无动态依赖)"))
 
     log("-" * 78)
     log("")
