@@ -1,6 +1,6 @@
 ++ date -u +%FT%TZ
-+ echo '### generated at 2026-12-23T07:26:29Z  run=51275785535'
-### generated at 2026-12-23T07:26:29Z  run=51275785535
++ echo '### generated at 2026-12-23T07:28:44Z  run=51276203500'
+### generated at 2026-12-23T07:28:44Z  run=51276203500
 + echo
 
 ++ find B611/FCT/MIX/addon -name '*.so'
@@ -299,8 +299,8 @@ GLIBC_2.4
 --- B611/FCT/MIX/addon/driver/module/uel003001.so
 + file B611/FCT/MIX/addon/driver/module/uel003001.so
 B611/FCT/MIX/addon/driver/module/uel003001.so: ELF 32-bit LSB shared object, ARM, EABI5 version 1 (SYSV), dynamically linked, BuildID[sha1]=07551bbfb13f9cf3eca7a2fa79d6c02a232bf05b, not stripped
-+ arm-linux-gnueabihf-readelf -d B611/FCT/MIX/addon/driver/module/uel003001.so
 + grep NEEDED
++ arm-linux-gnueabihf-readelf -d B611/FCT/MIX/addon/driver/module/uel003001.so
 + true
 + arm-linux-gnueabihf-readelf -V B611/FCT/MIX/addon/driver/module/uel003001.so
 + grep -oE 'GLIBC_[0-9.]+'

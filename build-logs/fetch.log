@@ -29,14 +29,13 @@ probe http=200
 + ls -la /home/runner/work/_temp/py2armhf/inc/python2.7
 + head -8
 total 692
-drwxr-xr-x 2 runner runner  4096 Dec 23 07:26 .
-drwxr-xr-x 3 runner runner  4096 Dec 23 07:26 ..
--rw-r--r-- 1 runner runner 21113 Dec 23 07:26 Python-ast.h
--rw-r--r-- 1 runner runner  4375 Dec 23 07:26 Python.h
--rw-r--r-- 1 runner runner 45225 Dec 23 07:26 abstract.h
--rw-r--r-- 1 runner runner  1099 Dec 23 07:26 asdl.h
--rw-r--r-- 1 runner runner   230 Dec 23 07:26 ast.h
-ls: write error: Broken pipe
+drwxr-xr-x 2 runner runner  4096 Dec 23 07:28 .
+drwxr-xr-x 3 runner runner  4096 Dec 23 07:28 ..
+-rw-r--r-- 1 runner runner 21113 Dec 23 07:28 Python-ast.h
+-rw-r--r-- 1 runner runner  4375 Dec 23 07:28 Python.h
+-rw-r--r-- 1 runner runner 45225 Dec 23 07:28 abstract.h
+-rw-r--r-- 1 runner runner  1099 Dec 23 07:28 asdl.h
+-rw-r--r-- 1 runner runner   230 Dec 23 07:28 ast.h
 + echo '>> asserting armhf pyconfig.h'
 >> asserting armhf pyconfig.h
 + grep -E '^#define SIZEOF_VOID_P 4$' /home/runner/work/_temp/py2armhf/inc/python2.7/pyconfig.h
