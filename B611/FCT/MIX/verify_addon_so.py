@@ -31,13 +31,67 @@ BASELINE_MAX_GLIBC = (2, 4)      # 既有 17 个 .so 全部只需 GLIBC_2.4
 FORBIDDEN_NEEDED = ("libpython2.7",)
 
 
+def _to_text(msg):
+    """把消息统一成 unicode 文本。
+
+    py2 里源码中的中文字面量是 utf-8 编码的 str（字节串），
+    直接写进 UTF-8 的 writer 会先按 ascii 解码而失败，
+    所以必须先显式 .decode('utf-8')。
+    py3 里本身就是 str，无需处理。
+    """
+    if isinstance(msg, bytes):
+        return msg.decode("utf-8", "replace")
+    if not isinstance(msg, str):
+        return str(msg)
+    if sys.version_info[0] == 2:
+        # py2 的 str 就是 bytes，上面 isinstance 已覆盖；这里兜底 unicode
+        return msg
+    return msg
+
+
+def _reconfigure_stream(stream):
+    """把标准输出/错误流切到 UTF-8，避免中文日志触发 UnicodeEncodeError。
+
+    GitHub Actions 的 runner 上 python2.7 的 stdout 默认是 ASCII 编码，
+    打印「静态(无动态依赖)」这类中文会直接抛
+        UnicodeEncodeError: 'ascii' codec can't encode characters ...
+    从而让校验步骤以 traceback 失败 —— 校验结果本身其实是好的。
+
+    py3 的 stream 有 .reconfigure；py2 需要用 codecs 包装。
+    返回包装后的流，调用方必须把它写回 sys.stdout / sys.stderr。
+    """
+    if hasattr(stream, "reconfigure"):
+        try:
+            stream.reconfigure(encoding="utf-8", errors="replace")
+            return stream
+        except Exception:
+            pass
+    try:
+        import codecs
+        # 注意：包装后要保留原 stream 的引用，避免被 GC 关闭
+        wrapper = codecs.getwriter("utf-8")(stream, "replace")
+        stream._wb_wrapper = wrapper
+        return wrapper
+    except Exception:
+        return stream
+
+
 def log(msg):
-    sys.stdout.write(msg + "\n")
+    msg = _to_text(msg)
+    try:
+        sys.stdout.write(msg + "\n")
+    except UnicodeEncodeError:
+        # 兜底：编码确实不可用时，退化成 ascii 安全的写法
+        sys.stdout.write(msg.encode("ascii", "replace") + "\n")
     sys.stdout.flush()
 
 
 def fail(msg):
-    sys.stderr.write("[FAIL] %s\n" % msg)
+    msg = _to_text(msg)
+    try:
+        sys.stderr.write("[FAIL] %s\n" % msg)
+    except UnicodeEncodeError:
+        sys.stderr.write("[FAIL] %s\n" % msg.encode("ascii", "replace"))
     sys.stderr.flush()
 
 
@@ -143,8 +197,17 @@ def find_sos(root):
 
 
 def main(argv):
+    # 最先做的事：把 stdout/stderr 切到 UTF-8。
+    # 否则在 GitHub Actions（stdout 编码为 ascii）里打印中文会崩，
+    # 让整次 ABI 校验以 traceback 收场。
+    sys.stdout = _reconfigure_stream(sys.stdout)
+    sys.stderr = _reconfigure_stream(sys.stderr)
+
     if len(argv) < 2:
-        sys.stderr.write(__doc__)
+        try:
+            sys.stderr.write(__doc__)
+        except UnicodeEncodeError:
+            sys.stderr.write(__doc__.encode("ascii", "replace"))
         return 2
 
     addon_dir = os.path.abspath(argv[1])

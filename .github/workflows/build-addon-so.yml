@@ -298,6 +298,11 @@ jobs:
       - name: Verify ABI against device baseline
         if: always()
         working-directory: B611/FCT/MIX
+        env:
+          # runner 上 python2.7 的 stdout 默认是 ascii 编码，
+          # 打印中文日志会抛 UnicodeEncodeError 让本步骤失败。
+          # 脚本内部已做 UTF-8 包装，这里再加一层环境变量兜底。
+          PYTHONIOENCODING: utf-8
         run: |
           set -eux
           python2.7 verify_addon_so.py ./origin/addon 2>&1 | tee "$RUNNER_TEMP/verify.log"
