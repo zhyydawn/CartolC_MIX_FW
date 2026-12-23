@@ -24,6 +24,15 @@ import re
 import struct
 import sys
 
+# py2 里 bytes 就是 str；py3 里两者不同。这里统一出「文本类型」与「字节类型」，
+# 供下面的 _to_text 做正确的分支判断。
+if sys.version_info[0] == 2:
+    TEXT_TYPE = unicode          # noqa: F821  (py2 builtin)
+    BYTES_TYPE = str
+else:
+    TEXT_TYPE = str
+    BYTES_TYPE = bytes
+
 # 设备既有产物的 ABI 基线（实测值）
 BASELINE_ARCH = ("32-bit", "ARM")
 BASELINE_HARD_FLOAT = True
@@ -32,21 +41,27 @@ FORBIDDEN_NEEDED = ("libpython2.7",)
 
 
 def _to_text(msg):
-    """把消息统一成 unicode 文本。
+    """把消息统一成 unicode 文本（py2）/ str 文本（py3）。
 
-    py2 里源码中的中文字面量是 utf-8 编码的 str（字节串），
-    直接写进 UTF-8 的 writer 会先按 ascii 解码而失败，
-    所以必须先显式 .decode('utf-8')。
-    py3 里本身就是 str，无需处理。
+    三种输入都要覆盖：
+      1. py2 的 str（= bytes，utf-8 编码的中文字面量）→ 需 .decode('utf-8')
+      2. py2 的 unicode（如 u"静态(无动态依赖)"）→ 原样返回
+      3. py3 的 str → 原样返回
+
+    踩过的坑：早先用 `isinstance(msg, bytes)` 判断，在 py2 下
+    unicode 对象既不是 bytes 也不是 str，落进了 `str(msg)` 分支，
+    而 py2 的 str() 对含中文的 unicode 会按 ascii 编码 —— 于是
+    UnicodeEncodeError 在这里再次抛出。
     """
-    if isinstance(msg, bytes):
+    if isinstance(msg, BYTES_TYPE):
         return msg.decode("utf-8", "replace")
-    if not isinstance(msg, str):
-        return str(msg)
-    if sys.version_info[0] == 2:
-        # py2 的 str 就是 bytes，上面 isinstance 已覆盖；这里兜底 unicode
+    if isinstance(msg, TEXT_TYPE):
         return msg
-    return msg
+    # 其它类型（int / list / None 等）统一转成文本
+    try:
+        return TEXT_TYPE(msg)
+    except UnicodeEncodeError:
+        return TEXT_TYPE(msg, "replace")
 
 
 def _reconfigure_stream(stream):
@@ -205,9 +220,9 @@ def main(argv):
 
     if len(argv) < 2:
         try:
-            sys.stderr.write(__doc__)
+            sys.stderr.write(_to_text(__doc__))
         except UnicodeEncodeError:
-            sys.stderr.write(__doc__.encode("ascii", "replace"))
+            sys.stderr.write(_to_text(__doc__).encode("ascii", "replace"))
         return 2
 
     addon_dir = os.path.abspath(argv[1])
