@@ -1,0 +1,1713 @@
+{
+     "USB_RESET": {
+          "CONNECT":    [[0, 1]], 
+          "DISCONNECT": [[0, 0]]
+     }, 
+     "WP_DC_CAL_TO_ELOAD_CH1": {
+          "CONNECT":    [[1, 1]], 
+          "DISCONNECT": [[1, 0]]
+     }, 
+     "DMM_CH12_N": {
+          "CONNECT":    [[2, 1]], 
+          "DISCONNECT": [[2, 0]]
+     }, 
+     "PULSE_4_MEASURE": {
+          "CONNECT":    [[3, 1]], 
+          "DISCONNECT": [[3, 0]]
+     }, 
+     "WP_VOLTAGE_MEASURE": {
+          "CONNECT":    [[7, 1], [8, 0], [9, 1]], 
+          "DISCONNECT": [[7, 0], [8, 0], [9, 0]]
+     }, 
+     "WP_CURRENT_MEASURE": {
+          "CONNECT":    [[7, 0], [8, 1], [9, 1]], 
+          "DISCONNECT": [[7, 0], [8, 0], [9, 0]]
+     }, 
+     "DMM_VIN1_SEL_TO_BATT_10OHM_VOL": {
+          "CONNECT":    [[250, 1], [251, 0], [252, 0]], 
+          "DISCONNECT": [[250, 0], [251, 0], [252, 0]]
+     }, 
+     "DMM_VIN1_SEL_TO_ADG2128": {
+          "CONNECT":    [[250, 1], [251, 1], [252, 0]], 
+          "DISCONNECT": [[250, 0], [251, 0], [252, 0]]
+     }, 
+     "DMM_VIN1_SEL_TO_WP_VOLTAGE": {
+          "CONNECT":    [[250, 1], [251, 1], [252, 0]], 
+          "DISCONNECT": [[250, 0], [251, 0], [252, 0]]
+     }, 
+     "DMM_VIN1_SEL_TO_WP_CURRENT": {
+          "CONNECT":    [[250, 1], [251, 1], [252, 0]], 
+          "DISCONNECT": [[250, 0], [251, 0], [252, 0]]
+     }, 
+     "DMM_VIN1_SEL_TO_CCSCVS_2_CURR_MEAS": {
+          "CONNECT":    [[250, 1], [251, 0], [252, 1]], 
+          "DISCONNECT": [[250, 0], [251, 0], [252, 0]]
+     }, 
+     "DMM_VIN1_SEL_TO_CCSCVS_2_VOL_MEAS": {
+          "CONNECT":    [[250, 1], [251, 1], [252, 1]], 
+          "DISCONNECT": [[250, 0], [251, 0], [252, 0]]
+     }, 
+     "DMM_VIN2_SEL_TO_CCSCVS_1_OUTPUT": {
+          "CONNECT":    [[253, 1], [254, 0], [255, 0], [3, 0]], 
+          "DISCONNECT": [[253, 0], [254, 0], [255, 0], [3, 0]]
+     }, 
+     "DMM_VIN2_SEL_TO_SMALL_LOAD_CURRENT_MEASURE": {
+          "CONNECT":    [[253, 1], [254, 1], [255, 0], [3, 0]], 
+          "DISCONNECT": [[253, 0], [254, 0], [255, 0], [3, 0]]
+     }, 
+     "DMM_VIN2_SEL_TO_ADG2128": {
+          "CONNECT":    [[253, 1], [254, 1], [255, 0], [3, 0]], 
+          "DISCONNECT": [[253, 0], [254, 0], [255, 0], [3, 0]]
+     }, 
+     "DMM_VIN2_SEL_TO_CCSCVS_1_CURR_MEAS": {
+          "CONNECT":    [[253, 1], [254, 0], [255, 1], [3, 0]], 
+          "DISCONNECT": [[253, 0], [254, 0], [255, 0], [3, 0]]
+     }, 
+     "DMM_VIN2_SEL_TO_CCSCVS_1_VOL_MEAS": {
+          "CONNECT":    [[253, 1], [254, 1], [255, 1], [3, 0]], 
+          "DISCONNECT": [[253, 0], [254, 0], [255, 0], [3, 0]]
+     }, 
+     "WP_OCP_RESET": {
+          "CONNECT":    [[6, 1]], 
+          "DISCONNECT": [[6, 0]]
+     }, 
+     "WP_OVP_RESET": {
+          "CONNECT":    [[5, 1]], 
+          "DISCONNECT": [[5, 0]]
+     }, 
+     "WP_PWM": {
+          "CONNECT":    [[10, 1], [11, 0]], 
+          "DISCONNECT": [[10, 0], [11, 0]]
+     }, 
+     "WP_OUTPUT": {
+          "CONNECT":    [[12, 1]], 
+          "DISCONNECT": [[12, 0]]
+     }, 
+     "CURRENT_SOURCE_ENABLE": {
+          "CONNECT":    [[13, 1]], 
+          "DISCONNECT": [[13, 0]]
+     }, 
+     "PSU_BATT_PATH_TO_PP_VBAT": {
+          "CONNECT":    [[242, 1], [243, 0], [244, 0], [245, 0], [246, 0], [247, 1], [238, 0], [239, 0], [14, 1]], 
+          "DISCONNECT": [[242, 0], [243, 0], [244, 0], [245, 0], [246, 0], [247, 0], [238, 0], [239, 0], [14, 0]]
+     }, 
+     "PSU_BATT_PATH_TO_PP_VBAT_10OHM": {
+          "CONNECT":    [[242, 1], [243, 0], [244, 1], [245, 0], [246, 0], [247, 1], [238, 0], [239, 0], [14, 1]], 
+          "DISCONNECT": [[242, 0], [243, 0], [244, 0], [245, 0], [246, 0], [247, 0], [238, 0], [239, 0], [14, 0]]
+     }, 
+     "PSU_BATT_PATH_CURR_GND_TO_PACK_NEG": {
+          "CONNECT":    [[242, 0], [243, 1], [244, 0], [245, 0], [246, 1], [247, 0], [238, 0], [239, 1], [14, 1]], 
+          "DISCONNECT": [[242, 0], [243, 0], [244, 0], [245, 0], [246, 0], [247, 0], [238, 0], [239, 0], [14, 0]]
+     }, 
+     "PSU_BATT_PATH_CURR_PACK_NEG_TO_GND": {
+          "CONNECT":    [[242, 0], [243, 1], [244, 0], [245, 1], [246, 1], [247, 0], [238, 1], [239, 1], [14, 1]], 
+          "DISCONNECT": [[242, 0], [243, 0], [244, 0], [245, 0], [246, 0], [247, 0], [238, 0], [239, 0], [14, 0]]
+     }, 
+     "CURRENT_SOURCR_TO_NEG_CHARGE": {
+          "CONNECT":    [[15, 0], [16, 1]], 
+          "DISCONNECT": [[15, 0], [16, 0]]
+     }, 
+     "CURRENT_SOURCR_TO_NEG_DISCHARGE": {
+          "CONNECT":    [[15, 1], [16, 1]], 
+          "DISCONNECT": [[15, 0], [16, 0]]
+     }, 
+     "PCM_TRIGGER_PATH_OVP": {
+          "CONNECT":    [[17, 1], [18, 1], [38, 1], [36, 1]], 
+          "DISCONNECT": [[17, 0], [18, 0], [38, 0], [36, 0]]
+     }, 
+     "PCM_TRIGGER_PATH_UVP": {
+          "CONNECT":    [[17, 1], [18, 1], [38, 1], [36, 1]], 
+          "DISCONNECT": [[17, 0], [18, 0], [38, 0], [36, 0]]
+     }, 
+     "PCM_TRIGGER_PATH_OCP": {
+          "CONNECT":    [[17, 1], [18, 0], [38, 1], [36, 1]], 
+          "DISCONNECT": [[17, 0], [18, 0], [38, 0], [36, 0]]
+     }, 
+     "VCHG_POWER_SEL_PSU_VCHG_TO_WP": {
+          "CONNECT":    [[19, 0], [240, 1], [248, 0], [249, 0], [241, 1]], 
+          "DISCONNECT": [[19, 0], [240, 0], [248, 0], [249, 0], [241, 0]]
+     }, 
+     "VCHG_POWER_SEL_PSU_VCHG_TO_VBUS_CONN": {
+          "CONNECT":    [[19, 1], [240, 1], [248, 0], [249, 0], [241, 1]], 
+          "DISCONNECT": [[19, 0], [240, 0], [248, 0], [249, 0], [241, 0]]
+     }, 
+     "VCHG_POWER_SEL_PSU_VBAT_NORMAL_TO_VBUS_CONN": {
+          "CONNECT":    [[19, 1], [240, 0], [248, 1], [249, 0], [241, 0]], 
+          "DISCONNECT": [[19, 0], [240, 0], [248, 0], [249, 0], [241, 0]]
+     }, 
+     "VCHG_POWER_SEL_PSU_VBAT_RVP_TO_VBUS_CONN": {
+          "CONNECT":    [[19, 1], [240, 0], [248, 1], [249, 1], [241, 0]], 
+          "DISCONNECT": [[19, 0], [240, 0], [248, 0], [249, 0], [241, 0]]
+     }, 
+     "ELOAD_RESET": {
+          "CONNECT":    [[21, 1]], 
+          "DISCONNECT": [[21, 0]]
+     }, 
+     "ELOAD_CH1_SEL": {
+          "CONNECT":    [[22, 1], [24, 1], [25, 1]], 
+          "DISCONNECT": [[22, 0], [24, 0], [25, 0]]
+     }, 
+     "ELOAD_CH2_SEL": {
+          "CONNECT":    [[23, 1], [26, 1], [27, 1]], 
+          "DISCONNECT": [[23, 0], [26, 0], [27, 0]]
+     },
+     "MIC_PDM_SEL": {
+          "CONNECT":    [[28, 0]], 
+          "DISCONNECT": [[28, 1]]
+     }, 
+     "SWD_SEL": {
+          "CONNECT":    [[29, 0]], 
+          "DISCONNECT": [[29, 1]]
+     }, 
+     "I2C_ENABLE": {
+          "CONNECT":    [[30, 0]], 
+          "DISCONNECT": [[30, 1]]
+     }, 
+     "UART1_ENABLE": {
+          "CONNECT":    [[31, 0]], 
+          "DISCONNECT": [[31, 1]]
+     }, 
+     "UART1_ENABLE_LEFT": {
+          "CONNECT":    [[282, 0],[297, 1]], 
+          "DISCONNECT": [[282, 0],[297, 0]]
+     },
+     "UART1_ENABLE_RIGHT": {
+          "CONNECT":    [[282, 1],[297, 1]], 
+          "DISCONNECT": [[282, 0],[297, 0]]
+     },
+     "UART0_SEL_MAC_NORMAL_TO_UART0": {
+          "CONNECT":    [[31, 0], [32, 0], [33, 0]], 
+          "DISCONNECT": [[31, 1], [32, 0], [33, 0]]
+     }, 
+     "UART0_SEL_MAC_SINGLE_TO_UART0": {
+          "CONNECT":    [[31, 0], [32, 1], [33, 1]], 
+          "DISCONNECT": [[31, 1], [32, 0], [33, 0]]
+     }, 
+     "CCSCVS_0_OUTPUT_RANGE_SEL_100OHM_RANGE_0P5MA_TO_10MA": {
+          "CONNECT":    [[227, 0], [228, 0]], 
+          "DISCONNECT": [[227, 0], [228, 0]]
+     }, 
+     "CCSCVS_0_OUTPUT_RANGE_SEL_1KOHM_RANGE_0P2MA_TO_2P5MA": {
+          "CONNECT":    [[227, 1], [228, 0]], 
+          "DISCONNECT": [[227, 0], [228, 0]]
+     }, 
+     "CCSCVS_0_OUTPUT_RANGE_SEL_10KOHM_RANGE_2P5UA_TO_250UA": {
+          "CONNECT":    [[227, 0], [228, 1]], 
+          "DISCONNECT": [[227, 0], [228, 0]]
+     }, 
+     "CCSCVS_0_OUTPUT_RANGE_SEL_1MOHM_RANGE_0P25UA_TO_2P5UA": {
+          "CONNECT":    [[227, 1], [228, 1]], 
+          "DISCONNECT": [[227, 0], [228, 0]]
+     }, 
+     "CCSCVS_0_OUTPUT_DIRE_OUTPUT": {
+          "CONNECT":    [[225, 0]], 
+          "DISCONNECT": [[225, 0]]
+     }, 
+     "CCSCVS_0_OUTPUT_DIRE_SINK": {
+          "CONNECT":    [[225, 1]], 
+          "DISCONNECT": [[225, 0]]
+     }, 
+     "CCSCVS_0_CURR_SAMPLING_10KOHM": {
+          "CONNECT":    [[234, 0]], 
+          "DISCONNECT": [[234, 0]]
+     }, 
+     "CCSCVS_0_CURR_SAMPLING_100OHM": {
+          "CONNECT":    [[234, 1]], 
+          "DISCONNECT": [[234, 0]]
+     }, 
+     "CCSCVS_1_OUTPUT_RANGE_SEL_100OHM_RANGE_0P5MA_TO_10MA": {
+          "CONNECT":    [[232, 0]], 
+          "DISCONNECT": [[232, 0]]
+     }, 
+     "CCSCVS_1_OUTPUT_RANGE_SEL_1KOHM_RANGE_0P2MA_TO_2P5MA": {
+          "CONNECT":    [[232, 1]], 
+          "DISCONNECT": [[232, 0]]
+     }, 
+     "CCSCVS_1_OUTPUT_RANGE_SEL_10KOHM_RANGE_2P5UA_TO_250UA": {
+          "CONNECT":    [[232, 0]], 
+          "DISCONNECT": [[232, 0]]
+     }, 
+     "CCSCVS_1_OUTPUT_RANGE_SEL_1MOHM_RANGE_0P25UA_TO_2P5UA": {
+          "CONNECT":    [[232, 1]], 
+          "DISCONNECT": [[232, 0]]
+     }, 
+     "CCSCVS_1_OUTPUT_DIRE_OUTPUT": {
+          "CONNECT":    [[226, 0]], 
+          "DISCONNECT": [[226, 0]]
+     }, 
+     "CCSCVS_1_OUTPUT_DIRE_SINK": {
+          "CONNECT":    [[226, 1]], 
+          "DISCONNECT": [[226, 0]]
+     }, 
+     "CCSCVS_1_CURR_SAMPLING_10KOHM": {
+          "CONNECT":    [[235, 0]], 
+          "DISCONNECT": [[235, 0]]
+     }, 
+     "CCSCVS_1_CURR_SAMPLING_499OHM": {
+          "CONNECT":    [[235, 1]], 
+          "DISCONNECT": [[235, 0]]
+     }, 
+     "CCSCVS_PULL_DOWN": {
+          "CONNECT":    [[231, 1]], 
+          "DISCONNECT": [[231, 0]]
+     }, 
+     "COMM_PORT_SEL_COMM_PORT12_TO_CCSCVS_1_2": {
+          "CONNECT":    [[35, 1], [36, 0], [37, 0], [38, 0]], 
+          "DISCONNECT": [[35, 0], [36, 0], [37, 0], [38, 0]]
+     }, 
+     "COMM_PORT_SEL_COMM_PORT_TO_PULSE": {
+          "CONNECT":    [[35, 0], [36, 0], [37, 1], [38, 0]], 
+          "DISCONNECT": [[35, 0], [36, 0], [37, 0], [38, 0]]
+     }, 
+     "WAVE_MODULE_MEASURE_SEL": {
+          "CONNECT":    [[39, 0]], 
+          "DISCONNECT": [[39, 1]]
+     }, 
+     "SPEAKER_OUT_SEL": {
+          "CONNECT":    [[40, 1]], 
+          "DISCONNECT": [[40, 0]]
+     }, 
+     "CLK_H_MEASURE_PDM_CLK_MEASURE": {
+          "CONNECT":    [[41, 0], [42, 0], [43, 1]], 
+          "DISCONNECT": [[41, 0], [42, 0], [43, 0]]
+     }, 
+     "CLK_H_MEASURE_AMP_CLK_MEASURE": {
+          "CONNECT":    [[41, 0], [42, 1], [43, 0]], 
+          "DISCONNECT": [[41, 0], [42, 0], [43, 0]]
+     }, 
+     "CLK_H_MEASURE_COMM_PORT3_CLK_MEASURE": {
+          "CONNECT":    [[41, 0], [42, 1], [43, 1]], 
+          "DISCONNECT": [[41, 0], [42, 0], [43, 0]]
+     }, 
+     "CLK_H_MEASURE_26M_CLK_MEASURE": {
+          "CONNECT":    [[41, 1], [42, 0], [43, 0]], 
+          "DISCONNECT": [[41, 0], [42, 0], [43, 0]]
+     }, 
+     "CLK_L_MEASURE_PDM_CLK_MEASURE": {
+          "CONNECT":    [[41, 0], [42, 0], [43, 1]], 
+          "DISCONNECT": [[41, 0], [42, 0], [43, 0]]
+     }, 
+     "CLK_L_MEASURE_AMP_OUT_CLK_MEASURE": {
+          "CONNECT":    [[41, 0], [42, 1], [43, 0]], 
+          "DISCONNECT": [[41, 0], [42, 0], [43, 0]]
+     }, 
+     "CLK_L_MEASURE_COMM_PORT3_CLK_MEASURE": {
+          "CONNECT":    [[41, 0], [42, 1], [43, 1]], 
+          "DISCONNECT": [[41, 0], [42, 0], [43, 0]]
+     }, 
+     "CLK_L_MEASURE_26M_CLK_MEASURE": {
+          "CONNECT":    [[41, 1], [42, 0], [43, 0]], 
+          "DISCONNECT": [[41, 0], [42, 0], [43, 0]]
+     }, 
+     "CLK_L_MEASURE_SMA_26M_CLK_MEASURE": {
+          "CONNECT":    [[41, 0], [42, 0], [43, 0]], 
+          "DISCONNECT": [[41, 0], [42, 0], [43, 0]]
+     }, 
+     "BASE_VBUS_OVP_RESET": {
+          "CONNECT":    [[45, 1]], 
+          "DISCONNECT": [[45, 0]]
+     }, 
+     "BASE_VBAT_OVP_RESET": {
+          "CONNECT":    [[44, 1]], 
+          "DISCONNECT": [[44, 0]]
+     }, 
+     "PSU_RESET": {
+          "CONNECT":    [[237, 1]], 
+          "DISCONNECT": [[237, 0]]
+     }, 
+     "DMM_RESET": {
+          "CONNECT":    [[236, 1]], 
+          "DISCONNECT": [[236, 0]]
+     }, 
+     "CAL_SEL_DEV_VBATT_VOLTAGE_CAL": {
+          "CONNECT":    [[46, 1], [47, 1], [48, 0], [49, 0], [50, 0], [51, 0], [52, 1], [53, 0], [54, 0]], 
+          "DISCONNECT": [[46, 0], [47, 0], [48, 0], [49, 0], [50, 0], [51, 0], [52, 0], [53, 0], [54, 0]]
+     }, 
+     "CAL_SEL_DEV_VBATT_CURRENT_CAL": {
+          "CONNECT":    [[46, 1], [47, 1], [48, 0], [49, 0], [50, 0], [51, 0], [52, 1], [53, 0], [54, 0]], 
+          "DISCONNECT": [[46, 0], [47, 0], [48, 0], [49, 0], [50, 0], [51, 0], [52, 0], [53, 0], [54, 0]]
+     }, 
+     "CAL_SEL_DEV_VBUS_VOLTAGE_CAL": {
+          "CONNECT":    [[46, 0], [47, 0], [48, 1], [49, 1], [50, 0], [51, 0], [52, 1], [53, 0], [54, 0]], 
+          "DISCONNECT": [[46, 0], [47, 0], [48, 0], [49, 0], [50, 0], [51, 0], [52, 0], [53, 0], [54, 0]]
+     }, 
+     "CAL_SEL_DEV_VBUS_CURRENT_CAL": {
+          "CONNECT":    [[46, 0], [47, 0], [48, 1], [49, 1], [50, 0], [51, 0], [52, 1], [53, 0], [54, 0]], 
+          "DISCONNECT": [[46, 0], [47, 0], [48, 0], [49, 0], [50, 0], [51, 0], [52, 0], [53, 0], [54, 0]]
+     }, 
+     "CAL_SEL_DEV_DMM_CCS_CVS__VOLTAGE_CAL": {
+          "CONNECT":    [[46, 0], [47, 0], [48, 0], [49, 0], [50, 1], [51, 1], [52, 0], [53, 0], [54, 0]], 
+          "DISCONNECT": [[46, 0], [47, 0], [48, 0], [49, 0], [50, 0], [51, 0], [52, 0], [53, 0], [54, 0]]
+     }, 
+     "CAL_SEL_DEV_CCS_CVS_CURRENT_CAL": {
+          "CONNECT":    [[46, 0], [47, 0], [48, 0], [49, 0], [50, 1], [51, 1], [52, 0], [53, 0], [54, 0]], 
+          "DISCONNECT": [[46, 0], [47, 0], [48, 0], [49, 0], [50, 0], [51, 0], [52, 0], [53, 0], [54, 0]]
+     }, 
+     "CAL_SEL_DEV_CURRENT_SOURCE_VOLTAGE_CAL": {
+          "CONNECT":    [[46, 0], [47, 0], [48, 0], [49, 0], [50, 0], [51, 0], [52, 1], [53, 1], [54, 1]], 
+          "DISCONNECT": [[46, 0], [47, 0], [48, 0], [49, 0], [50, 0], [51, 0], [52, 0], [53, 0], [54, 0]]
+     }, 
+     "CAL_SEL_DEV_CURRENT_SOURCE_CURRENT_CAL": {
+          "CONNECT":    [[46, 0], [47, 0], [48, 0], [49, 0], [50, 0], [51, 0], [52, 1], [53, 1], [54, 1]], 
+          "DISCONNECT": [[46, 0], [47, 0], [48, 0], [49, 0], [50, 0], [51, 0], [52, 0], [53, 0], [54, 0]]
+     }, 
+     "PP5V_DEBUG_POWER_EN": {
+          "CONNECT":    [[256, 1]], 
+          "DISCONNECT": [[256, 0]]
+     }, 
+     "PP5V_DEBUG_POWER_TO_ELOAD_CH1": {
+          "CONNECT":    [[257, 1]], 
+          "DISCONNECT": [[257, 0]]
+     }, 
+     "NTC_SEL_NTC_TO_DCR": {
+          "CONNECT":    [[259, 0], [260, 0], [261, 0]], 
+          "DISCONNECT": [[259, 0], [260, 0], [261, 0]]
+     }, 
+     "NTC_SEL_NTC_TO_22K": {
+          "CONNECT":    [[259, 0], [260, 0], [261, 1]], 
+          "DISCONNECT": [[259, 0], [260, 0], [261, 0]]
+     }, 
+     "NTC_SEL_NTC_TO_10K": {
+          "CONNECT":    [[259, 0], [260, 1], [261, 0]], 
+          "DISCONNECT": [[259, 0], [260, 0], [261, 0]]
+     }, 
+     "NTC_SEL_NTC_TO_4K3": {
+          "CONNECT":    [[259, 0], [260, 1], [261, 1]], 
+          "DISCONNECT": [[259, 0], [260, 0], [261, 0]]
+     }, 
+     "NTC_SEL_NTC_TO_5K6": {
+          "CONNECT":    [[259, 1], [260, 0], [261, 0]], 
+          "DISCONNECT": [[259, 0], [260, 0], [261, 0]]
+     }, 
+     "NTC_SEL_NTC_TO_16K": {
+          "CONNECT":    [[259, 1], [260, 0], [261, 1]], 
+          "DISCONNECT": [[259, 0], [260, 0], [261, 0]]
+     }, 
+     "NTC_SEL_NTC_TO_20K5": {
+          "CONNECT":    [[259, 1], [260, 1], [261, 0]], 
+          "DISCONNECT": [[259, 0], [260, 0], [261, 0]]
+     }, 
+     "NTC_SEL_NTC_TO_30K": {
+          "CONNECT":    [[259, 1], [260, 1], [261, 1]], 
+          "DISCONNECT": [[259, 0], [260, 0], [261, 0]]
+     }, 
+     "CC1_SEL_CC1_TO_22K": {
+          "CONNECT":    [[262, 1], [263, 0]], 
+          "DISCONNECT": [[262, 0], [263, 0]]
+     }, 
+     "CC1_SEL_CC1_TO_10K": {
+          "CONNECT":    [[262, 0], [263, 1]], 
+          "DISCONNECT": [[262, 0], [263, 0]]
+     }, 
+     "CC2_SEL_CC2_TO_22K": {
+          "CONNECT":    [[264, 1], [265, 0]], 
+          "DISCONNECT": [[264, 0], [265, 0]]
+     }, 
+     "CC2_SEL_CC2_TO_10K": {
+          "CONNECT":    [[264, 0], [265, 1]], 
+          "DISCONNECT": [[264, 0], [265, 0]]
+     }, 
+     "MUX_TO_MATRIX_SEL_TO_PP_VBUS_RVP": {
+          "CONNECT":    [[266, 0], [267, 0], [268, 0], [269, 1], [270, 0], [305, 1]],
+          "DISCONNECT": [[266, 0], [267, 0], [268, 0], [269, 0], [270, 0], [305, 0]]
+     }, 
+     "MUX_TO_MATRIX_SEL_TO_TP_IEXT_WP_CH1": {
+          "CONNECT":    [[266, 1], [267, 0], [268, 0], [269, 1], [270, 0], [291, 1], [305, 1]],
+          "DISCONNECT": [[266, 0], [267, 0], [268, 0], [269, 0], [270, 0], [291, 0], [305, 0]]
+     }, 
+     "MUX_TO_MATRIX_SEL_TO_TP_PPVRECT_CH1": {
+          "CONNECT":    [[266, 0], [267, 1], [268, 0], [269, 1], [270, 0], [305, 1]], 
+          "DISCONNECT": [[266, 0], [267, 0], [268, 0], [269, 0], [270, 0], [305, 0]]
+     }, 
+     "MUX_TO_MATRIX_SEL_TO_TP_PPVOUT_WP_SNS_CH1": {
+          "CONNECT":    [[266, 1], [267, 1], [268, 0], [269, 1], [270, 0], [305, 1]], 
+          "DISCONNECT": [[266, 0], [267, 0], [268, 0], [269, 0], [270, 0], [305, 0]]
+     }, 
+     "MUX_TO_MATRIX_SEL_TO_TP_PPDCIN_MUX_OUT_SNS_CH1": {
+          "CONNECT":    [[266, 0], [267, 0], [268, 1], [269, 1], [270, 0], [305, 1]], 
+          "DISCONNECT": [[266, 0], [267, 0], [268, 0], [269, 0], [270, 0], [305, 0]]
+     }, 
+     "MUX_TO_MATRIX_SEL_TO_DCR_AC1_C_CH1": {
+          "CONNECT":    [[266, 1], [267, 0], [268, 1], [269, 1], [270, 1], [305, 1]], 
+          "DISCONNECT": [[266, 0], [267, 0], [268, 0], [269, 0], [270, 0], [305, 0]]
+     }, 
+     "MUX_TO_MATRIX_SEL_TO_DCR_AC2_C_CH1": {
+          "CONNECT":    [[266, 0], [267, 1], [268, 1], [269, 1], [270, 1], [305, 1]], 
+          "DISCONNECT": [[266, 0], [267, 0], [268, 0], [269, 0], [270, 0], [305, 0]]
+     }, 
+     "MUX_TO_MATRIX_SEL_TO_HALF_PP_VBUS_RVP": {
+          "CONNECT":    [[266, 0], [267, 0], [268, 0], [269, 0], [270, 0], [305, 1]], 
+          "DISCONNECT": [[266, 0], [267, 0], [268, 0], [269, 0], [270, 0], [305, 0]]
+     }, 
+     "MUX_TO_MATRIX_SEL_TO_HALF_TP_IEXT_WP_CH1": {
+          "CONNECT":    [[266, 1], [267, 0], [268, 0], [269, 0], [270, 0], [305, 1]], 
+          "DISCONNECT": [[266, 0], [267, 0], [268, 0], [269, 0], [270, 0], [305, 0]]
+     }, 
+     "MUX_TO_MATRIX_SEL_TO_HALF_TP_PPVRECT_CH1": {
+          "CONNECT":    [[266, 0], [267, 1], [268, 0], [269, 0], [270, 0], [305, 1]], 
+          "DISCONNECT": [[266, 0], [267, 0], [268, 0], [269, 0], [270, 0], [305, 0]]
+     }, 
+     "MUX_TO_MATRIX_SEL_TO_HALF_TP_PPVOUT_WP_SNS_CH1": {
+          "CONNECT":    [[266, 1], [267, 1], [268, 0], [269, 0], [270, 0], [305, 1]], 
+          "DISCONNECT": [[266, 0], [267, 0], [268, 0], [269, 0], [270, 0], [305, 0]]
+     }, 
+     "MUX_TO_MATRIX_SEL_TO_HALF_TP_PPDCIN_MUX_OUT_SNS_CH1": {
+          "CONNECT":    [[266, 0], [267, 0], [268, 1], [269, 0], [270, 0], [305, 1]], 
+          "DISCONNECT": [[266, 0], [267, 0], [268, 0], [269, 0], [270, 0], [305, 0]]
+     }, 
+     "MUX_TO_MATRIX_SEL_TO_HALF_DCR_AC1_C_CH1": {
+          "CONNECT":    [[266, 1], [267, 0], [268, 1], [269, 0], [270, 1],[305, 1]], 
+          "DISCONNECT": [[266, 0], [267, 0], [268, 0], [269, 0], [270, 0],[305, 0]]
+     }, 
+     "MUX_TO_MATRIX_SEL_TO_HALF_DCR_AC2_C_CH1": {
+          "CONNECT":    [[266, 0], [267, 1], [268, 1], [269, 0], [270, 1],[305, 1]], 
+          "DISCONNECT": [[266, 0], [267, 0], [268, 0], [269, 0], [270, 0],[305, 0]]
+     }, 
+     "SWD_SEL_SWD_TO_XAVIER": {
+          "CONNECT":    [[272, 1], [273, 0], [274, 0], [275, 1]], 
+          "DISCONNECT": [[272, 0], [273, 0], [274, 0], [275, 0]]
+     }, 
+     "SWD_SEL_USBC_SBU1_CONN_XAVIER": {
+          "CONNECT":    [[272, 0], [273, 1], [274, 1], [275, 1]], 
+          "DISCONNECT": [[272, 0], [273, 0], [274, 0], [275, 0]]
+     }, 
+     "SWD_SEL_SWD_TO_MATRIX": {
+          "CONNECT":    [[272, 0], [273, 0], [274, 0], [275, 1]], 
+          "DISCONNECT": [[272, 0], [273, 0], [274, 0], [275, 0]]
+     }, 
+     "BUD_DET_RET_ADD_2_2UF": {
+          "CONNECT":    [[271, 1]], 
+          "DISCONNECT": [[271, 0]]
+     }, 
+     "UART_SEL_UART_TO_DUT": {
+          "CONNECT":    [[276, 1], [278, 1]], 
+          "DISCONNECT": [[276, 0], [278, 0]]
+     }, 
+     "UART_SEL_UART_TO_MATRIX": {
+          "CONNECT":    [[276, 0], [278, 1]], 
+          "DISCONNECT": [[276, 0], [278, 0]]
+     }, 
+     "I2C_SEL_I2C_TO_DUT": {
+          "CONNECT":    [[277, 1], [278, 1]], 
+          "DISCONNECT": [[277, 0], [278, 0]]
+     }, 
+     "I2C_SEL_I2C_TO_MATRIX": {
+          "CONNECT":    [[277, 0], [278, 1]], 
+          "DISCONNECT": [[277, 0], [278, 0]]
+     }, 
+     "USB_SEL_USB_TO_USB1": {
+          "CONNECT":    [[279, 0], [280, 0], [281, 1]], 
+          "DISCONNECT": [[279, 0], [280, 0], [281, 0]]
+     }, 
+     "USB_SEL_USB_TO_USB2": {
+          "CONNECT":    [[279, 1], [280, 1], [281, 1]], 
+          "DISCONNECT": [[279, 0], [280, 0], [281, 0]]
+     }, 
+     "USB_SEL_UART_TO_USB2": {
+          "CONNECT":    [[279, 0], [280, 1], [281, 1]], 
+          "DISCONNECT": [[279, 0], [280, 0], [281, 0]]
+     }, 
+     "CAP_P_SEL_TO_AC1": {
+          "CONNECT":    [[283, 1], [284, 0]], 
+          "DISCONNECT": [[283, 0], [284, 0]]
+     }, 
+     "CAP_P_SEL_TO_AC2": {
+          "CONNECT":    [[283, 0], [284, 1]], 
+          "DISCONNECT": [[283, 0], [284, 0]]
+     }, 
+     "AC1_TO_AC2": {
+          "CONNECT":    [[303, 1]], 
+          "DISCONNECT": [[303, 0]]
+     }, 
+     "CAP_N_SEL_TO_BOOT1": {
+          "CONNECT":    [[283, 1], [284, 0], [285, 1], [286, 0], [287, 0], [288, 0], [289, 0], [290, 0], [291, 0], [292, 0], [293, 0]], 
+          "DISCONNECT": [[283, 0], [284, 0], [285, 0], [286, 0], [287, 0], [288, 0], [289, 0], [290, 0], [291, 0], [292, 0], [293, 0]]
+     }, 
+     "CAP_N_SEL_TO_BOOT2": {
+          "CONNECT":    [[283, 0], [284, 1],[285, 0], [286, 1], [287, 0], [288, 0], [289, 0], [290, 0], [291, 0], [292, 0], [293, 0]], 
+          "DISCONNECT": [[283, 0], [284, 0],[285, 0], [286, 0], [287, 0], [288, 0], [289, 0], [290, 0], [291, 0], [292, 0], [293, 0]]
+     }, 
+     "CAP_N_SEL_TO_COMB1": {
+          "CONNECT":    [[283, 1], [284, 0],[285, 0], [286, 0], [287, 1], [288, 0], [289, 0], [290, 0], [291, 0], [292, 0], [293, 0]], 
+          "DISCONNECT": [[283, 0], [284, 0],[285, 0], [286, 0], [287, 0], [288, 0], [289, 0], [290, 0], [291, 0], [292, 0], [293, 0]]
+     }, 
+     "CAP_N_SEL_TO_COMB2": {
+          "CONNECT":    [[283, 0], [284, 1],[285, 0], [286, 0], [287, 0], [288, 1], [289, 0], [290, 0], [291, 0], [292, 0], [293, 0]], 
+          "DISCONNECT": [[283, 0], [284, 0],[285, 0], [286, 0], [287, 0], [288, 0], [289, 0], [290, 0], [291, 0], [292, 0], [293, 0]]
+     }, 
+     "CAP_N_SEL_TO_COMA1": {
+          "CONNECT":    [[283, 1], [284, 0],[285, 0], [286, 0], [287, 0], [288, 0], [289, 1], [290, 0], [291, 0], [292, 0], [293, 0]], 
+          "DISCONNECT": [[283, 0], [284, 0],[285, 0], [286, 0], [287, 0], [288, 0], [289, 0], [290, 0], [291, 0], [292, 0], [293, 0]]
+     }, 
+     "CAP_N_SEL_TO_COMA2": {
+          "CONNECT":    [[283, 0], [284, 1],[285, 0], [286, 0], [287, 0], [288, 0], [289, 0], [290, 1], [291, 0], [292, 0], [293, 0]], 
+          "DISCONNECT": [[283, 0], [284, 0],[285, 0], [286, 0], [287, 0], [288, 0], [289, 0], [290, 0], [291, 0], [292, 0], [293, 0]]
+     }, 
+     "CAP_N_SEL_TO_GND": {
+          "CONNECT":    [[283, 1], [284, 0],[285, 0], [286, 0], [287, 0], [288, 0], [289, 0], [290, 0], [291, 1], [292, 0], [293, 0]], 
+          "DISCONNECT": [[283, 0], [284, 0],[285, 0], [286, 0], [287, 0], [288, 0], [289, 0], [290, 0], [291, 0], [292, 0], [293, 0]]
+     }, 
+     "CAP_N_SEL_TO_AC2_C": {
+          "CONNECT":    [[283, 0], [284, 1],[285, 0], [286, 0], [287, 0], [288, 0], [289, 0], [290, 0], [291, 0], [292, 1], [293, 0]], 
+          "DISCONNECT": [[283, 0], [284, 0],[285, 0], [286, 0], [287, 0], [288, 0], [289, 0], [290, 0], [291, 0], [292, 0], [293, 0]]
+     }, 
+     "CAP_N_SEL_TO_AC1_C": {
+          "CONNECT":    [[283, 1], [284, 0],[285, 0], [286, 0], [287, 0], [288, 0], [289, 0], [290, 0], [291, 0], [292, 0], [293, 1]], 
+          "DISCONNECT": [[283, 0], [284, 0],[285, 0], [286, 0], [287, 0], [288, 0], [289, 0], [290, 0], [291, 0], [292, 0], [293, 0]]
+     }, 
+     "WP_SEL": {
+          "CONNECT":    [[294, 1]], 
+          "DISCONNECT": [[294, 0]]
+     }, 
+     "VCHG_POWER_SEL_PSU_CHG_TO_PP_VBUS_CONN": {
+          "CONNECT":    [[296, 0], [298, 1], [299, 0], [319, 0], [258, 0]], 
+          "DISCONNECT": [[296, 0], [298, 0], [299, 0], [319, 0], [258, 0]]
+     }, 
+     "VCHG_POWER_SEL_WIB_POWER_TO_PP_VBUS_CONN": {
+          "CONNECT":    [[296, 1], [298, 0], [299, 1], [319, 0], [258, 0]], 
+          "DISCONNECT": [[296, 0], [298, 0], [299, 0], [319, 0], [258, 0]]
+     }, 
+     "VCHG_POWER_SEL_PSU_CHG_TO_LEFT_BUDDY": {
+          "CONNECT":    [[296, 0], [298, 0], [299, 0], [319, 0], [258, 1]], 
+          "DISCONNECT": [[296, 0], [298, 0], [299, 0], [319, 0], [258, 0]]
+     }, 
+     "VCHG_POWER_SEL_PSU_CHG_TO_RIGHT_BUDDY": {
+          "CONNECT":    [[296, 0], [298, 0], [299, 0], [319, 1], [258, 0]], 
+          "DISCONNECT": [[296, 0], [298, 0], [299, 0], [319, 0], [258, 0]]
+     }, 
+     "PSU_BATT_PATH": {
+          "CONNECT":    [[300, 1], [302, 1]], 
+          "DISCONNECT": [[300, 0], [302, 0]]
+     }, 
+     "FIXTURE_GND_TO_DUT_GND": {
+          "CONNECT":    [[309, 1]], 
+          "DISCONNECT": [[309, 0]]
+     }, 
+     "BUDDY_SEL": {
+          "CONNECT":    [[316, 1]], 
+          "DISCONNECT": [[316, 0]]
+     }, 
+     "BUDDY_POWER_TO_VBAT": {
+          "CONNECT":    [[319, 1],[258, 1]], 
+          "DISCONNECT": [[319, 0],[258, 0]]
+     },  
+     "ELOAD_SEL_PP1V8_TO_ELOAD_CH1": {
+          "CONNECT":    [[310, 1], [311, 0], [312, 0], [313, 0], [314, 1], [315, 0], [316, 1], [317, 0], [318, 0]], 
+          "DISCONNECT": [[310, 0], [311, 0], [312, 0], [313, 0], [314, 0], [315, 0], [316, 0], [317, 0], [318, 0]]
+     }, 
+     "ELOAD_SEL_PP3V3_TO_ELOAD_CH2": {
+          "CONNECT":    [[310, 1], [311, 0], [312, 0], [313, 0], [314, 1], [315, 0], [316, 1], [317, 0], [318, 0]], 
+          "DISCONNECT": [[310, 0], [311, 0], [312, 0], [313, 0], [314, 0], [315, 0], [316, 0], [317, 0], [318, 0]]
+     }, 
+     "ELOAD_SEL_PP_PMID_CHG_TO_ELOAD_CH1": {
+          "CONNECT":    [[310, 0], [311, 1], [312, 0], [313, 0], [314, 1], [315, 0], [316, 0], [317, 0], [318, 0]], 
+          "DISCONNECT": [[310, 0], [311, 0], [312, 0], [313, 0], [314, 0], [315, 0], [316, 0], [317, 0], [318, 0]]
+     }, 
+     "ELOAD_SEL_PP_VBUS_OUT_TO_ELOAD_CH2": {
+          "CONNECT":    [[310, 0], [311, 1], [312, 0], [313, 0], [314, 1], [315, 0], [316, 0], [317, 0], [318, 0]], 
+          "DISCONNECT": [[310, 0], [311, 0], [312, 0], [313, 0], [314, 0], [315, 0], [316, 0], [317, 0], [318, 0]]
+     }, 
+     "ELOAD_SEL_PPVOUT_WP_TO_ELOAD_CH1": {
+          "CONNECT":    [[310, 0], [311, 0], [312, 1], [313, 0], [314, 1], [315, 0], [316, 0], [317, 0], [318, 0]], 
+          "DISCONNECT": [[310, 0], [311, 0], [312, 0], [313, 0], [314, 0], [315, 0], [316, 0], [317, 0], [318, 0]]
+     }, 
+     "ELOAD_SEL_PP5V_BUBO_OUT_TO_ELOAD_CH2": {
+          "CONNECT":    [[310, 0], [311, 0], [312, 1], [313, 0], [314, 1], [315, 0], [316, 0], [317, 0], [318, 0]], 
+          "DISCONNECT": [[310, 0], [311, 0], [312, 0], [313, 0], [314, 0], [315, 0], [316, 0], [317, 0], [318, 0]]
+     }, 
+     "ELOAD_SEL_PPDCIN_MUX_OUT_TO_ELOAD_CH1": {
+          "CONNECT":    [[310, 0], [311, 0], [312, 0], [313, 1], [314, 1], [315, 0], [316, 0], [317, 0], [318, 0]], 
+          "DISCONNECT": [[310, 0], [311, 0], [312, 0], [313, 0], [314, 0], [315, 0], [316, 0], [317, 0], [318, 0]]
+     }, 
+     "ELOAD_SEL_BUD_LEFT_POS_TO_ELOAD_CH1": {
+          "CONNECT":    [[310, 0], [311, 0], [312, 0], [313, 0], [314, 1], [315, 0], [316, 0], [317, 1], [318, 1]], 
+          "DISCONNECT": [[310, 0], [311, 0], [312, 0], [313, 0], [314, 0], [315, 0], [316, 0], [317, 0], [318, 0]]
+     }, 
+     "ELOAD_SEL_BUD_RIGHT_POS_TO_ELOAD_CH2": {
+          "CONNECT":    [[310, 0], [311, 0], [312, 0], [313, 0], [314, 1], [315, 0], [316, 0], [317, 1], [318, 1]], 
+          "DISCONNECT": [[310, 0], [311, 0], [312, 0], [313, 0], [314, 0], [315, 0], [316, 0], [317, 0], [318, 0]]
+     }, 
+     "BUD_LEFT_FRQ_SEL": {
+          "CONNECT":    [[318, 1]], 
+          "DISCONNECT": [[318, 0]]
+     }, 
+     "BUD_RIGHT_FRQ_SEL": {
+          "CONNECT":    [[317, 1]], 
+          "DISCONNECT": [[317, 0]]
+     }, 
+     "WIB_VBAT_OVP_SEL": {
+          "CONNECT":    [[295, 1]], 
+          "DISCONNECT": [[295, 0]]
+     },
+
+     "PP_VBUS_CONN_TO_Y0_CCSCVS_CH1":                  {"CONNECT":[[0, 0, 1]],  "DISCONNECT":[[0, 0, 0]]},
+     "PP_VBUS_CONN_TO_Y1_CCSCVS_CH2":                  {"CONNECT":[[0, 1, 1]],  "DISCONNECT":[[0, 1, 0]]},
+     "PP_VBUS_CONN_TO_Y2_COMM_PORT":                   {"CONNECT":[[0, 2, 1]],  "DISCONNECT":[[0, 2, 0]]},
+     "PP_VBUS_CONN_TO_Y3_VIN_DMM_CH1_P":               {"CONNECT":[[0, 3, 1]],  "DISCONNECT":[[0, 3, 0]]},
+     "PP_VBUS_CONN_TO_Y4_VIN_DMM_CH2_P":               {"CONNECT":[[0, 4, 1]],  "DISCONNECT":[[0, 4, 0]]},
+     "PP_VBUS_CONN_TO_Y5_VIN_DMM_N":                   {"CONNECT":[[0, 5, 1]],  "DISCONNECT":[[0, 5, 0]]},
+     "PP_VBUS_CONN_TO_Y6_PP1V8_LDO":                   {"CONNECT":[[0, 6, 1]],  "DISCONNECT":[[0, 6, 0]]},
+     "PP_VBUS_CONN_TO_Y7_SYS_GND":                     {"CONNECT":[[0, 7, 1]],  "DISCONNECT":[[0, 7, 0]]},
+
+     "PP_VBAT_CON_TO_Y0_CCSCVS_CH1":                   {"CONNECT":[[1, 0, 1]],  "DISCONNECT":[[1, 0, 0]]},
+     "PP_VBAT_CON_TO_Y1_CCSCVS_CH2":                   {"CONNECT":[[1, 1, 1]],  "DISCONNECT":[[1, 1, 0]]},
+     "PP_VBAT_CON_TO_Y2_COMM_PORT":                    {"CONNECT":[[1, 2, 1]],  "DISCONNECT":[[1, 2, 0]]},
+     "PP_VBAT_CON_TO_Y3_VIN_DMM_CH1_P":                {"CONNECT":[[1, 3, 1]],  "DISCONNECT":[[1, 3, 0]]},
+     "PP_VBAT_CON_TO_Y4_VIN_DMM_CH2_P":                {"CONNECT":[[1, 4, 1]],  "DISCONNECT":[[1, 4, 0]]},
+     "PP_VBAT_CON_TO_Y5_VIN_DMM_N":                    {"CONNECT":[[1, 5, 1]],  "DISCONNECT":[[1, 5, 0]]},
+     "PP_VBAT_CON_TO_Y6_PP1V8_LDO":                    {"CONNECT":[[1, 6, 1]],  "DISCONNECT":[[1, 6, 0]]},
+     "PP_VBAT_CON_TO_Y7_SYS_GND":                      {"CONNECT":[[1, 7, 1]],  "DISCONNECT":[[1, 7, 0]]},
+
+     "BAT_NEG_TO_Y0_CCSCVS_CH1":                       {"CONNECT":[[2, 0, 1]],  "DISCONNECT":[[2, 0, 0]]},
+     "BAT_NEG_TO_Y1_CCSCVS_CH2":                       {"CONNECT":[[2, 1, 1]],  "DISCONNECT":[[2, 1, 0]]},
+     "BAT_NEG_TO_Y2_COMM_PORT":                        {"CONNECT":[[2, 2, 1]],  "DISCONNECT":[[2, 2, 0]]},
+     "BAT_NEG_TO_Y3_VIN_DMM_CH1_P":                    {"CONNECT":[[2, 3, 1]],  "DISCONNECT":[[2, 3, 0]]},
+     "BAT_NEG_TO_Y4_VIN_DMM_CH2_P":                    {"CONNECT":[[2, 4, 1]],  "DISCONNECT":[[2, 4, 0]]},
+     "BAT_NEG_TO_Y5_VIN_DMM_N":                        {"CONNECT":[[2, 5, 1]],  "DISCONNECT":[[2, 5, 0]]},
+     "BAT_NEG_TO_Y6_PP1V8_LDO":                        {"CONNECT":[[2, 6, 1]],  "DISCONNECT":[[2, 6, 0]]},
+     "BAT_NEG_TO_Y7_SYS_GND":                          {"CONNECT":[[2, 7, 1]],  "DISCONNECT":[[2, 7, 0]]},
+
+     "CC1_FILT_TO_Y0_CCSCVS_CH1":                      {"CONNECT":[[3, 0, 1]],  "DISCONNECT":[[3, 0, 0]]},
+     "CC1_FILT_TO_Y1_CCSCVS_CH2":                      {"CONNECT":[[3, 1, 1]],  "DISCONNECT":[[3, 1, 0]]},
+     "CC1_FILT_TO_Y2_COMM_PORT":                       {"CONNECT":[[3, 2, 1]],  "DISCONNECT":[[3, 2, 0]]},
+     "CC1_FILT_TO_Y3_VIN_DMM_CH1_P":                   {"CONNECT":[[3, 3, 1]],  "DISCONNECT":[[3, 3, 0]]},
+     "CC1_FILT_TO_Y4_VIN_DMM_CH2_P":                   {"CONNECT":[[3, 4, 1]],  "DISCONNECT":[[3, 4, 0]]},
+     "CC1_FILT_TO_Y5_VIN_DMM_N":                       {"CONNECT":[[3, 5, 1]],  "DISCONNECT":[[3, 5, 0]]},
+     "CC1_FILT_TO_Y6_PP1V8_LDO":                       {"CONNECT":[[3, 6, 1]],  "DISCONNECT":[[3, 6, 0]]},
+     "CC1_FILT_TO_Y7_SYS_GND":                         {"CONNECT":[[3, 7, 1]],  "DISCONNECT":[[3, 7, 0]]},
+
+     "DCR_CHG_BAT_TS_TO_Y0_CCSCVS_CH1":                {"CONNECT":[[4, 0, 1]],  "DISCONNECT":[[4, 0, 0]]},
+     "DCR_CHG_BAT_TS_TO_Y1_CCSCVS_CH2":                {"CONNECT":[[4, 1, 1]],  "DISCONNECT":[[4, 1, 0]]},
+     "DCR_CHG_BAT_TS_TO_Y2_COMM_PORT":                 {"CONNECT":[[4, 2, 1]],  "DISCONNECT":[[4, 2, 0]]},
+     "DCR_CHG_BAT_TS_TO_Y3_VIN_DMM_CH1_P":             {"CONNECT":[[4, 3, 1]],  "DISCONNECT":[[4, 3, 0]]},
+     "DCR_CHG_BAT_TS_TO_Y4_VIN_DMM_CH2_P":             {"CONNECT":[[4, 4, 1]],  "DISCONNECT":[[4, 4, 0]]},
+     "DCR_CHG_BAT_TS_TO_Y5_VIN_DMM_N":                 {"CONNECT":[[4, 5, 1]],  "DISCONNECT":[[4, 5, 0]]},
+     "DCR_CHG_BAT_TS_TO_Y6_PP1V8_LDO":                 {"CONNECT":[[4, 6, 1]],  "DISCONNECT":[[4, 6, 0]]},
+     "DCR_CHG_BAT_TS_TO_Y7_SYS_GND":                   {"CONNECT":[[4, 7, 1]],  "DISCONNECT":[[4, 7, 0]]},
+
+     "USBC_CC1_TO_Y0_CCSCVS_CH1":                      {"CONNECT":[[5, 0, 1]],  "DISCONNECT":[[5, 0, 0]]},
+     "USBC_CC1_TO_Y1_CCSCVS_CH2":                      {"CONNECT":[[5, 1, 1]],  "DISCONNECT":[[5, 1, 0]]},
+     "USBC_CC1_TO_Y2_COMM_PORT":                       {"CONNECT":[[5, 2, 1]],  "DISCONNECT":[[5, 2, 0]]},
+     "USBC_CC1_TO_Y3_VIN_DMM_CH1_P":                   {"CONNECT":[[5, 3, 1]],  "DISCONNECT":[[5, 3, 0]]},
+     "USBC_CC1_TO_Y4_VIN_DMM_CH2_P":                   {"CONNECT":[[5, 4, 1]],  "DISCONNECT":[[5, 4, 0]]},
+     "USBC_CC1_TO_Y5_VIN_DMM_N":                       {"CONNECT":[[5, 5, 1]],  "DISCONNECT":[[5, 5, 0]]},
+     "USBC_CC1_TO_Y6_PP1V8_LDO":                       {"CONNECT":[[5, 6, 1]],  "DISCONNECT":[[5, 6, 0]]},
+     "USBC_CC1_TO_Y7_SYS_GND":                         {"CONNECT":[[5, 7, 1]],  "DISCONNECT":[[5, 7, 0]]},
+
+     "USBC_CC2_TO_Y0_CCSCVS_CH1":                      {"CONNECT":[[6, 0, 1]],  "DISCONNECT":[[6, 0, 0]]},
+     "USBC_CC2_TO_Y1_CCSCVS_CH2":                      {"CONNECT":[[6, 1, 1]],  "DISCONNECT":[[6, 1, 0]]},
+     "USBC_CC2_TO_Y2_COMM_PORT":                       {"CONNECT":[[6, 2, 1]],  "DISCONNECT":[[6, 2, 0]]},
+     "USBC_CC2_TO_Y3_VIN_DMM_CH1_P":                   {"CONNECT":[[6, 3, 1]],  "DISCONNECT":[[6, 3, 0]]},
+     "USBC_CC2_TO_Y4_VIN_DMM_CH2_P":                   {"CONNECT":[[6, 4, 1]],  "DISCONNECT":[[6, 4, 0]]},
+     "USBC_CC2_TO_Y5_VIN_DMM_N":                       {"CONNECT":[[6, 5, 1]],  "DISCONNECT":[[6, 5, 0]]},
+     "USBC_CC2_TO_Y6_PP1V8_LDO":                       {"CONNECT":[[6, 6, 1]],  "DISCONNECT":[[6, 6, 0]]},
+     "USBC_CC2_TO_Y7_SYS_GND":                         {"CONNECT":[[6, 7, 1]],  "DISCONNECT":[[6, 7, 0]]},
+
+     "PP3V3_TO_Y0_CCSCVS_CH1":                         {"CONNECT":[[7, 0, 1]],  "DISCONNECT":[[7, 0, 0]]},
+     "PP3V3_TO_Y1_CCSCVS_CH2":                         {"CONNECT":[[7, 1, 1]],  "DISCONNECT":[[7, 1, 0]]},
+     "PP3V3_TO_Y2_COMM_PORT":                          {"CONNECT":[[7, 2, 1]],  "DISCONNECT":[[7, 2, 0]]},
+     "PP3V3_TO_Y3_VIN_DMM_CH1_P":                      {"CONNECT":[[7, 3, 1]],  "DISCONNECT":[[7, 3, 0]]},
+     "PP3V3_TO_Y4_VIN_DMM_CH2_P":                      {"CONNECT":[[7, 4, 1]],  "DISCONNECT":[[7, 4, 0]]},
+     "PP3V3_TO_Y5_VIN_DMM_N":                          {"CONNECT":[[7, 5, 1]],  "DISCONNECT":[[7, 5, 0]]},
+     "PP3V3_TO_Y6_PP1V8_LDO":                          {"CONNECT":[[7, 6, 1]],  "DISCONNECT":[[7, 6, 0]]},
+     "PP3V3_TO_Y7_SYS_GND":                            {"CONNECT":[[7, 7, 1]],  "DISCONNECT":[[7, 7, 0]]},
+
+     "PP5V0_BUD_LEFT_OUT_TO_Y0_CCSCVS_CH1":            {"CONNECT":[[8, 0, 1]],  "DISCONNECT":[[8, 0, 0]]},
+     "PP5V0_BUD_LEFT_OUT_TO_Y1_CCSCVS_CH2":            {"CONNECT":[[8, 1, 1]],  "DISCONNECT":[[8, 1, 0]]},
+     "PP5V0_BUD_LEFT_OUT_TO_Y2_COMM_PORT":             {"CONNECT":[[8, 2, 1]],  "DISCONNECT":[[8, 2, 0]]},
+     "PP5V0_BUD_LEFT_OUT_TO_Y3_VIN_DMM_CH1_P":         {"CONNECT":[[8, 3, 1]],  "DISCONNECT":[[8, 3, 0]]},
+     "PP5V0_BUD_LEFT_OUT_TO_Y4_VIN_DMM_CH2_P":         {"CONNECT":[[8, 4, 1]],  "DISCONNECT":[[8, 4, 0]]},
+     "PP5V0_BUD_LEFT_OUT_TO_Y5_VIN_DMM_N":             {"CONNECT":[[8, 5, 1]],  "DISCONNECT":[[8, 5, 0]]},
+     "PP5V0_BUD_LEFT_OUT_TO_Y6_PP1V8_LDO":             {"CONNECT":[[8, 6, 1]],  "DISCONNECT":[[8, 6, 0]]},
+     "PP5V0_BUD_LEFT_OUT_TO_Y7_SYS_GND":               {"CONNECT":[[8, 7, 1]],  "DISCONNECT":[[8, 7, 0]]},
+
+     "PP5V0_BUD_RIGHT_OUT_TO_Y0_CCSCVS_CH1":           {"CONNECT":[[9, 0, 1]],  "DISCONNECT":[[9, 0, 0]]},
+     "PP5V0_BUD_RIGHT_OUT_TO_Y1_CCSCVS_CH2":           {"CONNECT":[[9, 1, 1]],  "DISCONNECT":[[9, 1, 0]]},
+     "PP5V0_BUD_RIGHT_OUT_TO_Y2_COMM_PORT":            {"CONNECT":[[9, 2, 1]],  "DISCONNECT":[[9, 2, 0]]},
+     "PP5V0_BUD_RIGHT_OUT_TO_Y3_VIN_DMM_CH1_P":        {"CONNECT":[[9, 3, 1]],  "DISCONNECT":[[9, 3, 0]]},
+     "PP5V0_BUD_RIGHT_OUT_TO_Y4_VIN_DMM_CH2_P":        {"CONNECT":[[9, 4, 1]],  "DISCONNECT":[[9, 4, 0]]},
+     "PP5V0_BUD_RIGHT_OUT_TO_Y5_VIN_DMM_N":            {"CONNECT":[[9, 5, 1]],  "DISCONNECT":[[9, 5, 0]]},
+     "PP5V0_BUD_RIGHT_OUT_TO_Y6_PP1V8_LDO":            {"CONNECT":[[9, 6, 1]],  "DISCONNECT":[[9, 6, 0]]},
+     "PP5V0_BUD_RIGHT_OUT_TO_Y7_SYS_GND":              {"CONNECT":[[9, 7, 1]],  "DISCONNECT":[[9, 7, 0]]},
+
+     "PP5V_BUBO_OUT_TO_Y0_CCSCVS_CH1":                 {"CONNECT":[[10, 0, 1]],  "DISCONNECT":[[10, 0, 0]]},
+     "PP5V_BUBO_OUT_TO_Y1_CCSCVS_CH2":                 {"CONNECT":[[10, 1, 1]],  "DISCONNECT":[[10, 1, 0]]},
+     "PP5V_BUBO_OUT_TO_Y2_COMM_PORT":                  {"CONNECT":[[10, 2, 1]],  "DISCONNECT":[[10, 2, 0]]},
+     "PP5V_BUBO_OUT_TO_Y3_VIN_DMM_CH1_P":              {"CONNECT":[[10, 3, 1]],  "DISCONNECT":[[10, 3, 0]]},
+     "PP5V_BUBO_OUT_TO_Y4_VIN_DMM_CH2_P":              {"CONNECT":[[10, 4, 1]],  "DISCONNECT":[[10, 4, 0]]},
+     "PP5V_BUBO_OUT_TO_Y5_VIN_DMM_N":                  {"CONNECT":[[10, 5, 1]],  "DISCONNECT":[[10, 5, 0]]},
+     "PP5V_BUBO_OUT_TO_Y6_PP1V8_LDO":                  {"CONNECT":[[10, 6, 1]],  "DISCONNECT":[[10, 6, 0]]},
+     "PP5V_BUBO_OUT_TO_Y7_SYS_GND":                    {"CONNECT":[[10, 7, 1]],  "DISCONNECT":[[10, 7, 0]]},
+
+     "PP_VBUS_OUT_TO_Y0_CCSCVS_CH1":                   {"CONNECT":[[11, 0, 1]],  "DISCONNECT":[[11, 0, 0]]},
+     "PP_VBUS_OUT_TO_Y1_CCSCVS_CH2":                   {"CONNECT":[[11, 1, 1]],  "DISCONNECT":[[11, 1, 0]]},
+     "PP_VBUS_OUT_TO_Y2_COMM_PORT":                    {"CONNECT":[[11, 2, 1]],  "DISCONNECT":[[11, 2, 0]]},
+     "PP_VBUS_OUT_TO_Y3_VIN_DMM_CH1_P":                {"CONNECT":[[11, 3, 1]],  "DISCONNECT":[[11, 3, 0]]},
+     "PP_VBUS_OUT_TO_Y4_VIN_DMM_CH2_P":                {"CONNECT":[[11, 4, 1]],  "DISCONNECT":[[11, 4, 0]]},
+     "PP_VBUS_OUT_TO_Y5_VIN_DMM_N":                    {"CONNECT":[[11, 5, 1]],  "DISCONNECT":[[11, 5, 0]]},
+     "PP_VBUS_OUT_TO_Y6_PP1V8_LDO":                    {"CONNECT":[[11, 6, 1]],  "DISCONNECT":[[11, 6, 0]]},
+     "PP_VBUS_OUT_TO_Y7_SYS_GND":                      {"CONNECT":[[11, 7, 1]],  "DISCONNECT":[[11, 7, 0]]},
+
+     "LID_DETECT_BTB_TO_Y0_CCSCVS_CH1":                {"CONNECT":[[12, 0, 1]],  "DISCONNECT":[[12, 0, 0]]},
+     "LID_DETECT_BTB_TO_Y1_CCSCVS_CH2":                {"CONNECT":[[12, 1, 1]],  "DISCONNECT":[[12, 1, 0]]},
+     "LID_DETECT_BTB_TO_Y2_COMM_PORT":                 {"CONNECT":[[12, 2, 1]],  "DISCONNECT":[[12, 2, 0]]},
+     "LID_DETECT_BTB_TO_Y3_VIN_DMM_CH1_P":             {"CONNECT":[[12, 3, 1]],  "DISCONNECT":[[12, 3, 0]]},
+     "LID_DETECT_BTB_TO_Y4_VIN_DMM_CH2_P":             {"CONNECT":[[12, 4, 1]],  "DISCONNECT":[[12, 4, 0]]},
+     "LID_DETECT_BTB_TO_Y5_VIN_DMM_N":                 {"CONNECT":[[12, 5, 1]],  "DISCONNECT":[[12, 5, 0]]},
+     "LID_DETECT_BTB_TO_Y6_PP1V8_LDO":                 {"CONNECT":[[12, 6, 1]],  "DISCONNECT":[[12, 6, 0]]},
+     "LID_DETECT_BTB_TO_Y7_SYS_GND":                   {"CONNECT":[[12, 7, 1]],  "DISCONNECT":[[12, 7, 0]]},
+
+     "FG_VCC_BTB_TO_Y0_CCSCVS_CH1":                    {"CONNECT":[[13, 0, 1]],  "DISCONNECT":[[13, 0, 0]]},
+     "FG_VCC_BTB_TO_Y1_CCSCVS_CH2":                    {"CONNECT":[[13, 1, 1]],  "DISCONNECT":[[13, 1, 0]]},
+     "FG_VCC_BTB_TO_Y2_COMM_PORT":                     {"CONNECT":[[13, 2, 1]],  "DISCONNECT":[[13, 2, 0]]},
+     "FG_VCC_BTB_TO_Y3_VIN_DMM_CH1_P":                 {"CONNECT":[[13, 3, 1]],  "DISCONNECT":[[13, 3, 0]]},
+     "FG_VCC_BTB_TO_Y4_VIN_DMM_CH2_P":                 {"CONNECT":[[13, 4, 1]],  "DISCONNECT":[[13, 4, 0]]},
+     "FG_VCC_BTB_TO_Y5_VIN_DMM_N":                     {"CONNECT":[[13, 5, 1]],  "DISCONNECT":[[13, 5, 0]]},
+     "FG_VCC_BTB_TO_Y6_PP1V8_LDO":                     {"CONNECT":[[13, 6, 1]],  "DISCONNECT":[[13, 6, 0]]},
+     "FG_VCC_BTB_TO_Y7_SYS_GND":                       {"CONNECT":[[13, 7, 1]],  "DISCONNECT":[[13, 7, 0]]},
+
+     "PP1V8_BTB_TO_Y0_CCSCVS_CH1":                     {"CONNECT":[[14, 0, 1]],  "DISCONNECT":[[14, 0, 0]]},
+     "PP1V8_BTB_TO_Y1_CCSCVS_CH2":                     {"CONNECT":[[14, 1, 1]],  "DISCONNECT":[[14, 1, 0]]},
+     "PP1V8_BTB_TO_Y2_COMM_PORT":                      {"CONNECT":[[14, 2, 1]],  "DISCONNECT":[[14, 2, 0]]},
+     "PP1V8_BTB_TO_Y3_VIN_DMM_CH1_P":                  {"CONNECT":[[14, 3, 1]],  "DISCONNECT":[[14, 3, 0]]},
+     "PP1V8_BTB_TO_Y4_VIN_DMM_CH2_P":                  {"CONNECT":[[14, 4, 1]],  "DISCONNECT":[[14, 4, 0]]},
+     "PP1V8_BTB_TO_Y5_VIN_DMM_N":                      {"CONNECT":[[14, 5, 1]],  "DISCONNECT":[[14, 5, 0]]},
+     "PP1V8_BTB_TO_Y6_PP1V8_LDO":                      {"CONNECT":[[14, 6, 1]],  "DISCONNECT":[[14, 6, 0]]},
+     "PP1V8_BTB_TO_Y7_SYS_GND":                        {"CONNECT":[[14, 7, 1]],  "DISCONNECT":[[14, 7, 0]]},
+
+     "PP1V8_TO_Y0_CCSCVS_CH1":                         {"CONNECT":[[15, 0, 1]],  "DISCONNECT":[[15, 0, 0]]},
+     "PP1V8_TO_Y1_CCSCVS_CH2":                         {"CONNECT":[[15, 1, 1]],  "DISCONNECT":[[15, 1, 0]]},
+     "PP1V8_TO_Y2_COMM_PORT":                          {"CONNECT":[[15, 2, 1]],  "DISCONNECT":[[15, 2, 0]]},
+     "PP1V8_TO_Y3_VIN_DMM_CH1_P":                      {"CONNECT":[[15, 3, 1]],  "DISCONNECT":[[15, 3, 0]]},
+     "PP1V8_TO_Y4_VIN_DMM_CH2_P":                      {"CONNECT":[[15, 4, 1]],  "DISCONNECT":[[15, 4, 0]]},
+     "PP1V8_TO_Y5_VIN_DMM_N":                          {"CONNECT":[[15, 5, 1]],  "DISCONNECT":[[15, 5, 0]]},
+     "PP1V8_TO_Y6_PP1V8_LDO":                          {"CONNECT":[[15, 6, 1]],  "DISCONNECT":[[15, 6, 0]]},
+     "PP1V8_TO_Y7_SYS_GND":                            {"CONNECT":[[15, 7, 1]],  "DISCONNECT":[[15, 7, 0]]},
+
+     "BUD_DET_RET_LEFT_TO_Y0_CCSCVS_CH1":              {"CONNECT":[[16, 0, 1]],  "DISCONNECT":[[16, 0, 0]]},
+     "BUD_DET_RET_LEFT_TO_Y1_CCSCVS_CH2":              {"CONNECT":[[16, 1, 1]],  "DISCONNECT":[[16, 1, 0]]},
+     "BUD_DET_RET_LEFT_TO_Y2_COMM_PORT":               {"CONNECT":[[16, 2, 1]],  "DISCONNECT":[[16, 2, 0]]},
+     "BUD_DET_RET_LEFT_TO_Y3_VIN_DMM_CH1_P":           {"CONNECT":[[16, 3, 1]],  "DISCONNECT":[[16, 3, 0]]},
+     "BUD_DET_RET_LEFT_TO_Y4_VIN_DMM_CH2_P":           {"CONNECT":[[16, 4, 1]],  "DISCONNECT":[[16, 4, 0]]},
+     "BUD_DET_RET_LEFT_TO_Y5_VIN_DMM_N":               {"CONNECT":[[16, 5, 1]],  "DISCONNECT":[[16, 5, 0]]},
+     "BUD_DET_RET_LEFT_TO_Y6_PP1V8_LDO":               {"CONNECT":[[16, 6, 1]],  "DISCONNECT":[[16, 6, 0]]},
+     "BUD_DET_RET_LEFT_TO_Y7_SYS_GND":                 {"CONNECT":[[16, 7, 1]],  "DISCONNECT":[[16, 7, 0]]},
+
+     "BUD_DET_RET_RIGHT_TO_Y0_CCSCVS_CH1":             {"CONNECT":[[17, 0, 1]],  "DISCONNECT":[[17, 0, 0]]},
+     "BUD_DET_RET_RIGHT_TO_Y1_CCSCVS_CH2":             {"CONNECT":[[17, 1, 1]],  "DISCONNECT":[[17, 1, 0]]},
+     "BUD_DET_RET_RIGHT_TO_Y2_COMM_PORT":              {"CONNECT":[[17, 2, 1]],  "DISCONNECT":[[17, 2, 0]]},
+     "BUD_DET_RET_RIGHT_TO_Y3_VIN_DMM_CH1_P":          {"CONNECT":[[17, 3, 1]],  "DISCONNECT":[[17, 3, 0]]},
+     "BUD_DET_RET_RIGHT_TO_Y4_VIN_DMM_CH2_P":          {"CONNECT":[[17, 4, 1]],  "DISCONNECT":[[17, 4, 0]]},
+     "BUD_DET_RET_RIGHT_TO_Y5_VIN_DMM_N":              {"CONNECT":[[17, 5, 1]],  "DISCONNECT":[[17, 5, 0]]},
+     "BUD_DET_RET_RIGHT_TO_Y6_PP1V8_LDO":              {"CONNECT":[[17, 6, 1]],  "DISCONNECT":[[17, 6, 0]]},
+     "BUD_DET_RET_RIGHT_TO_Y7_SYS_GND":                {"CONNECT":[[17, 7, 1]],  "DISCONNECT":[[17, 7, 0]]},
+
+     "LED_R_EM_SNS_TO_Y0_CCSCVS_CH1":                  {"CONNECT":[[18, 0, 1]],  "DISCONNECT":[[18, 0, 0]]},
+     "LED_R_EM_SNS_TO_Y1_CCSCVS_CH2":                  {"CONNECT":[[18, 1, 1]],  "DISCONNECT":[[18, 1, 0]]},
+     "LED_R_EM_SNS_TO_Y2_COMM_PORT":                   {"CONNECT":[[18, 2, 1]],  "DISCONNECT":[[18, 2, 0]]},
+     "LED_R_EM_SNS_TO_Y3_VIN_DMM_CH1_P":               {"CONNECT":[[18, 3, 1]],  "DISCONNECT":[[18, 3, 0]]},
+     "LED_R_EM_SNS_TO_Y4_VIN_DMM_CH2_P":               {"CONNECT":[[18, 4, 1]],  "DISCONNECT":[[18, 4, 0]]},
+     "LED_R_EM_SNS_TO_Y5_VIN_DMM_N":                   {"CONNECT":[[18, 5, 1]],  "DISCONNECT":[[18, 5, 0]]},
+     "LED_R_EM_SNS_TO_Y6_PP1V8_LDO":                   {"CONNECT":[[18, 6, 1]],  "DISCONNECT":[[18, 6, 0]]},
+     "LED_R_EM_SNS_TO_Y7_SYS_GND":                     {"CONNECT":[[18, 7, 1]],  "DISCONNECT":[[18, 7, 0]]},
+
+     "LED_W_EM_SNS_TO_Y0_CCSCVS_CH1":                  {"CONNECT":[[19, 0, 1]],  "DISCONNECT":[[19, 0, 0]]},
+     "LED_W_EM_SNS_TO_Y1_CCSCVS_CH2":                  {"CONNECT":[[19, 1, 1]],  "DISCONNECT":[[19, 1, 0]]},
+     "LED_W_EM_SNS_TO_Y2_COMM_PORT":                   {"CONNECT":[[19, 2, 1]],  "DISCONNECT":[[19, 2, 0]]},
+     "LED_W_EM_SNS_TO_Y3_VIN_DMM_CH1_P":               {"CONNECT":[[19, 3, 1]],  "DISCONNECT":[[19, 3, 0]]},
+     "LED_W_EM_SNS_TO_Y4_VIN_DMM_CH2_P":               {"CONNECT":[[19, 4, 1]],  "DISCONNECT":[[19, 4, 0]]},
+     "LED_W_EM_SNS_TO_Y5_VIN_DMM_N":                   {"CONNECT":[[19, 5, 1]],  "DISCONNECT":[[19, 5, 0]]},
+     "LED_W_EM_SNS_TO_Y6_PP1V8_LDO":                   {"CONNECT":[[19, 6, 1]],  "DISCONNECT":[[19, 6, 0]]},
+     "LED_W_EM_SNS_TO_Y7_SYS_GND":                     {"CONNECT":[[19, 7, 1]],  "DISCONNECT":[[19, 7, 0]]},
+
+     "LED_R_EM_TO_Y0_CCSCVS_CH1":                      {"CONNECT":[[20, 0, 1]],  "DISCONNECT":[[20, 0, 0]]},
+     "LED_R_EM_TO_Y1_CCSCVS_CH2":                      {"CONNECT":[[20, 1, 1]],  "DISCONNECT":[[20, 1, 0]]},
+     "LED_R_EM_TO_Y2_COMM_PORT":                       {"CONNECT":[[20, 2, 1]],  "DISCONNECT":[[20, 2, 0]]},
+     "LED_R_EM_TO_Y3_VIN_DMM_CH1_P":                   {"CONNECT":[[20, 3, 1]],  "DISCONNECT":[[20, 3, 0]]},
+     "LED_R_EM_TO_Y4_VIN_DMM_CH2_P":                   {"CONNECT":[[20, 4, 1]],  "DISCONNECT":[[20, 4, 0]]},
+     "LED_R_EM_TO_Y5_VIN_DMM_N":                       {"CONNECT":[[20, 5, 1]],  "DISCONNECT":[[20, 5, 0]]},
+     "LED_R_EM_TO_Y6_PP1V8_LDO":                       {"CONNECT":[[20, 6, 1]],  "DISCONNECT":[[20, 6, 0]]},
+     "LED_R_EM_TO_Y7_SYS_GND":                         {"CONNECT":[[20, 7, 1]],  "DISCONNECT":[[20, 7, 0]]},
+
+     "LED_W_EM_TO_Y0_CCSCVS_CH1":                      {"CONNECT":[[21, 0, 1]],  "DISCONNECT":[[21, 0, 0]]},
+     "LED_W_EM_TO_Y1_CCSCVS_CH2":                      {"CONNECT":[[21, 1, 1]],  "DISCONNECT":[[21, 1, 0]]},
+     "LED_W_EM_TO_Y2_COMM_PORT":                       {"CONNECT":[[21, 2, 1]],  "DISCONNECT":[[21, 2, 0]]},
+     "LED_W_EM_TO_Y3_VIN_DMM_CH1_P":                   {"CONNECT":[[21, 3, 1]],  "DISCONNECT":[[21, 3, 0]]},
+     "LED_W_EM_TO_Y4_VIN_DMM_CH2_P":                   {"CONNECT":[[21, 4, 1]],  "DISCONNECT":[[21, 4, 0]]},
+     "LED_W_EM_TO_Y5_VIN_DMM_N":                       {"CONNECT":[[21, 5, 1]],  "DISCONNECT":[[21, 5, 0]]},
+     "LED_W_EM_TO_Y6_PP1V8_LDO":                       {"CONNECT":[[21, 6, 1]],  "DISCONNECT":[[21, 6, 0]]},
+     "LED_W_EM_TO_Y7_SYS_GND":                         {"CONNECT":[[21, 7, 1]],  "DISCONNECT":[[21, 7, 0]]},
+
+     "TP_DUT_GND_TO_Y0_CCSCVS_CH1":                    {"CONNECT":[[22, 0, 1]],  "DISCONNECT":[[22, 0, 0]]},
+     "TP_DUT_GND_TO_Y1_CCSCVS_CH2":                    {"CONNECT":[[22, 1, 1]],  "DISCONNECT":[[22, 1, 0]]},
+     "TP_DUT_GND_TO_Y2_COMM_PORT":                     {"CONNECT":[[22, 2, 1]],  "DISCONNECT":[[22, 2, 0]]},
+     "TP_DUT_GND_TO_Y3_VIN_DMM_CH1_P":                 {"CONNECT":[[22, 3, 1]],  "DISCONNECT":[[22, 3, 0]]},
+     "TP_DUT_GND_TO_Y4_VIN_DMM_CH2_P":                 {"CONNECT":[[22, 4, 1]],  "DISCONNECT":[[22, 4, 0]]},
+     "TP_DUT_GND_TO_Y5_VIN_DMM_N":                     {"CONNECT":[[22, 5, 1]],  "DISCONNECT":[[22, 5, 0]]},
+     "TP_DUT_GND_TO_Y6_PP1V8_LDO":                     {"CONNECT":[[22, 6, 1]],  "DISCONNECT":[[22, 6, 0]]},
+     "TP_DUT_GND_TO_Y7_SYS_GND":                       {"CONNECT":[[22, 7, 1]],  "DISCONNECT":[[22, 7, 0]]},
+
+     "TP_DUT_GND_SNS_TO_Y0_CCSCVS_CH1":                {"CONNECT":[[23, 0, 1]],  "DISCONNECT":[[23, 0, 0]]},
+     "TP_DUT_GND_SNS_TO_Y1_CCSCVS_CH2":                {"CONNECT":[[23, 1, 1]],  "DISCONNECT":[[23, 1, 0]]},
+     "TP_DUT_GND_SNS_TO_Y2_COMM_PORT":                 {"CONNECT":[[23, 2, 1]],  "DISCONNECT":[[23, 2, 0]]},
+     "TP_DUT_GND_SNS_TO_Y3_VIN_DMM_CH1_P":             {"CONNECT":[[23, 3, 1]],  "DISCONNECT":[[23, 3, 0]]},
+     "TP_DUT_GND_SNS_TO_Y4_VIN_DMM_CH2_P":             {"CONNECT":[[23, 4, 1]],  "DISCONNECT":[[23, 4, 0]]},
+     "TP_DUT_GND_SNS_TO_Y5_VIN_DMM_N":                 {"CONNECT":[[23, 5, 1]],  "DISCONNECT":[[23, 5, 0]]},
+     "TP_DUT_GND_SNS_TO_Y6_PP1V8_LDO":                 {"CONNECT":[[23, 6, 1]],  "DISCONNECT":[[23, 6, 0]]},
+     "TP_DUT_GND_SNS_TO_Y7_SYS_GND":                   {"CONNECT":[[23, 7, 1]],  "DISCONNECT":[[23, 7, 0]]},
+
+     "LED_R_BA_TO_Y0_CCSCVS_CH1":                      {"CONNECT":[[24, 0, 1]],  "DISCONNECT":[[24, 0, 0]]},
+     "LED_R_BA_TO_Y1_CCSCVS_CH2":                      {"CONNECT":[[24, 1, 1]],  "DISCONNECT":[[24, 1, 0]]},
+     "LED_R_BA_TO_Y2_COMM_PORT":                       {"CONNECT":[[24, 2, 1]],  "DISCONNECT":[[24, 2, 0]]},
+     "LED_R_BA_TO_Y3_VIN_DMM_CH1_P":                   {"CONNECT":[[24, 3, 1]],  "DISCONNECT":[[24, 3, 0]]},
+     "LED_R_BA_TO_Y4_VIN_DMM_CH2_P":                   {"CONNECT":[[24, 4, 1]],  "DISCONNECT":[[24, 4, 0]]},
+     "LED_R_BA_TO_Y5_VIN_DMM_N":                       {"CONNECT":[[24, 5, 1]],  "DISCONNECT":[[24, 5, 0]]},
+     "LED_R_BA_TO_Y6_PP1V8_LDO":                       {"CONNECT":[[24, 6, 1]],  "DISCONNECT":[[24, 6, 0]]},
+     "LED_R_BA_TO_Y7_SYS_GND":                         {"CONNECT":[[24, 7, 1]],  "DISCONNECT":[[24, 7, 0]]},
+
+     "LED_W_BA_TO_Y0_CCSCVS_CH1":                      {"CONNECT":[[25, 0, 1]],  "DISCONNECT":[[25, 0, 0]]},
+     "LED_W_BA_TO_Y1_CCSCVS_CH2":                      {"CONNECT":[[25, 1, 1]],  "DISCONNECT":[[25, 1, 0]]},
+     "LED_W_BA_TO_Y2_COMM_PORT":                       {"CONNECT":[[25, 2, 1]],  "DISCONNECT":[[25, 2, 0]]},
+     "LED_W_BA_TO_Y3_VIN_DMM_CH1_P":                   {"CONNECT":[[25, 3, 1]],  "DISCONNECT":[[25, 3, 0]]},
+     "LED_W_BA_TO_Y4_VIN_DMM_CH2_P":                   {"CONNECT":[[25, 4, 1]],  "DISCONNECT":[[25, 4, 0]]},
+     "LED_W_BA_TO_Y5_VIN_DMM_N":                       {"CONNECT":[[25, 5, 1]],  "DISCONNECT":[[25, 5, 0]]},
+     "LED_W_BA_TO_Y6_PP1V8_LDO":                       {"CONNECT":[[25, 6, 1]],  "DISCONNECT":[[25, 6, 0]]},
+     "LED_W_BA_TO_Y7_SYS_GND":                         {"CONNECT":[[25, 7, 1]],  "DISCONNECT":[[25, 7, 0]]},
+
+     "BUTTON_CONN_TO_Y0_CCSCVS_CH1":                   {"CONNECT":[[26, 0, 1]],  "DISCONNECT":[[26, 0, 0]]},
+     "BUTTON_CONN_TO_Y1_CCSCVS_CH2":                   {"CONNECT":[[26, 1, 1]],  "DISCONNECT":[[26, 1, 0]]},
+     "BUTTON_CONN_TO_Y2_COMM_PORT":                    {"CONNECT":[[26, 2, 1]],  "DISCONNECT":[[26, 2, 0]]},
+     "BUTTON_CONN_TO_Y3_VIN_DMM_CH1_P":                {"CONNECT":[[26, 3, 1]],  "DISCONNECT":[[26, 3, 0]]},
+     "BUTTON_CONN_TO_Y4_VIN_DMM_CH2_P":                {"CONNECT":[[26, 4, 1]],  "DISCONNECT":[[26, 4, 0]]},
+     "BUTTON_CONN_TO_Y5_VIN_DMM_N":                    {"CONNECT":[[26, 5, 1]],  "DISCONNECT":[[26, 5, 0]]},
+     "BUTTON_CONN_TO_Y6_PP1V8_LDO":                    {"CONNECT":[[26, 6, 1]],  "DISCONNECT":[[26, 6, 0]]},
+     "BUTTON_CONN_TO_Y7_SYS_GND":                      {"CONNECT":[[26, 7, 1]],  "DISCONNECT":[[26, 7, 0]]},
+
+     "BUTTON_FILT_TO_Y0_CCSCVS_CH1":                   {"CONNECT":[[27, 0, 1]],  "DISCONNECT":[[27, 0, 0]]},
+     "BUTTON_FILT_TO_Y1_CCSCVS_CH2":                   {"CONNECT":[[27, 1, 1]],  "DISCONNECT":[[27, 1, 0]]},
+     "BUTTON_FILT_TO_Y2_COMM_PORT":                    {"CONNECT":[[27, 2, 1]],  "DISCONNECT":[[27, 2, 0]]},
+     "BUTTON_FILT_TO_Y3_VIN_DMM_CH1_P":                {"CONNECT":[[27, 3, 1]],  "DISCONNECT":[[27, 3, 0]]},
+     "BUTTON_FILT_TO_Y4_VIN_DMM_CH2_P":                {"CONNECT":[[27, 4, 1]],  "DISCONNECT":[[27, 4, 0]]},
+     "BUTTON_FILT_TO_Y5_VIN_DMM_N":                    {"CONNECT":[[27, 5, 1]],  "DISCONNECT":[[27, 5, 0]]},
+     "BUTTON_FILT_TO_Y6_PP1V8_LDO":                    {"CONNECT":[[27, 6, 1]],  "DISCONNECT":[[27, 6, 0]]},
+     "BUTTON_FILT_TO_Y7_SYS_GND":                      {"CONNECT":[[27, 7, 1]],  "DISCONNECT":[[27, 7, 0]]},
+
+     "OSC_OUT_TEST_TO_Y0_CCSCVS_CH1":                  {"CONNECT":[[28, 0, 1]],  "DISCONNECT":[[28, 0, 0]]},
+     "OSC_OUT_TEST_TO_Y1_CCSCVS_CH2":                  {"CONNECT":[[28, 1, 1]],  "DISCONNECT":[[28, 1, 0]]},
+     "OSC_OUT_TEST_TO_Y2_COMM_PORT":                   {"CONNECT":[[28, 2, 1]],  "DISCONNECT":[[28, 2, 0]]},
+     "OSC_OUT_TEST_TO_Y3_VIN_DMM_CH1_P":               {"CONNECT":[[28, 3, 1]],  "DISCONNECT":[[28, 3, 0]]},
+     "OSC_OUT_TEST_TO_Y4_VIN_DMM_CH2_P":               {"CONNECT":[[28, 4, 1]],  "DISCONNECT":[[28, 4, 0]]},
+     "OSC_OUT_TEST_TO_Y5_VIN_DMM_N":                   {"CONNECT":[[28, 5, 1]],  "DISCONNECT":[[28, 5, 0]]},
+     "OSC_OUT_TEST_TO_Y6_PP1V8_LDO":                   {"CONNECT":[[28, 6, 1]],  "DISCONNECT":[[28, 6, 0]]},
+     "OSC_OUT_TEST_TO_Y7_SYS_GND":                     {"CONNECT":[[28, 7, 1]],  "DISCONNECT":[[28, 7, 0]]},
+
+     "CHG_CE_L_TO_Y0_CCSCVS_CH1":                      {"CONNECT":[[29, 0, 1]],  "DISCONNECT":[[29, 0, 0]]},
+     "CHG_CE_L_TO_Y1_CCSCVS_CH2":                      {"CONNECT":[[29, 1, 1]],  "DISCONNECT":[[29, 1, 0]]},
+     "CHG_CE_L_TO_Y2_COMM_PORT":                       {"CONNECT":[[29, 2, 1]],  "DISCONNECT":[[29, 2, 0]]},
+     "CHG_CE_L_TO_Y3_VIN_DMM_CH1_P":                   {"CONNECT":[[29, 3, 1]],  "DISCONNECT":[[29, 3, 0]]},
+     "CHG_CE_L_TO_Y4_VIN_DMM_CH2_P":                   {"CONNECT":[[29, 4, 1]],  "DISCONNECT":[[29, 4, 0]]},
+     "CHG_CE_L_TO_Y5_VIN_DMM_N":                       {"CONNECT":[[29, 5, 1]],  "DISCONNECT":[[29, 5, 0]]},
+     "CHG_CE_L_TO_Y6_PP1V8_LDO":                       {"CONNECT":[[29, 6, 1]],  "DISCONNECT":[[29, 6, 0]]},
+     "CHG_CE_L_TO_Y7_SYS_GND":                         {"CONNECT":[[29, 7, 1]],  "DISCONNECT":[[29, 7, 0]]},
+
+     "PP_CHG_PMID_TO_Y0_CCSCVS_CH1":                   {"CONNECT":[[30, 0, 1]],  "DISCONNECT":[[30, 0, 0]]},
+     "PP_CHG_PMID_TO_Y1_CCSCVS_CH2":                   {"CONNECT":[[30, 1, 1]],  "DISCONNECT":[[30, 1, 0]]},
+     "PP_CHG_PMID_TO_Y2_COMM_PORT":                    {"CONNECT":[[30, 2, 1]],  "DISCONNECT":[[30, 2, 0]]},
+     "PP_CHG_PMID_TO_Y3_VIN_DMM_CH1_P":                {"CONNECT":[[30, 3, 1]],  "DISCONNECT":[[30, 3, 0]]},
+     "PP_CHG_PMID_TO_Y4_VIN_DMM_CH2_P":                {"CONNECT":[[30, 4, 1]],  "DISCONNECT":[[30, 4, 0]]},
+     "PP_CHG_PMID_TO_Y5_VIN_DMM_N":                    {"CONNECT":[[30, 5, 1]],  "DISCONNECT":[[30, 5, 0]]},
+     "PP_CHG_PMID_TO_Y6_PP1V8_LDO":                    {"CONNECT":[[30, 6, 1]],  "DISCONNECT":[[30, 6, 0]]},
+     "PP_CHG_PMID_TO_Y7_SYS_GND":                      {"CONNECT":[[30, 7, 1]],  "DISCONNECT":[[30, 7, 0]]},
+
+     "CHG_QON_L_TO_Y0_CCSCVS_CH1":                     {"CONNECT":[[31, 0, 1]],  "DISCONNECT":[[31, 0, 0]]},
+     "CHG_QON_L_TO_Y1_CCSCVS_CH2":                     {"CONNECT":[[31, 1, 1]],  "DISCONNECT":[[31, 1, 0]]},
+     "CHG_QON_L_TO_Y2_COMM_PORT":                      {"CONNECT":[[31, 2, 1]],  "DISCONNECT":[[31, 2, 0]]},
+     "CHG_QON_L_TO_Y3_VIN_DMM_CH1_P":                  {"CONNECT":[[31, 3, 1]],  "DISCONNECT":[[31, 3, 0]]},
+     "CHG_QON_L_TO_Y4_VIN_DMM_CH2_P":                  {"CONNECT":[[31, 4, 1]],  "DISCONNECT":[[31, 4, 0]]},
+     "CHG_QON_L_TO_Y5_VIN_DMM_N":                      {"CONNECT":[[31, 5, 1]],  "DISCONNECT":[[31, 5, 0]]},
+     "CHG_QON_L_TO_Y6_PP1V8_LDO":                      {"CONNECT":[[31, 6, 1]],  "DISCONNECT":[[31, 6, 0]]},
+     "CHG_QON_L_TO_Y7_SYS_GND":                        {"CONNECT":[[31, 7, 1]],  "DISCONNECT":[[31, 7, 0]]},
+
+     "CHG_REGN_TO_Y0_CCSCVS_CH1":                      {"CONNECT":[[32, 0, 1]],  "DISCONNECT":[[32, 0, 0]]},
+     "CHG_REGN_TO_Y1_CCSCVS_CH2":                      {"CONNECT":[[32, 1, 1]],  "DISCONNECT":[[32, 1, 0]]},
+     "CHG_REGN_TO_Y2_COMM_PORT":                       {"CONNECT":[[32, 2, 1]],  "DISCONNECT":[[32, 2, 0]]},
+     "CHG_REGN_TO_Y3_VIN_DMM_CH1_P":                   {"CONNECT":[[32, 3, 1]],  "DISCONNECT":[[32, 3, 0]]},
+     "CHG_REGN_TO_Y4_VIN_DMM_CH2_P":                   {"CONNECT":[[32, 4, 1]],  "DISCONNECT":[[32, 4, 0]]},
+     "CHG_REGN_TO_Y5_VIN_DMM_N":                       {"CONNECT":[[32, 5, 1]],  "DISCONNECT":[[32, 5, 0]]},
+     "CHG_REGN_TO_Y6_PP1V8_LDO":                       {"CONNECT":[[32, 6, 1]],  "DISCONNECT":[[32, 6, 0]]},
+     "CHG_REGN_TO_Y7_SYS_GND":                         {"CONNECT":[[32, 7, 1]],  "DISCONNECT":[[32, 7, 0]]},
+
+     "CHG_STAT_TO_Y0_CCSCVS_CH1":                      {"CONNECT":[[33, 0, 1]],  "DISCONNECT":[[33, 0, 0]]},
+     "CHG_STAT_TO_Y1_CCSCVS_CH2":                      {"CONNECT":[[33, 1, 1]],  "DISCONNECT":[[33, 1, 0]]},
+     "CHG_STAT_TO_Y2_COMM_PORT":                       {"CONNECT":[[33, 2, 1]],  "DISCONNECT":[[33, 2, 0]]},
+     "CHG_STAT_TO_Y3_VIN_DMM_CH1_P":                   {"CONNECT":[[33, 3, 1]],  "DISCONNECT":[[33, 3, 0]]},
+     "CHG_STAT_TO_Y4_VIN_DMM_CH2_P":                   {"CONNECT":[[33, 4, 1]],  "DISCONNECT":[[33, 4, 0]]},
+     "CHG_STAT_TO_Y5_VIN_DMM_N":                       {"CONNECT":[[33, 5, 1]],  "DISCONNECT":[[33, 5, 0]]},
+     "CHG_STAT_TO_Y6_PP1V8_LDO":                       {"CONNECT":[[33, 6, 1]],  "DISCONNECT":[[33, 6, 0]]},
+     "CHG_STAT_TO_Y7_SYS_GND":                         {"CONNECT":[[33, 7, 1]],  "DISCONNECT":[[33, 7, 0]]},
+
+     "CHG_TS_BIAS_TO_Y0_CCSCVS_CH1":                   {"CONNECT":[[34, 0, 1]],  "DISCONNECT":[[34, 0, 0]]},
+     "CHG_TS_BIAS_TO_Y1_CCSCVS_CH2":                   {"CONNECT":[[34, 1, 1]],  "DISCONNECT":[[34, 1, 0]]},
+     "CHG_TS_BIAS_TO_Y2_COMM_PORT":                    {"CONNECT":[[34, 2, 1]],  "DISCONNECT":[[34, 2, 0]]},
+     "CHG_TS_BIAS_TO_Y3_VIN_DMM_CH1_P":                {"CONNECT":[[34, 3, 1]],  "DISCONNECT":[[34, 3, 0]]},
+     "CHG_TS_BIAS_TO_Y4_VIN_DMM_CH2_P":                {"CONNECT":[[34, 4, 1]],  "DISCONNECT":[[34, 4, 0]]},
+     "CHG_TS_BIAS_TO_Y5_VIN_DMM_N":                    {"CONNECT":[[34, 5, 1]],  "DISCONNECT":[[34, 5, 0]]},
+     "CHG_TS_BIAS_TO_Y6_PP1V8_LDO":                    {"CONNECT":[[34, 6, 1]],  "DISCONNECT":[[34, 6, 0]]},
+     "CHG_TS_BIAS_TO_Y7_SYS_GND":                      {"CONNECT":[[34, 7, 1]],  "DISCONNECT":[[34, 7, 0]]},
+
+     "PP_VSYS_TO_Y0_CCSCVS_CH1":                       {"CONNECT":[[35, 0, 1]],  "DISCONNECT":[[35, 0, 0]]},
+     "PP_VSYS_TO_Y1_CCSCVS_CH2":                       {"CONNECT":[[35, 1, 1]],  "DISCONNECT":[[35, 1, 0]]},
+     "PP_VSYS_TO_Y2_COMM_PORT":                        {"CONNECT":[[35, 2, 1]],  "DISCONNECT":[[35, 2, 0]]},
+     "PP_VSYS_TO_Y3_VIN_DMM_CH1_P":                    {"CONNECT":[[35, 3, 1]],  "DISCONNECT":[[35, 3, 0]]},
+     "PP_VSYS_TO_Y4_VIN_DMM_CH2_P":                    {"CONNECT":[[35, 4, 1]],  "DISCONNECT":[[35, 4, 0]]},
+     "PP_VSYS_TO_Y5_VIN_DMM_N":                        {"CONNECT":[[35, 5, 1]],  "DISCONNECT":[[35, 5, 0]]},
+     "PP_VSYS_TO_Y6_PP1V8_LDO":                        {"CONNECT":[[35, 6, 1]],  "DISCONNECT":[[35, 6, 0]]},
+     "PP_VSYS_TO_Y7_SYS_GND":                          {"CONNECT":[[35, 7, 1]],  "DISCONNECT":[[35, 7, 0]]},
+
+     "DCR_BUD_RIGHT_POS_TO_Y0_CCSCVS_CH1":             {"CONNECT":[[36, 0, 1]],  "DISCONNECT":[[36, 0, 0]]},
+     "DCR_BUD_RIGHT_POS_TO_Y1_CCSCVS_CH2":             {"CONNECT":[[36, 1, 1]],  "DISCONNECT":[[36, 1, 0]]},
+     "DCR_BUD_RIGHT_POS_TO_Y2_COMM_PORT":              {"CONNECT":[[36, 2, 1]],  "DISCONNECT":[[36, 2, 0]]},
+     "DCR_BUD_RIGHT_POS_TO_Y3_VIN_DMM_CH1_P":          {"CONNECT":[[36, 3, 1]],  "DISCONNECT":[[36, 3, 0]]},
+     "DCR_BUD_RIGHT_POS_TO_Y4_VIN_DMM_CH2_P":          {"CONNECT":[[36, 4, 1]],  "DISCONNECT":[[36, 4, 0]]},
+     "DCR_BUD_RIGHT_POS_TO_Y5_VIN_DMM_N":              {"CONNECT":[[36, 5, 1]],  "DISCONNECT":[[36, 5, 0]]},
+     "DCR_BUD_RIGHT_POS_TO_Y6_PP1V8_LDO":              {"CONNECT":[[36, 6, 1]],  "DISCONNECT":[[36, 6, 0]]},
+     "DCR_BUD_RIGHT_POS_TO_Y7_SYS_GND":                {"CONNECT":[[36, 7, 1]],  "DISCONNECT":[[36, 7, 0]]},
+
+     "DCR_BUD_LEFT_POS_TO_Y0_CCSCVS_CH1":              {"CONNECT":[[37, 0, 1]],  "DISCONNECT":[[37, 0, 0]]},
+     "DCR_BUD_LEFT_POS_TO_Y1_CCSCVS_CH2":              {"CONNECT":[[37, 1, 1]],  "DISCONNECT":[[37, 1, 0]]},
+     "DCR_BUD_LEFT_POS_TO_Y2_COMM_PORT":               {"CONNECT":[[37, 2, 1]],  "DISCONNECT":[[37, 2, 0]]},
+     "DCR_BUD_LEFT_POS_TO_Y3_VIN_DMM_CH1_P":           {"CONNECT":[[37, 3, 1]],  "DISCONNECT":[[37, 3, 0]]},
+     "DCR_BUD_LEFT_POS_TO_Y4_VIN_DMM_CH2_P":           {"CONNECT":[[37, 4, 1]],  "DISCONNECT":[[37, 4, 0]]},
+     "DCR_BUD_LEFT_POS_TO_Y5_VIN_DMM_N":               {"CONNECT":[[37, 5, 1]],  "DISCONNECT":[[37, 5, 0]]},
+     "DCR_BUD_LEFT_POS_TO_Y6_PP1V8_LDO":               {"CONNECT":[[37, 6, 1]],  "DISCONNECT":[[37, 6, 0]]},
+     "DCR_BUD_LEFT_POS_TO_Y7_SYS_GND":                 {"CONNECT":[[37, 7, 1]],  "DISCONNECT":[[37, 7, 0]]},
+
+     "DCR_UART_MCU_DEBUG2MCU_TO_Y0_CCSCVS_CH1":        {"CONNECT":[[38, 0, 1]],  "DISCONNECT":[[38, 0, 0]]},
+     "DCR_UART_MCU_DEBUG2MCU_TO_Y1_CCSCVS_CH2":        {"CONNECT":[[38, 1, 1]],  "DISCONNECT":[[38, 1, 0]]},
+     "DCR_UART_MCU_DEBUG2MCU_TO_Y2_COMM_PORT":         {"CONNECT":[[38, 2, 1]],  "DISCONNECT":[[38, 2, 0]]},
+     "DCR_UART_MCU_DEBUG2MCU_TO_Y3_VIN_DMM_CH1_P":     {"CONNECT":[[38, 3, 1]],  "DISCONNECT":[[38, 3, 0]]},
+     "DCR_UART_MCU_DEBUG2MCU_TO_Y4_VIN_DMM_CH2_P":     {"CONNECT":[[38, 4, 1]],  "DISCONNECT":[[38, 4, 0]]},
+     "DCR_UART_MCU_DEBUG2MCU_TO_Y5_VIN_DMM_N":         {"CONNECT":[[38, 5, 1]],  "DISCONNECT":[[38, 5, 0]]},
+     "DCR_UART_MCU_DEBUG2MCU_TO_Y6_PP1V8_LDO":         {"CONNECT":[[38, 6, 1]],  "DISCONNECT":[[38, 6, 0]]},
+     "DCR_UART_MCU_DEBUG2MCU_TO_Y7_SYS_GND":           {"CONNECT":[[38, 7, 1]],  "DISCONNECT":[[38, 7, 0]]},
+
+     "DCR_UART_MCU_MCU2DEBUG_TO_Y0_CCSCVS_CH1":        {"CONNECT":[[39, 0, 1]],  "DISCONNECT":[[39, 0, 0]]},
+     "DCR_UART_MCU_MCU2DEBUG_TO_Y1_CCSCVS_CH2":        {"CONNECT":[[39, 1, 1]],  "DISCONNECT":[[39, 1, 0]]},
+     "DCR_UART_MCU_MCU2DEBUG_TO_Y2_COMM_PORT":         {"CONNECT":[[39, 2, 1]],  "DISCONNECT":[[39, 2, 0]]},
+     "DCR_UART_MCU_MCU2DEBUG_TO_Y3_VIN_DMM_CH1_P":     {"CONNECT":[[39, 3, 1]],  "DISCONNECT":[[39, 3, 0]]},
+     "DCR_UART_MCU_MCU2DEBUG_TO_Y4_VIN_DMM_CH2_P":     {"CONNECT":[[39, 4, 1]],  "DISCONNECT":[[39, 4, 0]]},
+     "DCR_UART_MCU_MCU2DEBUG_TO_Y5_VIN_DMM_N":         {"CONNECT":[[39, 5, 1]],  "DISCONNECT":[[39, 5, 0]]},
+     "DCR_UART_MCU_MCU2DEBUG_TO_Y6_PP1V8_LDO":         {"CONNECT":[[39, 6, 1]],  "DISCONNECT":[[39, 6, 0]]},
+     "DCR_UART_MCU_MCU2DEBUG_TO_Y7_SYS_GND":           {"CONNECT":[[39, 7, 1]],  "DISCONNECT":[[39, 7, 0]]},
+
+     "PPVAA_WP_TO_Y0_CCSCVS_CH1":                      {"CONNECT":[[40, 0, 1]],  "DISCONNECT":[[40, 0, 0]]},
+     "PPVAA_WP_TO_Y1_CCSCVS_CH2":                      {"CONNECT":[[40, 1, 1]],  "DISCONNECT":[[40, 1, 0]]},
+     "PPVAA_WP_TO_Y2_COMM_PORT":                       {"CONNECT":[[40, 2, 1]],  "DISCONNECT":[[40, 2, 0]]},
+     "PPVAA_WP_TO_Y3_VIN_DMM_CH1_P":                   {"CONNECT":[[40, 3, 1]],  "DISCONNECT":[[40, 3, 0]]},
+     "PPVAA_WP_TO_Y4_VIN_DMM_CH2_P":                   {"CONNECT":[[40, 4, 1]],  "DISCONNECT":[[40, 4, 0]]},
+     "PPVAA_WP_TO_Y5_VIN_DMM_N":                       {"CONNECT":[[40, 5, 1]],  "DISCONNECT":[[40, 5, 0]]},
+     "PPVAA_WP_TO_Y6_PP1V8_LDO":                       {"CONNECT":[[40, 6, 1]],  "DISCONNECT":[[40, 6, 0]]},
+     "PPVAA_WP_TO_Y7_SYS_GND":                         {"CONNECT":[[40, 7, 1]],  "DISCONNECT":[[40, 7, 0]]},
+
+     "PPVDD_WP_TO_Y0_CCSCVS_CH1":                      {"CONNECT":[[41, 0, 1]],  "DISCONNECT":[[41, 0, 0]]},
+     "PPVDD_WP_TO_Y1_CCSCVS_CH2":                      {"CONNECT":[[41, 1, 1]],  "DISCONNECT":[[41, 1, 0]]},
+     "PPVDD_WP_TO_Y2_COMM_PORT":                       {"CONNECT":[[41, 2, 1]],  "DISCONNECT":[[41, 2, 0]]},
+     "PPVDD_WP_TO_Y3_VIN_DMM_CH1_P":                   {"CONNECT":[[41, 3, 1]],  "DISCONNECT":[[41, 3, 0]]},
+     "PPVDD_WP_TO_Y4_VIN_DMM_CH2_P":                   {"CONNECT":[[41, 4, 1]],  "DISCONNECT":[[41, 4, 0]]},
+     "PPVDD_WP_TO_Y5_VIN_DMM_N":                       {"CONNECT":[[41, 5, 1]],  "DISCONNECT":[[41, 5, 0]]},
+     "PPVDD_WP_TO_Y6_PP1V8_LDO":                       {"CONNECT":[[41, 6, 1]],  "DISCONNECT":[[41, 6, 0]]},
+     "PPVDD_WP_TO_Y7_SYS_GND":                         {"CONNECT":[[41, 7, 1]],  "DISCONNECT":[[41, 7, 0]]},
+
+     "SW_EN_LEFT_TO_Y0_CCSCVS_CH1":                    {"CONNECT":[[42, 0, 1]],  "DISCONNECT":[[42, 0, 0]]},
+     "SW_EN_LEFT_TO_Y1_CCSCVS_CH2":                    {"CONNECT":[[42, 1, 1]],  "DISCONNECT":[[42, 1, 0]]},
+     "SW_EN_LEFT_TO_Y2_COMM_PORT":                     {"CONNECT":[[42, 2, 1]],  "DISCONNECT":[[42, 2, 0]]},
+     "SW_EN_LEFT_TO_Y3_VIN_DMM_CH1_P":                 {"CONNECT":[[42, 3, 1]],  "DISCONNECT":[[42, 3, 0]]},
+     "SW_EN_LEFT_TO_Y4_VIN_DMM_CH2_P":                 {"CONNECT":[[42, 4, 1]],  "DISCONNECT":[[42, 4, 0]]},
+     "SW_EN_LEFT_TO_Y5_VIN_DMM_N":                     {"CONNECT":[[42, 5, 1]],  "DISCONNECT":[[42, 5, 0]]},
+     "SW_EN_LEFT_TO_Y6_PP1V8_LDO":                     {"CONNECT":[[42, 6, 1]],  "DISCONNECT":[[42, 6, 0]]},
+     "SW_EN_LEFT_TO_Y7_SYS_GND":                       {"CONNECT":[[42, 7, 1]],  "DISCONNECT":[[42, 7, 0]]},
+
+     "PP5V_DEBUG_P_CURR_TO_Y0_CCSCVS_CH1":             {"CONNECT":[[43, 0, 1]],  "DISCONNECT":[[43, 0, 0]]},
+     "PP5V_DEBUG_P_CURR_TO_Y1_CCSCVS_CH2":             {"CONNECT":[[43, 1, 1]],  "DISCONNECT":[[43, 1, 0]]},
+     "PP5V_DEBUG_P_CURR_TO_Y2_COMM_PORT":              {"CONNECT":[[43, 2, 1]],  "DISCONNECT":[[43, 2, 0]]},
+     "PP5V_DEBUG_P_CURR_TO_Y3_VIN_DMM_CH1_P":          {"CONNECT":[[43, 3, 1]],  "DISCONNECT":[[43, 3, 0]]},
+     "PP5V_DEBUG_P_CURR_TO_Y4_VIN_DMM_CH2_P":          {"CONNECT":[[43, 4, 1]],  "DISCONNECT":[[43, 4, 0]]},
+     "PP5V_DEBUG_P_CURR_TO_Y5_VIN_DMM_N":              {"CONNECT":[[43, 5, 1]],  "DISCONNECT":[[43, 5, 0]]},
+     "PP5V_DEBUG_P_CURR_TO_Y6_PP1V8_LDO":              {"CONNECT":[[43, 6, 1]],  "DISCONNECT":[[43, 6, 0]]},
+     "PP5V_DEBUG_P_CURR_TO_Y7_SYS_GND":                {"CONNECT":[[43, 7, 1]],  "DISCONNECT":[[43, 7, 0]]},
+
+     "CHG_ILIM_TO_Y0_CCSCVS_CH1":                      {"CONNECT":[[44, 0, 1]],  "DISCONNECT":[[44, 0, 0]]},
+     "CHG_ILIM_TO_Y1_CCSCVS_CH2":                      {"CONNECT":[[44, 1, 1]],  "DISCONNECT":[[44, 1, 0]]},
+     "CHG_ILIM_TO_Y2_COMM_PORT":                       {"CONNECT":[[44, 2, 1]],  "DISCONNECT":[[44, 2, 0]]},
+     "CHG_ILIM_TO_Y3_VIN_DMM_CH1_P":                   {"CONNECT":[[44, 3, 1]],  "DISCONNECT":[[44, 3, 0]]},
+     "CHG_ILIM_TO_Y4_VIN_DMM_CH2_P":                   {"CONNECT":[[44, 4, 1]],  "DISCONNECT":[[44, 4, 0]]},
+     "CHG_ILIM_TO_Y5_VIN_DMM_N":                       {"CONNECT":[[44, 5, 1]],  "DISCONNECT":[[44, 5, 0]]},
+     "CHG_ILIM_TO_Y6_PP1V8_LDO":                       {"CONNECT":[[44, 6, 1]],  "DISCONNECT":[[44, 6, 0]]},
+     "CHG_ILIM_TO_Y7_SYS_GND":                         {"CONNECT":[[44, 7, 1]],  "DISCONNECT":[[44, 7, 0]]},
+
+     "DCR_DOCK_CONN_POS_R_TO_Y0_CCSCVS_CH1":           {"CONNECT":[[45, 0, 1]],  "DISCONNECT":[[45, 0, 0]]},
+     "DCR_DOCK_CONN_POS_R_TO_Y1_CCSCVS_CH2":           {"CONNECT":[[45, 1, 1]],  "DISCONNECT":[[45, 1, 0]]},
+     "DCR_DOCK_CONN_POS_R_TO_Y2_COMM_PORT":            {"CONNECT":[[45, 2, 1]],  "DISCONNECT":[[45, 2, 0]]},
+     "DCR_DOCK_CONN_POS_R_TO_Y3_VIN_DMM_CH1_P":        {"CONNECT":[[45, 3, 1]],  "DISCONNECT":[[45, 3, 0]]},
+     "DCR_DOCK_CONN_POS_R_TO_Y4_VIN_DMM_CH2_P":        {"CONNECT":[[45, 4, 1]],  "DISCONNECT":[[45, 4, 0]]},
+     "DCR_DOCK_CONN_POS_R_TO_Y5_VIN_DMM_N":            {"CONNECT":[[45, 5, 1]],  "DISCONNECT":[[45, 5, 0]]},
+     "DCR_DOCK_CONN_POS_R_TO_Y6_PP1V8_LDO":            {"CONNECT":[[45, 6, 1]],  "DISCONNECT":[[45, 6, 0]]},
+     "DCR_DOCK_CONN_POS_R_TO_Y7_SYS_GND":              {"CONNECT":[[45, 7, 1]],  "DISCONNECT":[[45, 7, 0]]},
+
+     "DCR_DOCK_CONN_POS_L_TO_Y0_CCSCVS_CH1":           {"CONNECT":[[46, 0, 1]],  "DISCONNECT":[[46, 0, 0]]},
+     "DCR_DOCK_CONN_POS_L_TO_Y1_CCSCVS_CH2":           {"CONNECT":[[46, 1, 1]],  "DISCONNECT":[[46, 1, 0]]},
+     "DCR_DOCK_CONN_POS_L_TO_Y2_COMM_PORT":            {"CONNECT":[[46, 2, 1]],  "DISCONNECT":[[46, 2, 0]]},
+     "DCR_DOCK_CONN_POS_L_TO_Y3_VIN_DMM_CH1_P":        {"CONNECT":[[46, 3, 1]],  "DISCONNECT":[[46, 3, 0]]},
+     "DCR_DOCK_CONN_POS_L_TO_Y4_VIN_DMM_CH2_P":        {"CONNECT":[[46, 4, 1]],  "DISCONNECT":[[46, 4, 0]]},
+     "DCR_DOCK_CONN_POS_L_TO_Y5_VIN_DMM_N":            {"CONNECT":[[46, 5, 1]],  "DISCONNECT":[[46, 5, 0]]},
+     "DCR_DOCK_CONN_POS_L_TO_Y6_PP1V8_LDO":            {"CONNECT":[[46, 6, 1]],  "DISCONNECT":[[46, 6, 0]]},
+     "DCR_DOCK_CONN_POS_L_TO_Y7_SYS_GND":              {"CONNECT":[[46, 7, 1]],  "DISCONNECT":[[46, 7, 0]]},
+
+     "PP5V_DEBUG_P_VOLTAGE_M_TO_Y0_CCSCVS_CH1":        {"CONNECT":[[47, 0, 1]],  "DISCONNECT":[[47, 0, 0]]},
+     "PP5V_DEBUG_P_VOLTAGE_M_TO_Y1_CCSCVS_CH2":        {"CONNECT":[[47, 1, 1]],  "DISCONNECT":[[47, 1, 0]]},
+     "PP5V_DEBUG_P_VOLTAGE_M_TO_Y2_COMM_PORT":         {"CONNECT":[[47, 2, 1]],  "DISCONNECT":[[47, 2, 0]]},
+     "PP5V_DEBUG_P_VOLTAGE_M_TO_Y3_VIN_DMM_CH1_P":     {"CONNECT":[[47, 3, 1]],  "DISCONNECT":[[47, 3, 0]]},
+     "PP5V_DEBUG_P_VOLTAGE_M_TO_Y4_VIN_DMM_CH2_P":     {"CONNECT":[[47, 4, 1]],  "DISCONNECT":[[47, 4, 0]]},
+     "PP5V_DEBUG_P_VOLTAGE_M_TO_Y5_VIN_DMM_N":         {"CONNECT":[[47, 5, 1]],  "DISCONNECT":[[47, 5, 0]]},
+     "PP5V_DEBUG_P_VOLTAGE_M_TO_Y6_PP1V8_LDO":         {"CONNECT":[[47, 6, 1]],  "DISCONNECT":[[47, 6, 0]]},
+     "PP5V_DEBUG_P_VOLTAGE_M_TO_Y7_SYS_GND":           {"CONNECT":[[47, 7, 1]],  "DISCONNECT":[[47, 7, 0]]},
+
+     "CC2_FILT_TO_Y0_CCSCVS_CH1":                      {"CONNECT":[[48, 0, 1]],  "DISCONNECT":[[48, 0, 0]]},
+     "CC2_FILT_TO_Y1_CCSCVS_CH2":                      {"CONNECT":[[48, 1, 1]],  "DISCONNECT":[[48, 1, 0]]},
+     "CC2_FILT_TO_Y2_COMM_PORT":                       {"CONNECT":[[48, 2, 1]],  "DISCONNECT":[[48, 2, 0]]},
+     "CC2_FILT_TO_Y3_VIN_DMM_CH1_P":                   {"CONNECT":[[48, 3, 1]],  "DISCONNECT":[[48, 3, 0]]},
+     "CC2_FILT_TO_Y4_VIN_DMM_CH2_P":                   {"CONNECT":[[48, 4, 1]],  "DISCONNECT":[[48, 4, 0]]},
+     "CC2_FILT_TO_Y5_VIN_DMM_N":                       {"CONNECT":[[48, 5, 1]],  "DISCONNECT":[[48, 5, 0]]},
+     "CC2_FILT_TO_Y6_PP1V8_LDO":                       {"CONNECT":[[48, 6, 1]],  "DISCONNECT":[[48, 6, 0]]},
+     "CC2_FILT_TO_Y7_SYS_GND":                         {"CONNECT":[[48, 7, 1]],  "DISCONNECT":[[48, 7, 0]]},
+
+     "DCR_DUT_SWDCLK_TO_Y0_CCSCVS_CH1":                {"CONNECT":[[49, 0, 1]],  "DISCONNECT":[[49, 0, 0]]},
+     "DCR_DUT_SWDCLK_TO_Y1_CCSCVS_CH2":                {"CONNECT":[[49, 1, 1]],  "DISCONNECT":[[49, 1, 0]]},
+     "DCR_DUT_SWDCLK_TO_Y2_COMM_PORT":                 {"CONNECT":[[49, 2, 1]],  "DISCONNECT":[[49, 2, 0]]},
+     "DCR_DUT_SWDCLK_TO_Y3_VIN_DMM_CH1_P":             {"CONNECT":[[49, 3, 1]],  "DISCONNECT":[[49, 3, 0]]},
+     "DCR_DUT_SWDCLK_TO_Y4_VIN_DMM_CH2_P":             {"CONNECT":[[49, 4, 1]],  "DISCONNECT":[[49, 4, 0]]},
+     "DCR_DUT_SWDCLK_TO_Y5_VIN_DMM_N":                 {"CONNECT":[[49, 5, 1]],  "DISCONNECT":[[49, 5, 0]]},
+     "DCR_DUT_SWDCLK_TO_Y6_PP1V8_LDO":                 {"CONNECT":[[49, 6, 1]],  "DISCONNECT":[[49, 6, 0]]},
+     "DCR_DUT_SWDCLK_TO_Y7_SYS_GND":                   {"CONNECT":[[49, 7, 1]],  "DISCONNECT":[[49, 7, 0]]},
+
+     "DCR_DUT_SWDIO_TO_Y0_CCSCVS_CH1":                 {"CONNECT":[[50, 0, 1]],  "DISCONNECT":[[50, 0, 0]]},
+     "DCR_DUT_SWDIO_TO_Y1_CCSCVS_CH2":                 {"CONNECT":[[50, 1, 1]],  "DISCONNECT":[[50, 1, 0]]},
+     "DCR_DUT_SWDIO_TO_Y2_COMM_PORT":                  {"CONNECT":[[50, 2, 1]],  "DISCONNECT":[[50, 2, 0]]},
+     "DCR_DUT_SWDIO_TO_Y3_VIN_DMM_CH1_P":              {"CONNECT":[[50, 3, 1]],  "DISCONNECT":[[50, 3, 0]]},
+     "DCR_DUT_SWDIO_TO_Y4_VIN_DMM_CH2_P":              {"CONNECT":[[50, 4, 1]],  "DISCONNECT":[[50, 4, 0]]},
+     "DCR_DUT_SWDIO_TO_Y5_VIN_DMM_N":                  {"CONNECT":[[50, 5, 1]],  "DISCONNECT":[[50, 5, 0]]},
+     "DCR_DUT_SWDIO_TO_Y6_PP1V8_LDO":                  {"CONNECT":[[50, 6, 1]],  "DISCONNECT":[[50, 6, 0]]},
+     "DCR_DUT_SWDIO_TO_Y7_SYS_GND":                    {"CONNECT":[[50, 7, 1]],  "DISCONNECT":[[50, 7, 0]]},
+
+     "SIB_CAP_FREQ_INPUT_TO_Y0_CCSCVS_CH1":            {"CONNECT":[[51, 0, 1]],  "DISCONNECT":[[51, 0, 0]]},
+     "SIB_CAP_FREQ_INPUT_TO_Y1_CCSCVS_CH2":            {"CONNECT":[[51, 1, 1]],  "DISCONNECT":[[51, 1, 0]]},
+     "SIB_CAP_FREQ_INPUT_TO_Y2_COMM_PORT":             {"CONNECT":[[51, 2, 1]],  "DISCONNECT":[[51, 2, 0]]},
+     "SIB_CAP_FREQ_INPUT_TO_Y3_VIN_DMM_CH1_P":         {"CONNECT":[[51, 3, 1]],  "DISCONNECT":[[51, 3, 0]]},
+     "SIB_CAP_FREQ_INPUT_TO_Y4_VIN_DMM_CH2_P":         {"CONNECT":[[51, 4, 1]],  "DISCONNECT":[[51, 4, 0]]},
+     "SIB_CAP_FREQ_INPUT_TO_Y5_VIN_DMM_N":             {"CONNECT":[[51, 5, 1]],  "DISCONNECT":[[51, 5, 0]]},
+     "SIB_CAP_FREQ_INPUT_TO_Y6_PP1V8_LDO":             {"CONNECT":[[51, 6, 1]],  "DISCONNECT":[[51, 6, 0]]},
+     "SIB_CAP_FREQ_INPUT_TO_Y7_SYS_GND":               {"CONNECT":[[51, 7, 1]],  "DISCONNECT":[[51, 7, 0]]},
+
+     "DEBUG_EN_TO_Y0_CCSCVS_CH1":                      {"CONNECT":[[52, 0, 1]],  "DISCONNECT":[[52, 0, 0]]},
+     "DEBUG_EN_TO_Y1_CCSCVS_CH2":                      {"CONNECT":[[52, 1, 1]],  "DISCONNECT":[[52, 1, 0]]},
+     "DEBUG_EN_TO_Y2_COMM_PORT":                       {"CONNECT":[[52, 2, 1]],  "DISCONNECT":[[52, 2, 0]]},
+     "DEBUG_EN_TO_Y3_VIN_DMM_CH1_P":                   {"CONNECT":[[52, 3, 1]],  "DISCONNECT":[[52, 3, 0]]},
+     "DEBUG_EN_TO_Y4_VIN_DMM_CH2_P":                   {"CONNECT":[[52, 4, 1]],  "DISCONNECT":[[52, 4, 0]]},
+     "DEBUG_EN_TO_Y5_VIN_DMM_N":                       {"CONNECT":[[52, 5, 1]],  "DISCONNECT":[[52, 5, 0]]},
+     "DEBUG_EN_TO_Y6_PP1V8_LDO":                       {"CONNECT":[[52, 6, 1]],  "DISCONNECT":[[52, 6, 0]]},
+     "DEBUG_EN_TO_Y7_SYS_GND":                         {"CONNECT":[[52, 7, 1]],  "DISCONNECT":[[52, 7, 0]]},
+
+     "HWID_TO_Y0_CCSCVS_CH1":                          {"CONNECT":[[53, 0, 1]],  "DISCONNECT":[[53, 0, 0]]},
+     "HWID_TO_Y1_CCSCVS_CH2":                          {"CONNECT":[[53, 1, 1]],  "DISCONNECT":[[53, 1, 0]]},
+     "HWID_TO_Y2_COMM_PORT":                           {"CONNECT":[[53, 2, 1]],  "DISCONNECT":[[53, 2, 0]]},
+     "HWID_TO_Y3_VIN_DMM_CH1_P":                       {"CONNECT":[[53, 3, 1]],  "DISCONNECT":[[53, 3, 0]]},
+     "HWID_TO_Y4_VIN_DMM_CH2_P":                       {"CONNECT":[[53, 4, 1]],  "DISCONNECT":[[53, 4, 0]]},
+     "HWID_TO_Y5_VIN_DMM_N":                           {"CONNECT":[[53, 5, 1]],  "DISCONNECT":[[53, 5, 0]]},
+     "HWID_TO_Y6_PP1V8_LDO":                           {"CONNECT":[[53, 6, 1]],  "DISCONNECT":[[53, 6, 0]]},
+     "HWID_TO_Y7_SYS_GND":                             {"CONNECT":[[53, 7, 1]],  "DISCONNECT":[[53, 7, 0]]},
+
+     "VIB_SUP_LEFT_TO_Y0_CCSCVS_CH1":                  {"CONNECT":[[54, 0, 1]],  "DISCONNECT":[[54, 0, 0]]},
+     "VIB_SUP_LEFT_TO_Y1_CCSCVS_CH2":                  {"CONNECT":[[54, 1, 1]],  "DISCONNECT":[[54, 1, 0]]},
+     "VIB_SUP_LEFT_TO_Y2_COMM_PORT":                   {"CONNECT":[[54, 2, 1]],  "DISCONNECT":[[54, 2, 0]]},
+     "VIB_SUP_LEFT_TO_Y3_VIN_DMM_CH1_P":               {"CONNECT":[[54, 3, 1]],  "DISCONNECT":[[54, 3, 0]]},
+     "VIB_SUP_LEFT_TO_Y4_VIN_DMM_CH2_P":               {"CONNECT":[[54, 4, 1]],  "DISCONNECT":[[54, 4, 0]]},
+     "VIB_SUP_LEFT_TO_Y5_VIN_DMM_N":                   {"CONNECT":[[54, 5, 1]],  "DISCONNECT":[[54, 5, 0]]},
+     "VIB_SUP_LEFT_TO_Y6_PP1V8_LDO":                   {"CONNECT":[[54, 6, 1]],  "DISCONNECT":[[54, 6, 0]]},
+     "VIB_SUP_LEFT_TO_Y7_SYS_GND":                     {"CONNECT":[[54, 7, 1]],  "DISCONNECT":[[54, 7, 0]]},
+
+     "VIB_SUP_RIGHT_TO_Y0_CCSCVS_CH1":                 {"CONNECT":[[55, 0, 1]],  "DISCONNECT":[[55, 0, 0]]},
+     "VIB_SUP_RIGHT_TO_Y1_CCSCVS_CH2":                 {"CONNECT":[[55, 1, 1]],  "DISCONNECT":[[55, 1, 0]]},
+     "VIB_SUP_RIGHT_TO_Y2_COMM_PORT":                  {"CONNECT":[[55, 2, 1]],  "DISCONNECT":[[55, 2, 0]]},
+     "VIB_SUP_RIGHT_TO_Y3_VIN_DMM_CH1_P":              {"CONNECT":[[55, 3, 1]],  "DISCONNECT":[[55, 3, 0]]},
+     "VIB_SUP_RIGHT_TO_Y4_VIN_DMM_CH2_P":              {"CONNECT":[[55, 4, 1]],  "DISCONNECT":[[55, 4, 0]]},
+     "VIB_SUP_RIGHT_TO_Y5_VIN_DMM_N":                  {"CONNECT":[[55, 5, 1]],  "DISCONNECT":[[55, 5, 0]]},
+     "VIB_SUP_RIGHT_TO_Y6_PP1V8_LDO":                  {"CONNECT":[[55, 6, 1]],  "DISCONNECT":[[55, 6, 0]]},
+     "VIB_SUP_RIGHT_TO_Y7_SYS_GND":                    {"CONNECT":[[55, 7, 1]],  "DISCONNECT":[[55, 7, 0]]},
+
+     "PP_VBAT_FG_GATED_TO_Y0_CCSCVS_CH1":              {"CONNECT":[[56, 0, 1]],  "DISCONNECT":[[56, 0, 0]]},
+     "PP_VBAT_FG_GATED_TO_Y1_CCSCVS_CH2":              {"CONNECT":[[56, 1, 1]],  "DISCONNECT":[[56, 1, 0]]},
+     "PP_VBAT_FG_GATED_TO_Y2_COMM_PORT":               {"CONNECT":[[56, 2, 1]],  "DISCONNECT":[[56, 2, 0]]},
+     "PP_VBAT_FG_GATED_TO_Y3_VIN_DMM_CH1_P":           {"CONNECT":[[56, 3, 1]],  "DISCONNECT":[[56, 3, 0]]},
+     "PP_VBAT_FG_GATED_TO_Y4_VIN_DMM_CH2_P":           {"CONNECT":[[56, 4, 1]],  "DISCONNECT":[[56, 4, 0]]},
+     "PP_VBAT_FG_GATED_TO_Y5_VIN_DMM_N":               {"CONNECT":[[56, 5, 1]],  "DISCONNECT":[[56, 5, 0]]},
+     "PP_VBAT_FG_GATED_TO_Y6_PP1V8_LDO":               {"CONNECT":[[56, 6, 1]],  "DISCONNECT":[[56, 6, 0]]},
+     "PP_VBAT_FG_GATED_TO_Y7_SYS_GND":                 {"CONNECT":[[56, 7, 1]],  "DISCONNECT":[[56, 7, 0]]},
+
+     "SW_LEFT_FLAG_L_TO_Y0_CCSCVS_CH1":                {"CONNECT":[[57, 0, 1]],  "DISCONNECT":[[57, 0, 0]]},
+     "SW_LEFT_FLAG_L_TO_Y1_CCSCVS_CH2":                {"CONNECT":[[57, 1, 1]],  "DISCONNECT":[[57, 1, 0]]},
+     "SW_LEFT_FLAG_L_TO_Y2_COMM_PORT":                 {"CONNECT":[[57, 2, 1]],  "DISCONNECT":[[57, 2, 0]]},
+     "SW_LEFT_FLAG_L_TO_Y3_VIN_DMM_CH1_P":             {"CONNECT":[[57, 3, 1]],  "DISCONNECT":[[57, 3, 0]]},
+     "SW_LEFT_FLAG_L_TO_Y4_VIN_DMM_CH2_P":             {"CONNECT":[[57, 4, 1]],  "DISCONNECT":[[57, 4, 0]]},
+     "SW_LEFT_FLAG_L_TO_Y5_VIN_DMM_N":                 {"CONNECT":[[57, 5, 1]],  "DISCONNECT":[[57, 5, 0]]},
+     "SW_LEFT_FLAG_L_TO_Y6_PP1V8_LDO":                 {"CONNECT":[[57, 6, 1]],  "DISCONNECT":[[57, 6, 0]]},
+     "SW_LEFT_FLAG_L_TO_Y7_SYS_GND":                   {"CONNECT":[[57, 7, 1]],  "DISCONNECT":[[57, 7, 0]]},
+
+     "SW_RIGHT_FLAG_L_TO_Y0_CCSCVS_CH1":               {"CONNECT":[[58, 0, 1]],  "DISCONNECT":[[58, 0, 0]]},
+     "SW_RIGHT_FLAG_L_TO_Y1_CCSCVS_CH2":               {"CONNECT":[[58, 1, 1]],  "DISCONNECT":[[58, 1, 0]]},
+     "SW_RIGHT_FLAG_L_TO_Y2_COMM_PORT":                {"CONNECT":[[58, 2, 1]],  "DISCONNECT":[[58, 2, 0]]},
+     "SW_RIGHT_FLAG_L_TO_Y3_VIN_DMM_CH1_P":            {"CONNECT":[[58, 3, 1]],  "DISCONNECT":[[58, 3, 0]]},
+     "SW_RIGHT_FLAG_L_TO_Y4_VIN_DMM_CH2_P":            {"CONNECT":[[58, 4, 1]],  "DISCONNECT":[[58, 4, 0]]},
+     "SW_RIGHT_FLAG_L_TO_Y5_VIN_DMM_N":                {"CONNECT":[[58, 5, 1]],  "DISCONNECT":[[58, 5, 0]]},
+     "SW_RIGHT_FLAG_L_TO_Y6_PP1V8_LDO":                {"CONNECT":[[58, 6, 1]],  "DISCONNECT":[[58, 6, 0]]},
+     "SW_RIGHT_FLAG_L_TO_Y7_SYS_GND":                  {"CONNECT":[[58, 7, 1]],  "DISCONNECT":[[58, 7, 0]]},
+
+     "MEASRUE_WP_VOLTAGE_TO_Y0_CCSCVS_CH1":            {"CONNECT":[[59, 0, 1]],  "DISCONNECT":[[59, 0, 0]]},
+     "MEASRUE_WP_VOLTAGE_TO_Y1_CCSCVS_CH2":            {"CONNECT":[[59, 1, 1]],  "DISCONNECT":[[59, 1, 0]]},
+     "MEASRUE_WP_VOLTAGE_TO_Y2_COMM_PORT":             {"CONNECT":[[59, 2, 1]],  "DISCONNECT":[[59, 2, 0]]},
+     "MEASRUE_WP_VOLTAGE_TO_Y3_VIN_DMM_CH1_P":         {"CONNECT":[[59, 3, 1]],  "DISCONNECT":[[59, 3, 0]]},
+     "MEASRUE_WP_VOLTAGE_TO_Y4_VIN_DMM_CH2_P":         {"CONNECT":[[59, 4, 1]],  "DISCONNECT":[[59, 4, 0]]},
+     "MEASRUE_WP_VOLTAGE_TO_Y5_VIN_DMM_N":             {"CONNECT":[[59, 5, 1]],  "DISCONNECT":[[59, 5, 0]]},
+     "MEASRUE_WP_VOLTAGE_TO_Y6_PP1V8_LDO":             {"CONNECT":[[59, 6, 1]],  "DISCONNECT":[[59, 6, 0]]},
+     "MEASRUE_WP_VOLTAGE_TO_Y7_SYS_GND":               {"CONNECT":[[59, 7, 1]],  "DISCONNECT":[[59, 7, 0]]},
+
+     "SYS_TS_BIAS_TO_Y0_CCSCVS_CH1":                   {"CONNECT":[[60, 0, 1]],  "DISCONNECT":[[60, 0, 0]]},
+     "SYS_TS_BIAS_TO_Y1_CCSCVS_CH2":                   {"CONNECT":[[60, 1, 1]],  "DISCONNECT":[[60, 1, 0]]},
+     "SYS_TS_BIAS_TO_Y2_COMM_PORT":                    {"CONNECT":[[60, 2, 1]],  "DISCONNECT":[[60, 2, 0]]},
+     "SYS_TS_BIAS_TO_Y3_VIN_DMM_CH1_P":                {"CONNECT":[[60, 3, 1]],  "DISCONNECT":[[60, 3, 0]]},
+     "SYS_TS_BIAS_TO_Y4_VIN_DMM_CH2_P":                {"CONNECT":[[60, 4, 1]],  "DISCONNECT":[[60, 4, 0]]},
+     "SYS_TS_BIAS_TO_Y5_VIN_DMM_N":                    {"CONNECT":[[60, 5, 1]],  "DISCONNECT":[[60, 5, 0]]},
+     "SYS_TS_BIAS_TO_Y6_PP1V8_LDO":                    {"CONNECT":[[60, 6, 1]],  "DISCONNECT":[[60, 6, 0]]},
+     "SYS_TS_BIAS_TO_Y7_SYS_GND":                      {"CONNECT":[[60, 7, 1]],  "DISCONNECT":[[60, 7, 0]]},
+
+     "SYS_TS_TO_Y0_CCSCVS_CH1":                        {"CONNECT":[[61, 0, 1]],  "DISCONNECT":[[61, 0, 0]]},
+     "SYS_TS_TO_Y1_CCSCVS_CH2":                        {"CONNECT":[[61, 1, 1]],  "DISCONNECT":[[61, 1, 0]]},
+     "SYS_TS_TO_Y2_COMM_PORT":                         {"CONNECT":[[61, 2, 1]],  "DISCONNECT":[[61, 2, 0]]},
+     "SYS_TS_TO_Y3_VIN_DMM_CH1_P":                     {"CONNECT":[[61, 3, 1]],  "DISCONNECT":[[61, 3, 0]]},
+     "SYS_TS_TO_Y4_VIN_DMM_CH2_P":                     {"CONNECT":[[61, 4, 1]],  "DISCONNECT":[[61, 4, 0]]},
+     "SYS_TS_TO_Y5_VIN_DMM_N":                         {"CONNECT":[[61, 5, 1]],  "DISCONNECT":[[61, 5, 0]]},
+     "SYS_TS_TO_Y6_PP1V8_LDO":                         {"CONNECT":[[61, 6, 1]],  "DISCONNECT":[[61, 6, 0]]},
+     "SYS_TS_TO_Y7_SYS_GND":                           {"CONNECT":[[61, 7, 1]],  "DISCONNECT":[[61, 7, 0]]},
+
+     "HWID_PWR_TO_Y0_CCSCVS_CH1":                      {"CONNECT":[[62, 0, 1]],  "DISCONNECT":[[62, 0, 0]]},
+     "HWID_PWR_TO_Y1_CCSCVS_CH2":                      {"CONNECT":[[62, 1, 1]],  "DISCONNECT":[[62, 1, 0]]},
+     "HWID_PWR_TO_Y2_COMM_PORT":                       {"CONNECT":[[62, 2, 1]],  "DISCONNECT":[[62, 2, 0]]},
+     "HWID_PWR_TO_Y3_VIN_DMM_CH1_P":                   {"CONNECT":[[62, 3, 1]],  "DISCONNECT":[[62, 3, 0]]},
+     "HWID_PWR_TO_Y4_VIN_DMM_CH2_P":                   {"CONNECT":[[62, 4, 1]],  "DISCONNECT":[[62, 4, 0]]},
+     "HWID_PWR_TO_Y5_VIN_DMM_N":                       {"CONNECT":[[62, 5, 1]],  "DISCONNECT":[[62, 5, 0]]},
+     "HWID_PWR_TO_Y6_PP1V8_LDO":                       {"CONNECT":[[62, 6, 1]],  "DISCONNECT":[[62, 6, 0]]},
+     "HWID_PWR_TO_Y7_SYS_GND":                         {"CONNECT":[[62, 7, 1]],  "DISCONNECT":[[62, 7, 0]]},
+
+     "PID_TO_Y0_CCSCVS_CH1":                           {"CONNECT":[[63, 0, 1]],  "DISCONNECT":[[63, 0, 0]]},
+     "PID_TO_Y1_CCSCVS_CH2":                           {"CONNECT":[[63, 1, 1]],  "DISCONNECT":[[63, 1, 0]]},
+     "PID_TO_Y2_COMM_PORT":                            {"CONNECT":[[63, 2, 1]],  "DISCONNECT":[[63, 2, 0]]},
+     "PID_TO_Y3_VIN_DMM_CH1_P":                        {"CONNECT":[[63, 3, 1]],  "DISCONNECT":[[63, 3, 0]]},
+     "PID_TO_Y4_VIN_DMM_CH2_P":                        {"CONNECT":[[63, 4, 1]],  "DISCONNECT":[[63, 4, 0]]},
+     "PID_TO_Y5_VIN_DMM_N":                            {"CONNECT":[[63, 5, 1]],  "DISCONNECT":[[63, 5, 0]]},
+     "PID_TO_Y6_PP1V8_LDO":                            {"CONNECT":[[63, 6, 1]],  "DISCONNECT":[[63, 6, 0]]},
+     "PID_TO_Y7_SYS_GND":                              {"CONNECT":[[63, 7, 1]],  "DISCONNECT":[[63, 7, 0]]},
+
+     "WP_WAKE_TO_Y0_CCSCVS_CH1":                       {"CONNECT":[[64, 0, 1]],  "DISCONNECT":[[64, 0, 0]]},
+     "WP_WAKE_TO_Y1_CCSCVS_CH2":                       {"CONNECT":[[64, 1, 1]],  "DISCONNECT":[[64, 1, 0]]},
+     "WP_WAKE_TO_Y2_COMM_PORT":                        {"CONNECT":[[64, 2, 1]],  "DISCONNECT":[[64, 2, 0]]},
+     "WP_WAKE_TO_Y3_VIN_DMM_CH1_P":                    {"CONNECT":[[64, 3, 1]],  "DISCONNECT":[[64, 3, 0]]},
+     "WP_WAKE_TO_Y4_VIN_DMM_CH2_P":                    {"CONNECT":[[64, 4, 1]],  "DISCONNECT":[[64, 4, 0]]},
+     "WP_WAKE_TO_Y5_VIN_DMM_N":                        {"CONNECT":[[64, 5, 1]],  "DISCONNECT":[[64, 5, 0]]},
+     "WP_WAKE_TO_Y6_PP1V8_LDO":                        {"CONNECT":[[64, 6, 1]],  "DISCONNECT":[[64, 6, 0]]},
+     "WP_WAKE_TO_Y7_SYS_GND":                          {"CONNECT":[[64, 7, 1]],  "DISCONNECT":[[64, 7, 0]]},
+
+     "WP_GPIO1_TO_Y0_CCSCVS_CH1":                      {"CONNECT":[[65, 0, 1]],  "DISCONNECT":[[65, 0, 0]]},
+     "WP_GPIO1_TO_Y1_CCSCVS_CH2":                      {"CONNECT":[[65, 1, 1]],  "DISCONNECT":[[65, 1, 0]]},
+     "WP_GPIO1_TO_Y2_COMM_PORT":                       {"CONNECT":[[65, 2, 1]],  "DISCONNECT":[[65, 2, 0]]},
+     "WP_GPIO1_TO_Y3_VIN_DMM_CH1_P":                   {"CONNECT":[[65, 3, 1]],  "DISCONNECT":[[65, 3, 0]]},
+     "WP_GPIO1_TO_Y4_VIN_DMM_CH2_P":                   {"CONNECT":[[65, 4, 1]],  "DISCONNECT":[[65, 4, 0]]},
+     "WP_GPIO1_TO_Y5_VIN_DMM_N":                       {"CONNECT":[[65, 5, 1]],  "DISCONNECT":[[65, 5, 0]]},
+     "WP_GPIO1_TO_Y6_PP1V8_LDO":                       {"CONNECT":[[65, 6, 1]],  "DISCONNECT":[[65, 6, 0]]},
+     "WP_GPIO1_TO_Y7_SYS_GND":                         {"CONNECT":[[65, 7, 1]],  "DISCONNECT":[[65, 7, 0]]},
+
+     "WP_GPIO2_TO_Y0_CCSCVS_CH1":                      {"CONNECT":[[66, 0, 1]],  "DISCONNECT":[[66, 0, 0]]},
+     "WP_GPIO2_TO_Y1_CCSCVS_CH2":                      {"CONNECT":[[66, 1, 1]],  "DISCONNECT":[[66, 1, 0]]},
+     "WP_GPIO2_TO_Y2_COMM_PORT":                       {"CONNECT":[[66, 2, 1]],  "DISCONNECT":[[66, 2, 0]]},
+     "WP_GPIO2_TO_Y3_VIN_DMM_CH1_P":                   {"CONNECT":[[66, 3, 1]],  "DISCONNECT":[[66, 3, 0]]},
+     "WP_GPIO2_TO_Y4_VIN_DMM_CH2_P":                   {"CONNECT":[[66, 4, 1]],  "DISCONNECT":[[66, 4, 0]]},
+     "WP_GPIO2_TO_Y5_VIN_DMM_N":                       {"CONNECT":[[66, 5, 1]],  "DISCONNECT":[[66, 5, 0]]},
+     "WP_GPIO2_TO_Y6_PP1V8_LDO":                       {"CONNECT":[[66, 6, 1]],  "DISCONNECT":[[66, 6, 0]]},
+     "WP_GPIO2_TO_Y7_SYS_GND":                         {"CONNECT":[[66, 7, 1]],  "DISCONNECT":[[66, 7, 0]]},
+
+     "WP_INT_L_TO_Y0_CCSCVS_CH1":                      {"CONNECT":[[67, 0, 1]],  "DISCONNECT":[[67, 0, 0]]},
+     "WP_INT_L_TO_Y1_CCSCVS_CH2":                      {"CONNECT":[[67, 1, 1]],  "DISCONNECT":[[67, 1, 0]]},
+     "WP_INT_L_TO_Y2_COMM_PORT":                       {"CONNECT":[[67, 2, 1]],  "DISCONNECT":[[67, 2, 0]]},
+     "WP_INT_L_TO_Y3_VIN_DMM_CH1_P":                   {"CONNECT":[[67, 3, 1]],  "DISCONNECT":[[67, 3, 0]]},
+     "WP_INT_L_TO_Y4_VIN_DMM_CH2_P":                   {"CONNECT":[[67, 4, 1]],  "DISCONNECT":[[67, 4, 0]]},
+     "WP_INT_L_TO_Y5_VIN_DMM_N":                       {"CONNECT":[[67, 5, 1]],  "DISCONNECT":[[67, 5, 0]]},
+     "WP_INT_L_TO_Y6_PP1V8_LDO":                       {"CONNECT":[[67, 6, 1]],  "DISCONNECT":[[67, 6, 0]]},
+     "WP_INT_L_TO_Y7_SYS_GND":                         {"CONNECT":[[67, 7, 1]],  "DISCONNECT":[[67, 7, 0]]},
+
+     "WP_EN_L_TO_Y0_CCSCVS_CH1":                       {"CONNECT":[[68, 0, 1]],  "DISCONNECT":[[68, 0, 0]]},
+     "WP_EN_L_TO_Y1_CCSCVS_CH2":                       {"CONNECT":[[68, 1, 1]],  "DISCONNECT":[[68, 1, 0]]},
+     "WP_EN_L_TO_Y2_COMM_PORT":                        {"CONNECT":[[68, 2, 1]],  "DISCONNECT":[[68, 2, 0]]},
+     "WP_EN_L_TO_Y3_VIN_DMM_CH1_P":                    {"CONNECT":[[68, 3, 1]],  "DISCONNECT":[[68, 3, 0]]},
+     "WP_EN_L_TO_Y4_VIN_DMM_CH2_P":                    {"CONNECT":[[68, 4, 1]],  "DISCONNECT":[[68, 4, 0]]},
+     "WP_EN_L_TO_Y5_VIN_DMM_N":                        {"CONNECT":[[68, 5, 1]],  "DISCONNECT":[[68, 5, 0]]},
+     "WP_EN_L_TO_Y6_PP1V8_LDO":                        {"CONNECT":[[68, 6, 1]],  "DISCONNECT":[[68, 6, 0]]},
+     "WP_EN_L_TO_Y7_SYS_GND":                          {"CONNECT":[[68, 7, 1]],  "DISCONNECT":[[68, 7, 0]]},
+
+     "WP_DFU_EN_TO_Y0_CCSCVS_CH1":                     {"CONNECT":[[69, 0, 1]],  "DISCONNECT":[[69, 0, 0]]},
+     "WP_DFU_EN_TO_Y1_CCSCVS_CH2":                     {"CONNECT":[[69, 1, 1]],  "DISCONNECT":[[69, 1, 0]]},
+     "WP_DFU_EN_TO_Y2_COMM_PORT":                      {"CONNECT":[[69, 2, 1]],  "DISCONNECT":[[69, 2, 0]]},
+     "WP_DFU_EN_TO_Y3_VIN_DMM_CH1_P":                  {"CONNECT":[[69, 3, 1]],  "DISCONNECT":[[69, 3, 0]]},
+     "WP_DFU_EN_TO_Y4_VIN_DMM_CH2_P":                  {"CONNECT":[[69, 4, 1]],  "DISCONNECT":[[69, 4, 0]]},
+     "WP_DFU_EN_TO_Y5_VIN_DMM_N":                      {"CONNECT":[[69, 5, 1]],  "DISCONNECT":[[69, 5, 0]]},
+     "WP_DFU_EN_TO_Y6_PP1V8_LDO":                      {"CONNECT":[[69, 6, 1]],  "DISCONNECT":[[69, 6, 0]]},
+     "WP_DFU_EN_TO_Y7_SYS_GND":                        {"CONNECT":[[69, 7, 1]],  "DISCONNECT":[[69, 7, 0]]},
+
+     "RST_PULSE_FILT_TO_Y0_CCSCVS_CH1":                {"CONNECT":[[70, 0, 1]],  "DISCONNECT":[[70, 0, 0]]},
+     "RST_PULSE_FILT_TO_Y1_CCSCVS_CH2":                {"CONNECT":[[70, 1, 1]],  "DISCONNECT":[[70, 1, 0]]},
+     "RST_PULSE_FILT_TO_Y2_COMM_PORT":                 {"CONNECT":[[70, 2, 1]],  "DISCONNECT":[[70, 2, 0]]},
+     "RST_PULSE_FILT_TO_Y3_VIN_DMM_CH1_P":             {"CONNECT":[[70, 3, 1]],  "DISCONNECT":[[70, 3, 0]]},
+     "RST_PULSE_FILT_TO_Y4_VIN_DMM_CH2_P":             {"CONNECT":[[70, 4, 1]],  "DISCONNECT":[[70, 4, 0]]},
+     "RST_PULSE_FILT_TO_Y5_VIN_DMM_N":                 {"CONNECT":[[70, 5, 1]],  "DISCONNECT":[[70, 5, 0]]},
+     "RST_PULSE_FILT_TO_Y6_PP1V8_LDO":                 {"CONNECT":[[70, 6, 1]],  "DISCONNECT":[[70, 6, 0]]},
+     "RST_PULSE_FILT_TO_Y7_SYS_GND":                   {"CONNECT":[[70, 7, 1]],  "DISCONNECT":[[70, 7, 0]]},
+
+     "MCU_RST_L_TO_Y0_CCSCVS_CH1":                     {"CONNECT":[[71, 0, 1]],  "DISCONNECT":[[71, 0, 0]]},
+     "MCU_RST_L_TO_Y1_CCSCVS_CH2":                     {"CONNECT":[[71, 1, 1]],  "DISCONNECT":[[71, 1, 0]]},
+     "MCU_RST_L_TO_Y2_COMM_PORT":                      {"CONNECT":[[71, 2, 1]],  "DISCONNECT":[[71, 2, 0]]},
+     "MCU_RST_L_TO_Y3_VIN_DMM_CH1_P":                  {"CONNECT":[[71, 3, 1]],  "DISCONNECT":[[71, 3, 0]]},
+     "MCU_RST_L_TO_Y4_VIN_DMM_CH2_P":                  {"CONNECT":[[71, 4, 1]],  "DISCONNECT":[[71, 4, 0]]},
+     "MCU_RST_L_TO_Y5_VIN_DMM_N":                      {"CONNECT":[[71, 5, 1]],  "DISCONNECT":[[71, 5, 0]]},
+     "MCU_RST_L_TO_Y6_PP1V8_LDO":                      {"CONNECT":[[71, 6, 1]],  "DISCONNECT":[[71, 6, 0]]},
+     "MCU_RST_L_TO_Y7_SYS_GND":                        {"CONNECT":[[71, 7, 1]],  "DISCONNECT":[[71, 7, 0]]},
+
+     "WP_NTC_BTB_TO_Y0_CCSCVS_CH1":                    {"CONNECT":[[72, 0, 1]],  "DISCONNECT":[[72, 0, 0]]},
+     "WP_NTC_BTB_TO_Y1_CCSCVS_CH2":                    {"CONNECT":[[72, 1, 1]],  "DISCONNECT":[[72, 1, 0]]},
+     "WP_NTC_BTB_TO_Y2_COMM_PORT":                     {"CONNECT":[[72, 2, 1]],  "DISCONNECT":[[72, 2, 0]]},
+     "WP_NTC_BTB_TO_Y3_VIN_DMM_CH1_P":                 {"CONNECT":[[72, 3, 1]],  "DISCONNECT":[[72, 3, 0]]},
+     "WP_NTC_BTB_TO_Y4_VIN_DMM_CH2_P":                 {"CONNECT":[[72, 4, 1]],  "DISCONNECT":[[72, 4, 0]]},
+     "WP_NTC_BTB_TO_Y5_VIN_DMM_N":                     {"CONNECT":[[72, 5, 1]],  "DISCONNECT":[[72, 5, 0]]},
+     "WP_NTC_BTB_TO_Y6_PP1V8_LDO":                     {"CONNECT":[[72, 6, 1]],  "DISCONNECT":[[72, 6, 0]]},
+     "WP_NTC_BTB_TO_Y7_SYS_GND":                       {"CONNECT":[[72, 7, 1]],  "DISCONNECT":[[72, 7, 0]]},
+
+     "PA10_SPARE_TO_Y0_CCSCVS_CH1":                    {"CONNECT":[[73, 0, 1]],  "DISCONNECT":[[73, 0, 0]]},
+     "PA10_SPARE_TO_Y1_CCSCVS_CH2":                    {"CONNECT":[[73, 1, 1]],  "DISCONNECT":[[73, 1, 0]]},
+     "PA10_SPARE_TO_Y2_COMM_PORT":                     {"CONNECT":[[73, 2, 1]],  "DISCONNECT":[[73, 2, 0]]},
+     "PA10_SPARE_TO_Y3_VIN_DMM_CH1_P":                 {"CONNECT":[[73, 3, 1]],  "DISCONNECT":[[73, 3, 0]]},
+     "PA10_SPARE_TO_Y4_VIN_DMM_CH2_P":                 {"CONNECT":[[73, 4, 1]],  "DISCONNECT":[[73, 4, 0]]},
+     "PA10_SPARE_TO_Y5_VIN_DMM_N":                     {"CONNECT":[[73, 5, 1]],  "DISCONNECT":[[73, 5, 0]]},
+     "PA10_SPARE_TO_Y6_PP1V8_LDO":                     {"CONNECT":[[73, 6, 1]],  "DISCONNECT":[[73, 6, 0]]},
+     "PA10_SPARE_TO_Y7_SYS_GND":                       {"CONNECT":[[73, 7, 1]],  "DISCONNECT":[[73, 7, 0]]},
+
+     "DCR_I2C_SCL_TO_Y0_CCSCVS_CH1":                   {"CONNECT":[[74, 0, 1]],  "DISCONNECT":[[74, 0, 0]]},
+     "DCR_I2C_SCL_TO_Y1_CCSCVS_CH2":                   {"CONNECT":[[74, 1, 1]],  "DISCONNECT":[[74, 1, 0]]},
+     "DCR_I2C_SCL_TO_Y2_COMM_PORT":                    {"CONNECT":[[74, 2, 1]],  "DISCONNECT":[[74, 2, 0]]},
+     "DCR_I2C_SCL_TO_Y3_VIN_DMM_CH1_P":                {"CONNECT":[[74, 3, 1]],  "DISCONNECT":[[74, 3, 0]]},
+     "DCR_I2C_SCL_TO_Y4_VIN_DMM_CH2_P":                {"CONNECT":[[74, 4, 1]],  "DISCONNECT":[[74, 4, 0]]},
+     "DCR_I2C_SCL_TO_Y5_VIN_DMM_N":                    {"CONNECT":[[74, 5, 1]],  "DISCONNECT":[[74, 5, 0]]},
+     "DCR_I2C_SCL_TO_Y6_PP1V8_LDO":                    {"CONNECT":[[74, 6, 1]],  "DISCONNECT":[[74, 6, 0]]},
+     "DCR_I2C_SCL_TO_Y7_SYS_GND":                      {"CONNECT":[[74, 7, 1]],  "DISCONNECT":[[74, 7, 0]]},
+
+     "DCR_I2C_SDA_TO_Y0_CCSCVS_CH1":                   {"CONNECT":[[75, 0, 1]],  "DISCONNECT":[[77, 0, 0]]},
+     "DCR_I2C_SDA_TO_Y1_CCSCVS_CH2":                   {"CONNECT":[[75, 1, 1]],  "DISCONNECT":[[77, 1, 0]]},
+     "DCR_I2C_SDA_TO_Y2_COMM_PORT":                    {"CONNECT":[[75, 2, 1]],  "DISCONNECT":[[77, 2, 0]]},
+     "DCR_I2C_SDA_TO_Y3_VIN_DMM_CH1_P":                {"CONNECT":[[75, 3, 1]],  "DISCONNECT":[[77, 3, 0]]},
+     "DCR_I2C_SDA_TO_Y4_VIN_DMM_CH2_P":                {"CONNECT":[[75, 4, 1]],  "DISCONNECT":[[77, 4, 0]]},
+     "DCR_I2C_SDA_TO_Y5_VIN_DMM_N":                    {"CONNECT":[[75, 5, 1]],  "DISCONNECT":[[77, 5, 0]]},
+     "DCR_I2C_SDA_TO_Y6_PP1V8_LDO":                    {"CONNECT":[[75, 6, 1]],  "DISCONNECT":[[77, 6, 0]]},
+     "DCR_I2C_SDA_TO_Y7_SYS_GND":                      {"CONNECT":[[75, 7, 1]],  "DISCONNECT":[[77, 7, 0]]},
+
+     "PP_VBAT_FROM_PCM_R_TO_Y0_CCSCVS_CH1":            {"CONNECT":[[76, 0, 1]],  "DISCONNECT":[[75, 0, 0]]},
+     "PP_VBAT_FROM_PCM_R_TO_Y1_CCSCVS_CH2":            {"CONNECT":[[76, 1, 1]],  "DISCONNECT":[[75, 1, 0]]},
+     "PP_VBAT_FROM_PCM_R_TO_Y2_COMM_PORT":             {"CONNECT":[[76, 2, 1]],  "DISCONNECT":[[75, 2, 0]]},
+     "PP_VBAT_FROM_PCM_R_TO_Y3_VIN_DMM_CH1_P":         {"CONNECT":[[76, 3, 1]],  "DISCONNECT":[[75, 3, 0]]},
+     "PP_VBAT_FROM_PCM_R_TO_Y4_VIN_DMM_CH2_P":         {"CONNECT":[[76, 4, 1]],  "DISCONNECT":[[75, 4, 0]]},
+     "PP_VBAT_FROM_PCM_R_TO_Y5_VIN_DMM_N":             {"CONNECT":[[76, 5, 1]],  "DISCONNECT":[[75, 5, 0]]},
+     "PP_VBAT_FROM_PCM_R_TO_Y6_PP1V8_LDO":             {"CONNECT":[[76, 6, 1]],  "DISCONNECT":[[75, 6, 0]]},
+     "PP_VBAT_FROM_PCM_R_TO_Y7_SYS_GND":               {"CONNECT":[[76, 7, 1]],  "DISCONNECT":[[75, 7, 0]]},
+
+     "PP_VBAT_FROM_PCM_L_TO_Y0_CCSCVS_CH1":            {"CONNECT":[[77, 0, 1]],  "DISCONNECT":[[76, 0, 0]]},
+     "PP_VBAT_FROM_PCM_L_TO_Y1_CCSCVS_CH2":            {"CONNECT":[[77, 1, 1]],  "DISCONNECT":[[76, 1, 0]]},
+     "PP_VBAT_FROM_PCM_L_TO_Y2_COMM_PORT":             {"CONNECT":[[77, 2, 1]],  "DISCONNECT":[[76, 2, 0]]},
+     "PP_VBAT_FROM_PCM_L_TO_Y3_VIN_DMM_CH1_P":         {"CONNECT":[[77, 3, 1]],  "DISCONNECT":[[76, 3, 0]]},
+     "PP_VBAT_FROM_PCM_L_TO_Y4_VIN_DMM_CH2_P":         {"CONNECT":[[77, 4, 1]],  "DISCONNECT":[[76, 4, 0]]},
+     "PP_VBAT_FROM_PCM_L_TO_Y5_VIN_DMM_N":             {"CONNECT":[[77, 5, 1]],  "DISCONNECT":[[76, 5, 0]]},
+     "PP_VBAT_FROM_PCM_L_TO_Y6_PP1V8_LDO":             {"CONNECT":[[77, 6, 1]],  "DISCONNECT":[[76, 6, 0]]},
+     "PP_VBAT_FROM_PCM_L_TO_Y7_SYS_GND":               {"CONNECT":[[77, 7, 1]],  "DISCONNECT":[[76, 7, 0]]},
+
+     "PM_VBUS_EN_L_TO_Y0_CCSCVS_CH1":                  {"CONNECT":[[78, 0, 1]],  "DISCONNECT":[[78, 0, 0]]},
+     "PM_VBUS_EN_L_TO_Y1_CCSCVS_CH2":                  {"CONNECT":[[78, 1, 1]],  "DISCONNECT":[[78, 1, 0]]},
+     "PM_VBUS_EN_L_TO_Y2_COMM_PORT":                   {"CONNECT":[[78, 2, 1]],  "DISCONNECT":[[78, 2, 0]]},
+     "PM_VBUS_EN_L_TO_Y3_VIN_DMM_CH1_P":               {"CONNECT":[[78, 3, 1]],  "DISCONNECT":[[78, 3, 0]]},
+     "PM_VBUS_EN_L_TO_Y4_VIN_DMM_CH2_P":               {"CONNECT":[[78, 4, 1]],  "DISCONNECT":[[78, 4, 0]]},
+     "PM_VBUS_EN_L_TO_Y5_VIN_DMM_N":                   {"CONNECT":[[78, 5, 1]],  "DISCONNECT":[[78, 5, 0]]},
+     "PM_VBUS_EN_L_TO_Y6_PP1V8_LDO":                   {"CONNECT":[[78, 6, 1]],  "DISCONNECT":[[78, 6, 0]]},
+     "PM_VBUS_EN_L_TO_Y7_SYS_GND":                     {"CONNECT":[[78, 7, 1]],  "DISCONNECT":[[78, 7, 0]]},
+
+     "VBUS_WKUP_TO_Y0_CCSCVS_CH1":                     {"CONNECT":[[79, 0, 1]],  "DISCONNECT":[[79, 0, 0]]},
+     "VBUS_WKUP_TO_Y1_CCSCVS_CH2":                     {"CONNECT":[[79, 1, 1]],  "DISCONNECT":[[79, 1, 0]]},
+     "VBUS_WKUP_TO_Y2_COMM_PORT":                      {"CONNECT":[[79, 2, 1]],  "DISCONNECT":[[79, 2, 0]]},
+     "VBUS_WKUP_TO_Y3_VIN_DMM_CH1_P":                  {"CONNECT":[[79, 3, 1]],  "DISCONNECT":[[79, 3, 0]]},
+     "VBUS_WKUP_TO_Y4_VIN_DMM_CH2_P":                  {"CONNECT":[[79, 4, 1]],  "DISCONNECT":[[79, 4, 0]]},
+     "VBUS_WKUP_TO_Y5_VIN_DMM_N":                      {"CONNECT":[[79, 5, 1]],  "DISCONNECT":[[79, 5, 0]]},
+     "VBUS_WKUP_TO_Y6_PP1V8_LDO":                      {"CONNECT":[[79, 6, 1]],  "DISCONNECT":[[79, 6, 0]]},
+     "VBUS_WKUP_TO_Y7_SYS_GND":                        {"CONNECT":[[79, 7, 1]],  "DISCONNECT":[[79, 7, 0]]},
+
+     "PWRMUX_OV1_TO_Y0_CCSCVS_CH1":                    {"CONNECT":[[80, 0, 1]],  "DISCONNECT":[[80, 0, 0]]},
+     "PWRMUX_OV1_TO_Y1_CCSCVS_CH2":                    {"CONNECT":[[80, 1, 1]],  "DISCONNECT":[[80, 1, 0]]},
+     "PWRMUX_OV1_TO_Y2_COMM_PORT":                     {"CONNECT":[[80, 2, 1]],  "DISCONNECT":[[80, 2, 0]]},
+     "PWRMUX_OV1_TO_Y3_VIN_DMM_CH1_P":                 {"CONNECT":[[80, 3, 1]],  "DISCONNECT":[[80, 3, 0]]},
+     "PWRMUX_OV1_TO_Y4_VIN_DMM_CH2_P":                 {"CONNECT":[[80, 4, 1]],  "DISCONNECT":[[80, 4, 0]]},
+     "PWRMUX_OV1_TO_Y5_VIN_DMM_N":                     {"CONNECT":[[80, 5, 1]],  "DISCONNECT":[[80, 5, 0]]},
+     "PWRMUX_OV1_TO_Y6_PP1V8_LDO":                     {"CONNECT":[[80, 6, 1]],  "DISCONNECT":[[80, 6, 0]]},
+     "PWRMUX_OV1_TO_Y7_SYS_GND":                       {"CONNECT":[[80, 7, 1]],  "DISCONNECT":[[80, 7, 0]]},
+
+     "SW_EN_RIGHT_TO_Y0_CCSCVS_CH1":                   {"CONNECT":[[81, 0, 1]],  "DISCONNECT":[[81, 0, 0]]},
+     "SW_EN_RIGHT_TO_Y1_CCSCVS_CH2":                   {"CONNECT":[[81, 1, 1]],  "DISCONNECT":[[81, 1, 0]]},
+     "SW_EN_RIGHT_TO_Y2_COMM_PORT":                    {"CONNECT":[[81, 2, 1]],  "DISCONNECT":[[81, 2, 0]]},
+     "SW_EN_RIGHT_TO_Y3_VIN_DMM_CH1_P":                {"CONNECT":[[81, 3, 1]],  "DISCONNECT":[[81, 3, 0]]},
+     "SW_EN_RIGHT_TO_Y4_VIN_DMM_CH2_P":                {"CONNECT":[[81, 4, 1]],  "DISCONNECT":[[81, 4, 0]]},
+     "SW_EN_RIGHT_TO_Y5_VIN_DMM_N":                    {"CONNECT":[[81, 5, 1]],  "DISCONNECT":[[81, 5, 0]]},
+     "SW_EN_RIGHT_TO_Y6_PP1V8_LDO":                    {"CONNECT":[[81, 6, 1]],  "DISCONNECT":[[81, 6, 0]]},
+     "SW_EN_RIGHT_TO_Y7_SYS_GND":                      {"CONNECT":[[81, 7, 1]],  "DISCONNECT":[[81, 7, 0]]},
+
+     "COMM_CAL_PORT_P_TO_Y0_CCSCVS_CH1":               {"CONNECT":[[82, 0, 1]],  "DISCONNECT":[[82, 0, 0]]},
+     "COMM_CAL_PORT_P_TO_Y1_CCSCVS_CH2":               {"CONNECT":[[82, 1, 1]],  "DISCONNECT":[[82, 1, 0]]},
+     "COMM_CAL_PORT_P_TO_Y2_COMM_PORT":                {"CONNECT":[[82, 2, 1]],  "DISCONNECT":[[82, 2, 0]]},
+     "COMM_CAL_PORT_P_TO_Y3_VIN_DMM_CH1_P":            {"CONNECT":[[82, 3, 1]],  "DISCONNECT":[[82, 3, 0]]},
+     "COMM_CAL_PORT_P_TO_Y4_VIN_DMM_CH2_P":            {"CONNECT":[[82, 4, 1]],  "DISCONNECT":[[82, 4, 0]]},
+     "COMM_CAL_PORT_P_TO_Y5_VIN_DMM_N":                {"CONNECT":[[82, 5, 1]],  "DISCONNECT":[[82, 5, 0]]},
+     "COMM_CAL_PORT_P_TO_Y6_PP1V8_LDO":                {"CONNECT":[[82, 6, 1]],  "DISCONNECT":[[82, 6, 0]]},
+     "COMM_CAL_PORT_P_TO_Y7_SYS_GND":                  {"CONNECT":[[82, 7, 1]],  "DISCONNECT":[[82, 7, 0]]},
+
+     "COMM_CAL_PORT_N_TO_Y0_CCSCVS_CH1":               {"CONNECT":[[83, 0, 1]],  "DISCONNECT":[[83, 0, 0]]},
+     "COMM_CAL_PORT_N_TO_Y1_CCSCVS_CH2":               {"CONNECT":[[83, 1, 1]],  "DISCONNECT":[[83, 1, 0]]},
+     "COMM_CAL_PORT_N_TO_Y2_COMM_PORT":                {"CONNECT":[[83, 2, 1]],  "DISCONNECT":[[83, 2, 0]]},
+     "COMM_CAL_PORT_N_TO_Y3_VIN_DMM_CH1_P":            {"CONNECT":[[83, 3, 1]],  "DISCONNECT":[[83, 3, 0]]},
+     "COMM_CAL_PORT_N_TO_Y4_VIN_DMM_CH2_P":            {"CONNECT":[[83, 4, 1]],  "DISCONNECT":[[83, 4, 0]]},
+     "COMM_CAL_PORT_N_TO_Y5_VIN_DMM_N":                {"CONNECT":[[83, 5, 1]],  "DISCONNECT":[[83, 5, 0]]},
+     "COMM_CAL_PORT_N_TO_Y6_PP1V8_LDO":                {"CONNECT":[[83, 6, 1]],  "DISCONNECT":[[83, 6, 0]]},
+     "COMM_CAL_PORT_N_TO_Y7_SYS_GND":                  {"CONNECT":[[83, 7, 1]],  "DISCONNECT":[[83, 7, 0]]},
+
+     "PULL_DOWN_499R_TO_Y0_CCSCVS_CH1":                {"CONNECT":[[84, 0, 1]],  "DISCONNECT":[[84, 0, 0]]},
+     "PULL_DOWN_499R_TO_Y1_CCSCVS_CH2":                {"CONNECT":[[84, 1, 1]],  "DISCONNECT":[[84, 1, 0]]},
+     "PULL_DOWN_499R_TO_Y2_COMM_PORT":                 {"CONNECT":[[84, 2, 1]],  "DISCONNECT":[[84, 2, 0]]},
+     "PULL_DOWN_499R_TO_Y3_VIN_DMM_CH1_P":             {"CONNECT":[[84, 3, 1]],  "DISCONNECT":[[84, 3, 0]]},
+     "PULL_DOWN_499R_TO_Y4_VIN_DMM_CH2_P":             {"CONNECT":[[84, 4, 1]],  "DISCONNECT":[[84, 4, 0]]},
+     "PULL_DOWN_499R_TO_Y5_VIN_DMM_N":                 {"CONNECT":[[84, 5, 1]],  "DISCONNECT":[[84, 5, 0]]},
+     "PULL_DOWN_499R_TO_Y6_PP1V8_LDO":                 {"CONNECT":[[84, 6, 1]],  "DISCONNECT":[[84, 6, 0]]},
+     "PULL_DOWN_499R_TO_Y7_SYS_GND":                   {"CONNECT":[[84, 7, 1]],  "DISCONNECT":[[84, 7, 0]]},
+
+     "PC0_SPARE_TO_Y0_CCSCVS_CH1":                     {"CONNECT":[[85, 0, 1]],  "DISCONNECT":[[85, 0, 0]]},
+     "PC0_SPARE_TO_Y1_CCSCVS_CH2":                     {"CONNECT":[[85, 1, 1]],  "DISCONNECT":[[85, 1, 0]]},
+     "PC0_SPARE_TO_Y2_COMM_PORT":                      {"CONNECT":[[85, 2, 1]],  "DISCONNECT":[[85, 2, 0]]},
+     "PC0_SPARE_TO_Y3_VIN_DMM_CH1_P":                  {"CONNECT":[[85, 3, 1]],  "DISCONNECT":[[85, 3, 0]]},
+     "PC0_SPARE_TO_Y4_VIN_DMM_CH2_P":                  {"CONNECT":[[85, 4, 1]],  "DISCONNECT":[[85, 4, 0]]},
+     "PC0_SPARE_TO_Y5_VIN_DMM_N":                      {"CONNECT":[[85, 5, 1]],  "DISCONNECT":[[85, 5, 0]]},
+     "PC0_SPARE_TO_Y6_PP1V8_LDO":                      {"CONNECT":[[85, 6, 1]],  "DISCONNECT":[[85, 6, 0]]},
+     "PC0_SPARE_TO_Y7_SYS_GND":                        {"CONNECT":[[85, 7, 1]],  "DISCONNECT":[[85, 7, 0]]},
+
+     "PWRMUX_SEL_L_TO_Y0_CCSCVS_CH1":                  {"CONNECT":[[86, 0, 1]],  "DISCONNECT":[[86, 0, 0]]},
+     "PWRMUX_SEL_L_TO_Y1_CCSCVS_CH2":                  {"CONNECT":[[86, 1, 1]],  "DISCONNECT":[[86, 1, 0]]},
+     "PWRMUX_SEL_L_TO_Y2_COMM_PORT":                   {"CONNECT":[[86, 2, 1]],  "DISCONNECT":[[86, 2, 0]]},
+     "PWRMUX_SEL_L_TO_Y3_VIN_DMM_CH1_P":               {"CONNECT":[[86, 3, 1]],  "DISCONNECT":[[86, 3, 0]]},
+     "PWRMUX_SEL_L_TO_Y4_VIN_DMM_CH2_P":               {"CONNECT":[[86, 4, 1]],  "DISCONNECT":[[86, 4, 0]]},
+     "PWRMUX_SEL_L_TO_Y5_VIN_DMM_N":                   {"CONNECT":[[86, 5, 1]],  "DISCONNECT":[[86, 5, 0]]},
+     "PWRMUX_SEL_L_TO_Y6_PP1V8_LDO":                   {"CONNECT":[[86, 6, 1]],  "DISCONNECT":[[86, 6, 0]]},
+     "PWRMUX_SEL_L_TO_Y7_SYS_GND":                     {"CONNECT":[[86, 7, 1]],  "DISCONNECT":[[86, 7, 0]]},
+
+     "PWRMUX_ST_TO_Y0_CCSCVS_CH1":                     {"CONNECT":[[87, 0, 1]],  "DISCONNECT":[[87, 0, 0]]},
+     "PWRMUX_ST_TO_Y1_CCSCVS_CH2":                     {"CONNECT":[[87, 1, 1]],  "DISCONNECT":[[87, 1, 0]]},
+     "PWRMUX_ST_TO_Y2_COMM_PORT":                      {"CONNECT":[[87, 2, 1]],  "DISCONNECT":[[87, 2, 0]]},
+     "PWRMUX_ST_TO_Y3_VIN_DMM_CH1_P":                  {"CONNECT":[[87, 3, 1]],  "DISCONNECT":[[87, 3, 0]]},
+     "PWRMUX_ST_TO_Y4_VIN_DMM_CH2_P":                  {"CONNECT":[[87, 4, 1]],  "DISCONNECT":[[87, 4, 0]]},
+     "PWRMUX_ST_TO_Y5_VIN_DMM_N":                      {"CONNECT":[[87, 5, 1]],  "DISCONNECT":[[87, 5, 0]]},
+     "PWRMUX_ST_TO_Y6_PP1V8_LDO":                      {"CONNECT":[[87, 6, 1]],  "DISCONNECT":[[87, 6, 0]]},
+     "PWRMUX_ST_TO_Y7_SYS_GND":                        {"CONNECT":[[87, 7, 1]],  "DISCONNECT":[[87, 7, 0]]},
+
+     "PWRMUX_PR1_TO_Y0_CCSCVS_CH1":                    {"CONNECT":[[88, 0, 1]],  "DISCONNECT":[[88, 0, 0]]},
+     "PWRMUX_PR1_TO_Y1_CCSCVS_CH2":                    {"CONNECT":[[88, 1, 1]],  "DISCONNECT":[[88, 1, 0]]},
+     "PWRMUX_PR1_TO_Y2_COMM_PORT":                     {"CONNECT":[[88, 2, 1]],  "DISCONNECT":[[88, 2, 0]]},
+     "PWRMUX_PR1_TO_Y3_VIN_DMM_CH1_P":                 {"CONNECT":[[88, 3, 1]],  "DISCONNECT":[[88, 3, 0]]},
+     "PWRMUX_PR1_TO_Y4_VIN_DMM_CH2_P":                 {"CONNECT":[[88, 4, 1]],  "DISCONNECT":[[88, 4, 0]]},
+     "PWRMUX_PR1_TO_Y5_VIN_DMM_N":                     {"CONNECT":[[88, 5, 1]],  "DISCONNECT":[[88, 5, 0]]},
+     "PWRMUX_PR1_TO_Y6_PP1V8_LDO":                     {"CONNECT":[[88, 6, 1]],  "DISCONNECT":[[88, 6, 0]]},
+     "PWRMUX_PR1_TO_Y7_SYS_GND":                       {"CONNECT":[[88, 7, 1]],  "DISCONNECT":[[88, 7, 0]]},
+
+     "PWRMUX_OV2_TO_Y0_CCSCVS_CH1":                    {"CONNECT":[[89, 0, 1]],  "DISCONNECT":[[89, 0, 0]]},
+     "PWRMUX_OV2_TO_Y1_CCSCVS_CH2":                    {"CONNECT":[[89, 1, 1]],  "DISCONNECT":[[89, 1, 0]]},
+     "PWRMUX_OV2_TO_Y2_COMM_PORT":                     {"CONNECT":[[89, 2, 1]],  "DISCONNECT":[[89, 2, 0]]},
+     "PWRMUX_OV2_TO_Y3_VIN_DMM_CH1_P":                 {"CONNECT":[[89, 3, 1]],  "DISCONNECT":[[89, 3, 0]]},
+     "PWRMUX_OV2_TO_Y4_VIN_DMM_CH2_P":                 {"CONNECT":[[89, 4, 1]],  "DISCONNECT":[[89, 4, 0]]},
+     "PWRMUX_OV2_TO_Y5_VIN_DMM_N":                     {"CONNECT":[[89, 5, 1]],  "DISCONNECT":[[89, 5, 0]]},
+     "PWRMUX_OV2_TO_Y6_PP1V8_LDO":                     {"CONNECT":[[89, 6, 1]],  "DISCONNECT":[[89, 6, 0]]},
+     "PWRMUX_OV2_TO_Y7_SYS_GND":                       {"CONNECT":[[89, 7, 1]],  "DISCONNECT":[[89, 7, 0]]},
+
+     "SW_LEFT_ISET_TO_Y0_CCSCVS_CH1":                  {"CONNECT":[[90, 0, 1]],  "DISCONNECT":[[90, 0, 0]]},
+     "SW_LEFT_ISET_TO_Y1_CCSCVS_CH2":                  {"CONNECT":[[90, 1, 1]],  "DISCONNECT":[[90, 1, 0]]},
+     "SW_LEFT_ISET_TO_Y2_COMM_PORT":                   {"CONNECT":[[90, 2, 1]],  "DISCONNECT":[[90, 2, 0]]},
+     "SW_LEFT_ISET_TO_Y3_VIN_DMM_CH1_P":               {"CONNECT":[[90, 3, 1]],  "DISCONNECT":[[90, 3, 0]]},
+     "SW_LEFT_ISET_TO_Y4_VIN_DMM_CH2_P":               {"CONNECT":[[90, 4, 1]],  "DISCONNECT":[[90, 4, 0]]},
+     "SW_LEFT_ISET_TO_Y5_VIN_DMM_N":                   {"CONNECT":[[90, 5, 1]],  "DISCONNECT":[[90, 5, 0]]},
+     "SW_LEFT_ISET_TO_Y6_PP1V8_LDO":                   {"CONNECT":[[90, 6, 1]],  "DISCONNECT":[[90, 6, 0]]},
+     "SW_LEFT_ISET_TO_Y7_SYS_GND":                     {"CONNECT":[[90, 7, 1]],  "DISCONNECT":[[90, 7, 0]]},
+
+     "SW_RIGHT_ISET_TO_Y0_CCSCVS_CH1":                 {"CONNECT":[[91, 0, 1]],  "DISCONNECT":[[91, 0, 0]]},
+     "SW_RIGHT_ISET_TO_Y1_CCSCVS_CH2":                 {"CONNECT":[[91, 1, 1]],  "DISCONNECT":[[91, 1, 0]]},
+     "SW_RIGHT_ISET_TO_Y2_COMM_PORT":                  {"CONNECT":[[91, 2, 1]],  "DISCONNECT":[[91, 2, 0]]},
+     "SW_RIGHT_ISET_TO_Y3_VIN_DMM_CH1_P":              {"CONNECT":[[91, 3, 1]],  "DISCONNECT":[[91, 3, 0]]},
+     "SW_RIGHT_ISET_TO_Y4_VIN_DMM_CH2_P":              {"CONNECT":[[91, 4, 1]],  "DISCONNECT":[[91, 4, 0]]},
+     "SW_RIGHT_ISET_TO_Y5_VIN_DMM_N":                  {"CONNECT":[[91, 5, 1]],  "DISCONNECT":[[91, 5, 0]]},
+     "SW_RIGHT_ISET_TO_Y6_PP1V8_LDO":                  {"CONNECT":[[91, 6, 1]],  "DISCONNECT":[[91, 6, 0]]},
+     "SW_RIGHT_ISET_TO_Y7_SYS_GND":                    {"CONNECT":[[91, 7, 1]],  "DISCONNECT":[[91, 7, 0]]},
+
+     "BUD_PRECHG_LEFT_TO_Y0_CCSCVS_CH1":               {"CONNECT":[[92, 0, 1]],  "DISCONNECT":[[92, 0, 0]]},
+     "BUD_PRECHG_LEFT_TO_Y1_CCSCVS_CH2":               {"CONNECT":[[92, 1, 1]],  "DISCONNECT":[[92, 1, 0]]},
+     "BUD_PRECHG_LEFT_TO_Y2_COMM_PORT":                {"CONNECT":[[92, 2, 1]],  "DISCONNECT":[[92, 2, 0]]},
+     "BUD_PRECHG_LEFT_TO_Y3_VIN_DMM_CH1_P":            {"CONNECT":[[92, 3, 1]],  "DISCONNECT":[[92, 3, 0]]},
+     "BUD_PRECHG_LEFT_TO_Y4_VIN_DMM_CH2_P":            {"CONNECT":[[92, 4, 1]],  "DISCONNECT":[[92, 4, 0]]},
+     "BUD_PRECHG_LEFT_TO_Y5_VIN_DMM_N":                {"CONNECT":[[92, 5, 1]],  "DISCONNECT":[[92, 5, 0]]},
+     "BUD_PRECHG_LEFT_TO_Y6_PP1V8_LDO":                {"CONNECT":[[92, 6, 1]],  "DISCONNECT":[[92, 6, 0]]},
+     "BUD_PRECHG_LEFT_TO_Y7_SYS_GND":                  {"CONNECT":[[92, 7, 1]],  "DISCONNECT":[[92, 7, 0]]},
+
+     "TP_CKT_EN_LEFT_TO_Y0_CCSCVS_CH1":                {"CONNECT":[[93, 0, 1]],  "DISCONNECT":[[93, 0, 0]]},
+     "TP_CKT_EN_LEFT_TO_Y1_CCSCVS_CH2":                {"CONNECT":[[93, 1, 1]],  "DISCONNECT":[[93, 1, 0]]},
+     "TP_CKT_EN_LEFT_TO_Y2_COMM_PORT":                 {"CONNECT":[[93, 2, 1]],  "DISCONNECT":[[93, 2, 0]]},
+     "TP_CKT_EN_LEFT_TO_Y3_VIN_DMM_CH1_P":             {"CONNECT":[[93, 3, 1]],  "DISCONNECT":[[93, 3, 0]]},
+     "TP_CKT_EN_LEFT_TO_Y4_VIN_DMM_CH2_P":             {"CONNECT":[[93, 4, 1]],  "DISCONNECT":[[93, 4, 0]]},
+     "TP_CKT_EN_LEFT_TO_Y5_VIN_DMM_N":                 {"CONNECT":[[93, 5, 1]],  "DISCONNECT":[[93, 5, 0]]},
+     "TP_CKT_EN_LEFT_TO_Y6_PP1V8_LDO":                 {"CONNECT":[[93, 6, 1]],  "DISCONNECT":[[93, 6, 0]]},
+     "TP_CKT_EN_LEFT_TO_Y7_SYS_GND":                   {"CONNECT":[[93, 7, 1]],  "DISCONNECT":[[93, 7, 0]]},
+
+     "BUD_PRECHG_RIGHT_TO_Y0_CCSCVS_CH1":              {"CONNECT":[[94, 0, 1]],  "DISCONNECT":[[94, 0, 0]]},
+     "BUD_PRECHG_RIGHT_TO_Y1_CCSCVS_CH2":              {"CONNECT":[[94, 1, 1]],  "DISCONNECT":[[94, 1, 0]]},
+     "BUD_PRECHG_RIGHT_TO_Y2_COMM_PORT":               {"CONNECT":[[94, 2, 1]],  "DISCONNECT":[[94, 2, 0]]},
+     "BUD_PRECHG_RIGHT_TO_Y3_VIN_DMM_CH1_P":           {"CONNECT":[[94, 3, 1]],  "DISCONNECT":[[94, 3, 0]]},
+     "BUD_PRECHG_RIGHT_TO_Y4_VIN_DMM_CH2_P":           {"CONNECT":[[94, 4, 1]],  "DISCONNECT":[[94, 4, 0]]},
+     "BUD_PRECHG_RIGHT_TO_Y5_VIN_DMM_N":               {"CONNECT":[[94, 5, 1]],  "DISCONNECT":[[94, 5, 0]]},
+     "BUD_PRECHG_RIGHT_TO_Y6_PP1V8_LDO":               {"CONNECT":[[94, 6, 1]],  "DISCONNECT":[[94, 6, 0]]},
+     "BUD_PRECHG_RIGHT_TO_Y7_SYS_GND":                 {"CONNECT":[[94, 7, 1]],  "DISCONNECT":[[94, 7, 0]]},
+
+     "CKT_EN_RIGHT_TO_Y0_CCSCVS_CH1":                  {"CONNECT":[[95, 0, 1]],  "DISCONNECT":[[95, 0, 0]]},
+     "CKT_EN_RIGHT_TO_Y1_CCSCVS_CH2":                  {"CONNECT":[[95, 1, 1]],  "DISCONNECT":[[95, 1, 0]]},
+     "CKT_EN_RIGHT_TO_Y2_COMM_PORT":                   {"CONNECT":[[95, 2, 1]],  "DISCONNECT":[[95, 2, 0]]},
+     "CKT_EN_RIGHT_TO_Y3_VIN_DMM_CH1_P":               {"CONNECT":[[95, 3, 1]],  "DISCONNECT":[[95, 3, 0]]},
+     "CKT_EN_RIGHT_TO_Y4_VIN_DMM_CH2_P":               {"CONNECT":[[95, 4, 1]],  "DISCONNECT":[[95, 4, 0]]},
+     "CKT_EN_RIGHT_TO_Y5_VIN_DMM_N":                   {"CONNECT":[[95, 5, 1]],  "DISCONNECT":[[95, 5, 0]]},
+     "CKT_EN_RIGHT_TO_Y6_PP1V8_LDO":                   {"CONNECT":[[95, 6, 1]],  "DISCONNECT":[[95, 6, 0]]},
+     "CKT_EN_RIGHT_TO_Y7_SYS_GND":                     {"CONNECT":[[95, 7, 1]],  "DISCONNECT":[[95, 7, 0]]},
+     
+     "DCR_AC1_C_CH1": {
+          "CONNECT": [
+               ["MUX_TO_MATRIX_SEL_TO_DCR_AC1_C_CH1", "CONNECT"],
+               ["MEASRUE_WP_VOLTAGE_TO_Y0_CCSCVS_CH1", "CONNECT"] ,
+               ["MEASRUE_WP_VOLTAGE_TO_Y4_VIN_DMM_CH2_P", "CONNECT"]
+          ],
+          "DISCONNECT": [
+               ["MUX_TO_MATRIX_SEL_TO_DCR_AC1_C_CH1", "DISCONNECT"],
+               ["MEASRUE_WP_VOLTAGE_TO_Y0_CCSCVS_CH1", "DISCONNECT"] ,
+               ["MEASRUE_WP_VOLTAGE_TO_Y4_VIN_DMM_CH2_P", "DISCONNECT"]          
+          ]
+     },
+     "DCR_AC2_C_CH1": {
+          "CONNECT": [
+               ["MUX_TO_MATRIX_SEL_TO_DCR_AC2_C_CH1", "CONNECT"],
+               ["MEASRUE_WP_VOLTAGE_TO_Y0_CCSCVS_CH1", "CONNECT"] ,
+               ["MEASRUE_WP_VOLTAGE_TO_Y4_VIN_DMM_CH2_P", "CONNECT"]
+          ],
+          "DISCONNECT": [
+               ["MUX_TO_MATRIX_SEL_TO_DCR_AC1_C_CH1", "DISCONNECT"],
+               ["MEASRUE_WP_VOLTAGE_TO_Y0_CCSCVS_CH1", "DISCONNECT"] ,
+               ["MEASRUE_WP_VOLTAGE_TO_Y4_VIN_DMM_CH2_P", "DISCONNECT"]          
+          ]
+     },
+     "DCR_PPVRECT_CH1": {
+          "CONNECT": [
+               ["MUX_TO_MATRIX_SEL_TO_TP_PPVRECT_CH1", "CONNECT"],
+               ["MEASRUE_WP_VOLTAGE_TO_Y0_CCSCVS_CH1", "CONNECT"] ,
+               ["MEASRUE_WP_VOLTAGE_TO_Y4_VIN_DMM_CH2_P", "CONNECT"]
+          ],
+          "DISCONNECT": [
+               ["MUX_TO_MATRIX_SEL_TO_TP_PPVRECT_CH1", "DISCONNECT"],
+               ["MEASRUE_WP_VOLTAGE_TO_Y0_CCSCVS_CH1", "DISCONNECT"] ,
+               ["MEASRUE_WP_VOLTAGE_TO_Y4_VIN_DMM_CH2_P", "DISCONNECT"]          
+          ]
+     },
+     "DCR_PPVOUT_WP_SNS_CH1": {
+          "CONNECT": [
+               ["MUX_TO_MATRIX_SEL_TO_TP_PPVOUT_WP_SNS_CH1", "CONNECT"],
+               ["MEASRUE_WP_VOLTAGE_TO_Y0_CCSCVS_CH1", "CONNECT"] ,
+               ["MEASRUE_WP_VOLTAGE_TO_Y4_VIN_DMM_CH2_P", "CONNECT"]
+          ],
+          "DISCONNECT": [
+               ["MUX_TO_MATRIX_SEL_TO_TP_PPVOUT_WP_SNS_CH1", "DISCONNECT"],
+               ["MEASRUE_WP_VOLTAGE_TO_Y0_CCSCVS_CH1", "DISCONNECT"] ,
+               ["MEASRUE_WP_VOLTAGE_TO_Y4_VIN_DMM_CH2_P", "DISCONNECT"]          
+          ]
+     },
+     "DCR_PPDCIN_MUX_OUT_SNS_CH1": {
+          "CONNECT": [
+               ["MUX_TO_MATRIX_SEL_TO_TP_PPDCIN_MUX_OUT_SNS_CH1", "CONNECT"],
+               ["MEASRUE_WP_VOLTAGE_TO_Y0_CCSCVS_CH1", "CONNECT"] ,
+               ["MEASRUE_WP_VOLTAGE_TO_Y4_VIN_DMM_CH2_P", "CONNECT"]
+          ],
+          "DISCONNECT": [
+               ["MUX_TO_MATRIX_SEL_TO_TP_PPDCIN_MUX_OUT_SNS_CH1", "DISCONNECT"],
+               ["MEASRUE_WP_VOLTAGE_TO_Y0_CCSCVS_CH1", "DISCONNECT"] ,
+               ["MEASRUE_WP_VOLTAGE_TO_Y4_VIN_DMM_CH2_P", "DISCONNECT"]          
+          ]
+     },
+     "DCR_PP_VBUS_RVP_CH1": {
+          "CONNECT": [
+               ["MUX_TO_MATRIX_SEL_TO_PP_VBUS_RVP", "CONNECT"],
+               ["MEASRUE_WP_VOLTAGE_TO_Y0_CCSCVS_CH1", "CONNECT"] ,
+               ["MEASRUE_WP_VOLTAGE_TO_Y4_VIN_DMM_CH2_P", "CONNECT"]
+          ],
+          "DISCONNECT": [
+               ["MUX_TO_MATRIX_SEL_TO_PP_VBUS_RVP", "DISCONNECT"],
+               ["MEASRUE_WP_VOLTAGE_TO_Y0_CCSCVS_CH1", "DISCONNECT"] ,
+               ["MEASRUE_WP_VOLTAGE_TO_Y4_VIN_DMM_CH2_P", "DISCONNECT"]          
+          ]
+     },
+     "DCR_IEXT_WP_CH1": {
+          "CONNECT": [
+               ["MUX_TO_MATRIX_SEL_TO_TP_IEXT_WP_CH1", "CONNECT"],
+               ["MEASRUE_WP_VOLTAGE_TO_Y0_CCSCVS_CH1", "CONNECT"] ,
+               ["MEASRUE_WP_VOLTAGE_TO_Y4_VIN_DMM_CH2_P", "CONNECT"]
+          ],
+          "DISCONNECT": [
+               ["MUX_TO_MATRIX_SEL_TO_TP_IEXT_WP_CH1", "DISCONNECT"],
+               ["MEASRUE_WP_VOLTAGE_TO_Y0_CCSCVS_CH1", "DISCONNECT"] ,
+               ["MEASRUE_WP_VOLTAGE_TO_Y4_VIN_DMM_CH2_P", "DISCONNECT"]          
+          ]
+     },
+     "DMM_TO_PP_VBUS_RVP_CH1": {
+          "CONNECT": [
+               ["MUX_TO_MATRIX_SEL_TO_PP_VBUS_RVP", "CONNECT"],
+               ["MEASRUE_WP_VOLTAGE_TO_Y3_VIN_DMM_CH1_P", "CONNECT"]
+          ],
+          "DISCONNECT": [
+               ["MUX_TO_MATRIX_SEL_TO_PP_VBUS_RVP", "DISCONNECT"],
+               ["MEASRUE_WP_VOLTAGE_TO_Y3_VIN_DMM_CH1_P", "DISCONNECT"]   
+          ]
+     },
+     "DMM_TP_PPVRECT_CH1": {
+          "CONNECT": [
+               ["MUX_TO_MATRIX_SEL_TO_HALF_TP_PPVRECT_CH1", "CONNECT"],
+               ["MEASRUE_WP_VOLTAGE_TO_Y3_VIN_DMM_CH1_P", "CONNECT"]
+          ],
+          "DISCONNECT": [
+               ["MUX_TO_MATRIX_SEL_TO_HALF_TP_PPVRECT_CH1", "DISCONNECT"],
+               ["MEASRUE_WP_VOLTAGE_TO_Y3_VIN_DMM_CH1_P", "DISCONNECT"]   
+          ]
+     },
+     "DMM_TP_PPDCIN_MUX_OUT_SNS_CH1": {
+          "CONNECT": [
+               ["MUX_TO_MATRIX_SEL_TO_HALF_TP_PPDCIN_MUX_OUT_SNS_CH1", "CONNECT"],
+               ["MEASRUE_WP_VOLTAGE_TO_Y3_VIN_DMM_CH1_P", "CONNECT"]
+          ],
+          "DISCONNECT": [
+               ["MUX_TO_MATRIX_SEL_TO_HALF_TP_PPDCIN_MUX_OUT_SNS_CH1", "DISCONNECT"],
+               ["MEASRUE_WP_VOLTAGE_TO_Y3_VIN_DMM_CH1_P", "DISCONNECT"]   
+          ]
+     },
+     "DISCHARGE_TO_PP_VBUS_RVP_CH1": {
+          "CONNECT": [
+               ["MUX_TO_MATRIX_SEL_TO_PP_VBUS_RVP", "CONNECT"],
+               ["MEASRUE_WP_VOLTAGE_TO_Y2_COMM_PORT", "CONNECT"]
+          ],
+          "DISCONNECT": [
+               ["MUX_TO_MATRIX_SEL_TO_PP_VBUS_RVP", "DISCONNECT"],
+               ["MEASRUE_WP_VOLTAGE_TO_Y2_COMM_PORT", "DISCONNECT"]   
+          ]
+     },
+     "DISCHARGE_TP_PPVRECT_CH1": {
+          "CONNECT": [
+               ["MUX_TO_MATRIX_SEL_TO_HALF_TP_PPVRECT_CH1", "CONNECT"],
+               ["MEASRUE_WP_VOLTAGE_TO_Y2_COMM_PORT", "CONNECT"]
+          ],
+          "DISCONNECT": [
+               ["MUX_TO_MATRIX_SEL_TO_HALF_TP_PPVRECT_CH1", "DISCONNECT"],
+               ["MEASRUE_WP_VOLTAGE_TO_Y2_COMM_PORT", "DISCONNECT"]   
+          ]
+     },
+     "DISCHARGE_TP_PPDCIN_MUX_OUT_SNS_CH1": {
+          "CONNECT": [
+               ["MUX_TO_MATRIX_SEL_TO_HALF_TP_PPDCIN_MUX_OUT_SNS_CH1", "CONNECT"],
+               ["MEASRUE_WP_VOLTAGE_TO_Y2_COMM_PORT", "CONNECT"]
+          ],
+          "DISCONNECT": [
+               ["MUX_TO_MATRIX_SEL_TO_HALF_TP_PPDCIN_MUX_OUT_SNS_CH1", "DISCONNECT"],
+               ["MEASRUE_WP_VOLTAGE_TO_Y2_COMM_PORT", "DISCONNECT"]   
+          ]
+     },
+     "TP_PPVOUT_WP_SNS_CH1": {
+          "CONNECT": [
+               ["MUX_TO_MATRIX_SEL_TO_HALF_TP_PPVOUT_WP_SNS_CH1", "CONNECT"],
+               ["MEASRUE_WP_VOLTAGE_TO_Y3_VIN_DMM_CH1_P", "CONNECT"]
+          ],
+          "DISCONNECT": [
+               ["MUX_TO_MATRIX_SEL_TO_HALF_TP_PPVOUT_WP_SNS_CH1", "DISCONNECT"],
+               ["MEASRUE_WP_VOLTAGE_TO_Y3_VIN_DMM_CH1_P", "DISCONNECT"]   
+          ]
+     },
+     "TO_PP_VBUS_RVP_CCSCVS_CH1": {
+          "CONNECT": [
+               ["MUX_TO_MATRIX_SEL_TO_PP_VBUS_RVP", "CONNECT"],
+               ["MEASRUE_WP_VOLTAGE_TO_Y0_CCSCVS_CH1", "CONNECT"]
+          ],
+          "DISCONNECT": [
+               ["MUX_TO_MATRIX_SEL_TO_PP_VBUS_RVP", "DISCONNECT"],
+               ["MEASRUE_WP_VOLTAGE_TO_Y0_CCSCVS_CH1", "DISCONNECT"]   
+          ]
+     },
+     "PMID_LOAD": {
+          "CONNECT": [
+               ["PULL_DOWN_499R_TO_Y2_COMM_PORT", "CONNECT"],
+               ["PP_CHG_PMID_TO_Y2_COMM_PORT", "CONNECT"]
+          ],
+          "DISCONNECT": [
+               ["PULL_DOWN_499R_TO_Y2_COMM_PORT", "DISCONNECT"],
+               ["PP_CHG_PMID_TO_Y2_COMM_PORT", "DISCONNECT"]   
+          ]
+     },
+     "WP_POWER_ENABLE": {
+          "CONNECT": [
+               ["WP_SEL", "CONNECT"],
+               ["WP_PWM", "CONNECT"],
+               ["WP_OUTPUT", "CONNECT"]
+          ],
+          "DISCONNECT": [
+               ["WP_SEL", "DISCONNECT"],
+               ["WP_PWM", "DISCONNECT"],
+               ["WP_OUTPUT", "DISCONNECT"]
+          ]
+     },
+     "LID_DETECT_BTB_TO_GND": {
+          "CONNECT": [
+               ["LID_DETECT_BTB_TO_Y6_PP1V8_LDO", "DISCONNECT"],
+               ["LID_DETECT_BTB_TO_Y7_SYS_GND", "CONNECT"]  
+          ],
+          "DISCONNECT": [
+               ["LID_DETECT_BTB_TO_Y6_PP1V8_LDO", "DISCONNECT"],
+               ["LID_DETECT_BTB_TO_Y7_SYS_GND", "DISCONNECT"]
+          ]
+     },
+     "LID_DETECT_BTB_TO_1V8": {
+          "CONNECT": [
+               ["LID_DETECT_BTB_TO_Y7_SYS_GND", "DISCONNECT"],
+               ["LID_DETECT_BTB_TO_Y6_PP1V8_LDO", "CONNECT"] 
+          ],
+          "DISCONNECT": [
+               ["LID_DETECT_BTB_TO_Y6_PP1V8_LDO", "DISCONNECT"],
+               ["LID_DETECT_BTB_TO_Y7_SYS_GND", "DISCONNECT"]
+          ]
+     }                        
+}

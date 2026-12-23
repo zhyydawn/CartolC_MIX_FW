@@ -12,7 +12,9 @@
 /B611/FCT/*
 !/B611/FCT/MIX/
 /B611/FCT/MIX/*
-!/B611/FCT/MIX/addon/
+# 原始文件与打包产物两个目录都要跟踪
+!/B611/FCT/MIX/origin/
+!/B611/FCT/MIX/build/
 !/B611/FCT/MIX/build_addon_so.py
 !/B611/FCT/MIX/build_addon_so.sh
 !/B611/FCT/MIX/verify_addon_so.py

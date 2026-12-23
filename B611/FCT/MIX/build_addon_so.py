@@ -432,8 +432,10 @@ def elf_exported_init(path):
 # --------------------------------------------------------------------------
 
 def main(argv):
+    # 源码在 origin/addon/ —— build/addon/ 是打包产物，不参与编译
     addon_dir = os.path.abspath(
-        os.path.join(os.path.dirname(os.path.abspath(__file__)), "addon"))
+        os.path.join(os.path.dirname(os.path.abspath(__file__)),
+                     "origin", "addon"))
     cc = os.environ.get("CC", "gcc")
     emit_c_only = False
     keep_c = False

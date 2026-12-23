@@ -2,9 +2,9 @@
 # ---------------------------------------------------------------------------
 # build_addon_so.sh
 #
-# 把 addon 目录下的所有 .py 编译成 Ubuntu (ARM32 armhf / Python 2.7) 可用的 .so
+# 把 origin/addon 目录下的所有 .py 编译成 Ubuntu (ARM32 armhf / Python 2.7) 可用的 .so
 #
-# 目标 ABI 基线（由 addon/driver/module 下既有 .so 实测得出）：
+# 目标 ABI 基线（由 origin/addon/driver/module 下既有 .so 实测得出）：
 #     ELF 32-bit LSB, ARM, EABI5, hard-float
 #     NEEDED: libdl.so.2 libm.so.6 libc.so.6 ld-linux-armhf.so.3
 #     导出 init<basename>，走 py2 标准扩展模块加载路径
@@ -30,7 +30,7 @@
 set -euo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-ADDON_DIR="${SCRIPT_DIR}/addon"
+ADDON_DIR="${SCRIPT_DIR}/origin/addon"
 PY_SCRIPT="${SCRIPT_DIR}/build_addon_so.py"
 
 RED='\033[0;31m'; GREEN='\033[0;32m'; YELLOW='\033[1;33m'; NC='\033[0m'

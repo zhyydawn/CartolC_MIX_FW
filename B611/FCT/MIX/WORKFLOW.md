@@ -4,6 +4,41 @@
 > 目标平台：Ubuntu **16.04 · ARMv7 (armv7l) · glibc 2.23 · Python 2.7.12**
 > 目标产物：`addon/**.so`（ELF32 ARM EABI5 hard-float，py2 标准扩展模块）
 
+### 目录结构
+
+```
+B611/FCT/MIX/
+├── origin/addon/          ← 原始文件（改这里）
+│                            .py 源码 + 厂商原厂 .so
+│   ├── __init__.py
+│   ├── config/hw_profile.json
+│   ├── driver/module/      16 个厂商 .so + rt_capdetect.py / uel003001.py
+│   └── test_function/      MixDevice.py + i2cdetect + io_map.json
+│
+├── build/addon/           ← 打包产物（部署这个）
+│                            origin 的内容 + dist/ 里的自建 .so
+│                            - 已编译成 .so 的 .py
+│                            - 所有 .pyc / __pycache__
+│
+├── package_addon.sh       ← 打包脚本：origin + dist/ → build/
+├── build_addon_so.py      ← 核心构建器（.py → .so）
+├── verify_addon_so.py     ← ABI 自检
+└── WORKFLOW.md            ← 本文件
+```
+
+**为什么要删掉 `build/` 里的 `.py`**：
+这些 `.py` 已被编译进同名 `.so`。运行时 Python 2 的导入表里 `.so` 排在
+`.py` 之前，同名情况下 `.so` 优先被加载，`.py` 永远不会被执行。
+留着它只会造成"源码与产物不同步"的误解 —— 设备上跑的是 `.so`，
+改了 `origin/` 里的 `.py` 不重新打包就不会生效。
+
+**两个必须保留 `.py` 的例外**：
+
+| 文件 | 原因 |
+|---|---|
+| `__init__.py` | 删掉会破坏 Python 2 的包结构，模块无法 import |
+| 无同名 `.so` 的 `.py` | 纯 Python 模块，没有二进制产物，删了功能就缺了 |
+
 ---
 
 ## 0. 三十秒速览
@@ -41,10 +76,10 @@
 
 ### 步骤 1 · 改 `.py`
 
-在 `B611/FCT/MIX/addon/` 下直接改，例如：
+在 `B611/FCT/MIX/origin/addon/` 下直接改，例如：
 
 ```
-B611/FCT/MIX/addon/
+B611/FCT/MIX/origin/addon/
 ├── __init__.py
 ├── driver/module/
 │   ├── __init__.py
@@ -66,12 +101,12 @@ B611/FCT/MIX/addon/
 
 ```bash
 cd /Users/yingyuan/Desktop/B610_611
-git add B611/FCT/MIX/addon
+git add B611/FCT/MIX/origin/addon
 git commit -m "fix(mix): 修正 starlordEnable 的 channel 与 index"
 git push origin main
 ```
 
-push 后 GitHub Actions 自动触发（路径过滤：`B611/FCT/MIX/addon/**/*.py`）。
+push 后 GitHub Actions 自动触发（路径过滤：`B611/FCT/MIX/origin/addon/**/*.py`）。
 
 ### 步骤 3 · 等编译（2~4 分钟）
 
@@ -112,21 +147,35 @@ git pull
 ```bash
 cd /Users/yingyuan/Desktop/B610_611
 
-# 编译出的 .so 已经在 addon/ 对应位置，直接从那里传
-scp B611/FCT/MIX/addon/test_function/MixDevice.so  root@<设备IP>:/mix/addon/test_function/
-scp B611/FCT/MIX/addon/driver/module/uel003001.so root@<设备IP>:/mix/addon/driver/module/
+本地打包（把 `origin/` + `dist/` 合成 `build/`）：
+
+```bash
+cd B611/FCT/MIX
+./package_addon.sh --verify      # 打包 + ABI 自检
 ```
 
-> `.py` **不用删**。py2 的导入表里 `.so` 排在 `.py`/`.pyc` 之前，
-> 同名 `.so` 会自动优先被加载，模块名和 py2 隐式相对导入行为完全不变。
+整个 `build/addon/` 传到设备：
+
+```bash
+cd B611/FCT/MIX
+scp -r build/addon root@<设备IP>:/mix/
+```
+
+> `build/addon/` 里已经没有 `.py` 和 `.pyc`（除了必须保留的 `__init__.py`
+> 和纯 Python 模块），传到设备后覆盖 `/mix/addon/` 即可。
+> 设备上的旧 `.pyc` 建议先清掉，避免和 `.so` 版本不一致造成混淆：
+
+```bash
+# 设备上执行
+find /mix/addon -name '*.pyc' -delete
+find /mix/addon -name '__pycache__' -type d -exec rm -rf {} +
+```
 
 ### 步骤 6 · 设备端验证
 
 ```bash
 # 设备上执行
 cd /mix
-rm -f addon/test_function/MixDevice.pyc      # 旧 pyc 与新 py 不同步，清掉避免混淆
-
 file addon/test_function/MixDevice.so
 # 期望：ELF 32-bit LSB shared object, ARM, EABI5 version 1 (SYSV)
 
@@ -152,7 +201,7 @@ GitHub 页面 → Actions → `Build addon .so` → `Run workflow`：
 
 ```bash
 python2.7 build_addon_so.py \
-    --addon-dir B611/FCT/MIX/addon \
+    --addon-dir B611/FCT/MIX/origin/addon \
     --cc arm-linux-gnueabihf-gcc \
     --target-arch arm --expect-arch ARM \
     --include-dir <armhf头文件目录> \
@@ -166,7 +215,7 @@ python2.7 build_addon_so.py \
 
 | 场景 | 命令 |
 |---|---|
-| 设备能装 gcc（ABI 天然 100% 匹配，**最推荐**） | `apt-get update && apt-get install -y gcc` 后 `python2.7 build_addon_so.py --addon-dir /mix/addon --cc gcc` |
+| 设备能装 gcc（ABI 天然 100% 匹配，**最推荐**） | `apt-get update && apt-get install -y gcc` 后 `python2.7 build_addon_so.py --addon-dir /mix/origin/addon --cc gcc` |
 | x86_64 Linux 交叉编译 | `sudo apt-get install gcc-12-arm-linux-gnueabihf python2.7` 后 `./build_addon_so.sh --cross --verify` |
 | 只生成 C，拿到别处编 | `./build_addon_so.sh --emit-c-only` |
 | macOS 本机 | Apple 链接器不支持 ELF 目标，**产不出 ARM .so**，只能做语义级验证 |
@@ -308,11 +357,13 @@ runner 解析 `GITHUB_ENV` 时，遇到**不含 `=`** 的行会抛异常，
 | `B611/FCT/MIX/build_addon_so.py` | 核心构建器（Python 2.7 运行） |
 | `B611/FCT/MIX/build_addon_so.sh` | 包装脚本（环境探测 / 交叉编译 / 产物清单） |
 | `B611/FCT/MIX/verify_addon_so.py` | 纯 Python 的 ELF ABI 自检（不依赖交叉 binutils） |
+| `B611/FCT/MIX/package_addon.sh` | 打包脚本：`origin/` + `dist/` → `build/`（删 `.py`/`.pyc`） |
 | `B611/FCT/MIX/WORKFLOW.md` | 本文件：流程手册 + 构建原理 + 踩坑详解 |
 
 ### 构建脚本的安全设计
 
-- 默认**不覆盖**已存在的 `.so`（addon 内已有 17 个 ARM 产物，误覆盖会毁掉可用版本）
+- 默认**不覆盖**已存在的 `.so`（`origin/addon/` 内已有 16 个厂商 ARM 产物，误覆盖会毁掉可用版本）
+  —— 但 push 触发 CI 时会强制 `--force`，确保产物与源码同步
 - 编译先落临时文件，成功后才替换目标
 - 覆盖前自动备份到 `--backup-dir`
 - `--expect-arch` 校验架构；`--target-arch arm` 时额外校验浮点 ABI 与 `init` 符号
