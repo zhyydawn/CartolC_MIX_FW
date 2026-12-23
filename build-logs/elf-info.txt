@@ -1,6 +1,6 @@
 ++ date -u +%FT%TZ
-+ echo '### generated at 2026-12-23T08:32:27Z  run=51287416517'
-### generated at 2026-12-23T08:32:27Z  run=51287416517
++ echo '### generated at 2026-12-23T08:43:29Z  run=51289436734'
+### generated at 2026-12-23T08:43:29Z  run=51289436734
 + echo
 
 ++ find B611/FCT/MIX/origin/addon B611/FCT/MIX/build -name '*.so'
@@ -413,8 +413,8 @@ B611/FCT/MIX/origin/addon/driver/module/pcf8574.so: ELF 32-bit LSB shared object
  0x00000001 (NEEDED)                     Shared library: [libc.so.6]
  0x00000001 (NEEDED)                     Shared library: [ld-linux-armhf.so.3]
 + arm-linux-gnueabihf-readelf -V B611/FCT/MIX/origin/addon/driver/module/pcf8574.so
-+ grep -oE 'GLIBC_[0-9.]+'
 + sort -u
++ grep -oE 'GLIBC_[0-9.]+'
 GLIBC_2.4
 + echo
 
