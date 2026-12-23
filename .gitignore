@@ -17,6 +17,8 @@
 !/B611/FCT/MIX/build_addon_so.sh
 !/B611/FCT/MIX/verify_addon_so.py
 !/B611/FCT/MIX/GITHUB_BUILD.md
+# 该目录下的所有说明文档一并跟踪
+!/B611/FCT/MIX/*.md
 
 # ---- 通用忽略 ----
 .DS_Store

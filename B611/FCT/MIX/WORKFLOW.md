@@ -1,0 +1,245 @@
+# addon .so 构建与部署流程手册
+
+> 适用项目：B610_611 / B611/FCT/MIX
+> 目标平台：Ubuntu **16.04 · ARMv7 (armv7l) · glibc 2.23 · Python 2.7.12**
+> 目标产物：`addon/**.so`（ELF32 ARM EABI5 hard-float，py2 标准扩展模块）
+
+---
+
+## 0. 三十秒速览
+
+```
+改 .py  →  git push  →  GitHub Actions 自动交叉编译
+                              ↓
+                     日志+产物 commit 回仓库
+                              ↓
+                  git pull  →  scp 到设备  →  导入验证
+```
+
+一条命令都不用记：**改完 `.py` 推上去，剩下的 `git pull` 就有结果。**
+
+---
+
+## 1. 环境与前提
+
+| 组件 | 位置 | 状态 |
+|---|---|---|
+| 本地工作区 | `/Users/yingyuan/Desktop/B610_611` | git 仓库，`main` 分支 |
+| 远程仓库 | `git@github.com:zhyydawn/CartolC_MIX_FW.git` | 已连接，SSH 免密 |
+| 构建脚本 | `B611/FCT/MIX/build_addon_so.py` / `.sh` | Python 2.7 运行 |
+| ABI 校验器 | `B611/FCT/MIX/verify_addon_so.py` | 纯 Python，py2/py3 均可 |
+| Workflow | `.github/workflows/build-addon-so.yml` | `ubuntu-22.04` + armhf 交叉工具链 |
+| 目标设备 | `root@ubuntu-arm`（Ubuntu 16.04 / armv7l） | **无 gcc**，需 scp 部署 |
+
+> **设备没有 C 编译器**（`which gcc` → rc=1）。
+> Python 横幅里的 `[GCC 5.4.0 20160609]` 是**解释器自身的编译版本**，不代表设备装了 gcc。
+> 所以编译必须在 GitHub Actions 上做，产物再 scp 过去。
+
+---
+
+## 2. 日常流程（改代码 → 上设备）
+
+### 步骤 1 · 改 `.py`
+
+在 `B611/FCT/MIX/addon/` 下直接改，例如：
+
+```
+B611/FCT/MIX/addon/
+├── __init__.py
+├── driver/module/
+│   ├── __init__.py
+│   ├── uel003001.py          ← 会编译成 uel003001.so
+│   └── rt_capdetect.py      ← 已有 .so，默认跳过
+└── test_function/
+    ├── __init__.py
+    └── MixDevice.py         ← 会编译成 MixDevice.so
+```
+
+规则：
+
+- **只改 `.py`**。`.so` 是产物，不要手改。
+- `__init__.py` **永远保持 `.py`**，不要变成 `.so`（会破坏包结构）。
+- 已经存在 `.so` 的模块**默认不会被覆盖**（保护既有可用产物）。
+  确实要重编时加 `--force`（见 §4）。
+
+### 步骤 2 · 推送，触发自动编译
+
+```bash
+cd /Users/yingyuan/Desktop/B610_611
+git add B611/FCT/MIX/addon
+git commit -m "fix(mix): 修正 starlordEnable 的 channel 与 index"
+git push origin main
+```
+
+push 后 GitHub Actions 自动触发（路径过滤：`B611/FCT/MIX/addon/**/*.py`）。
+
+### 步骤 3 · 等编译（2~4 分钟）
+
+Actions 会依次做：
+
+1. 装交叉工具链 + Python 2.7
+2. 工具链自检（编一个探针程序验证 sysroot 完整）
+3. 拉 **armhf** 的 Python 2.7 头文件（含 `pyconfig.h`）+ `libcrypt-dev`
+4. `.py` → marshal 字节码 → 交叉编译 → `.so`
+5. ABI 校验（架构 / 浮点 / init 符号 / libpython / GLIBC）
+6. **把日志和产物 commit 回仓库**
+
+### 步骤 4 · 取产物
+
+```bash
+cd /Users/yingyuan/Desktop/B610_611
+git pull
+```
+
+取回内容：
+
+| 路径 | 内容 |
+|---|---|
+| `dist/MixDevice.so` | 新编译的 MixDevice 扩展 |
+| `dist/uel003001.so` | 新编译的 uel003001 扩展 |
+| `dist/MixDevice.c` | 生成的 C 源码（排查用） |
+| `build-logs/compile.log` | 完整编译日志 |
+| `build-logs/fetch.log` | 头文件获取日志 |
+| `build-logs/verify.log` | ABI 校验报告 |
+| `build-logs/elf-info.txt` | 全部 `.so` 的架构/依赖/GLIBC 需求 |
+
+> **为什么走 git 而不是下载 artifact？**
+> GitHub 的 job 日志接口对非管理员账号返回 403，未认证 REST 配额只有 60 次/小时，
+> 两条路都不适合自动化诊断。commit 回仓库后，任何能 clone 的人都能直接拿到日志和产物。
+
+### 步骤 5 · 部署到设备
+
+```bash
+cd /Users/yingyuan/Desktop/B610_611
+
+# 编译出的 .so 已经在 addon/ 对应位置，直接从那里传
+scp B611/FCT/MIX/addon/test_function/MixDevice.so  root@<设备IP>:/mix/addon/test_function/
+scp B611/FCT/MIX/addon/driver/module/uel003001.so root@<设备IP>:/mix/addon/driver/module/
+```
+
+> `.py` **不用删**。py2 的导入表里 `.so` 排在 `.py`/`.pyc` 之前，
+> 同名 `.so` 会自动优先被加载，模块名和 py2 隐式相对导入行为完全不变。
+
+### 步骤 6 · 设备端验证
+
+```bash
+# 设备上执行
+cd /mix
+rm -f addon/test_function/MixDevice.pyc      # 旧 pyc 与新 py 不同步，清掉避免混淆
+
+file addon/test_function/MixDevice.so
+# 期望：ELF 32-bit LSB shared object, ARM, EABI5 version 1 (SYSV)
+
+python2.7 -c "
+import sys; sys.path.insert(0,'/mix')
+from addon.test_function import MixDevice
+print('导入成功:', MixDevice.__name__)"
+```
+
+通过后按原有 `package_deb.sh` 流程打包即可。
+
+---
+
+## 3. 手动触发 / 强制重编
+
+GitHub 页面 → Actions → `Build addon .so` → `Run workflow`：
+
+| 输入 | 作用 |
+|---|---|
+| `force` | 勾选后覆盖已存在的 `.so`（**慎用**，会替换掉既有可用产物） |
+
+强制重编某个模块的本地等价命令：
+
+```bash
+python2.7 build_addon_so.py \
+    --addon-dir B611/FCT/MIX/addon \
+    --cc arm-linux-gnueabihf-gcc \
+    --target-arch arm --expect-arch ARM \
+    --include-dir <armhf头文件目录> \
+    --force --backup-dir ./_so_backup \
+    --keep-c --verify
+```
+
+---
+
+## 4. 备选路线（不用 GitHub）
+
+| 场景 | 命令 |
+|---|---|
+| 设备能装 gcc（ABI 天然 100% 匹配，**最推荐**） | `apt-get update && apt-get install -y gcc` 后 `python2.7 build_addon_so.py --addon-dir /mix/addon --cc gcc` |
+| x86 Linux 交叉编译 | `./build_addon_so.sh --cross --verify` |
+| 只生成 C，拿到别处编 | `./build_addon_so.sh --emit-c-only` |
+| macOS 本机 | Apple 链接器不支持 ELF 目标，**产不出 ARM .so**，只能做语义级验证 |
+
+设备原生编译的前提是能连 apt 源。产线设备常无外网，所以默认走 GitHub。
+
+---
+
+## 5. 排障速查
+
+| 症状 | 根因 | 处理 |
+|---|---|---|
+| `PY2ARMHF_INC: unbound variable` | `GITHUB_ENV` 里写了不含 `=` 的裸行 → runner 抛异常、**整个文件变量全丢** | 只写 `KEY=VALUE` 形式的行 |
+| `'-mfloat-abi=hard': selected architecture lacks an FPU` | 单独给 `-march` 会重置 FPU 选择 | 必须 `-march=armv7-a -mfpu=vfpv3-d16 -mfloat-abi=hard` |
+| `fatal error: stdio.h: No such file or directory` | 交叉 libc 没装（交叉 gcc 只 *recommends* 它们） | 显式装 `libc6-dev-armhf-cross` + `linux-libc-dev-armhf-cross` |
+| `fatal error: crypt.h: No such file or directory` | `Python.h` 无条件 include `<crypt.h>`，交叉工具链不带 | 补 armhf 的 `libcrypt-dev` |
+| 编译过了但设备加载就崩（无任何编译期报错） | 用了 amd64 的 `pyconfig.h`（`SIZEOF_VOID_P=8`） | 必须用 armhf 的 `pyconfig.h`，并断言 `SIZEOF_VOID_P == 4` |
+| `UnicodeDecodeError: 'ascii' codec` in verify | py2 下 unicode 与字节串混用做 `%` 格式化 | 中文字面量加 `u""` 前缀 |
+| Actions 页面看不到日志 | job 日志接口要管理员权限 | 看仓库里的 `build-logs/`（已自动回传） |
+| `git pull` 后没有新产物 | `.gitignore` 是白名单模式，`dist/` `build-logs/` 被忽略 | 加 `!/dist/` `!/build-logs/`（放在 `*.c` 规则**之后**） |
+
+---
+
+## 6. 产物 ABI 基线（供比对）
+
+设备上既有 17 个 `.so` 实测基线：
+
+| 项 | 值 |
+|---|---|
+| 架构 | ELF 32-bit LSB, ARM, EABI5 |
+| 浮点 ABI | hard-float（`EF_ARM_ABI_FLOAT_HARD`） |
+| CPU 属性 | `.ARM.attributes` → `Tag_CPU_arch = "7-A"` |
+| 动态链接器 | `ld-linux-armhf.so.3` |
+| 依赖 | `libdl.so.2` `libm.so.6` `libc.so.6`（**不链接 libpython2.7**） |
+| GLIBC 需求 | ≤ 2.4（设备 glibc 为 2.23） |
+| 导出符号 | `init<basename>` |
+
+**新编译的产物实测更好**：`MixDevice.so` / `uel003001.so` 的 `.dynamic` 里
+**连一条 `DT_NEEDED` 都没有**，GLIBC 版本需求为空 —— 因为生成的 C 只引用
+`PyMarshal_ReadObjectFromString` / `PyImport_ExecCodeModuleEx` / `_Py_PackageContext`
+三个 Python 符号，不碰任何 libc 函数。
+
+---
+
+## 7. 机制说明：`.py` → `.so` 不是 Cython
+
+和设备上既有产物**完全同构**的机制：
+
+```
+.py ──python2.7 compile──▶ code object ──marshal──▶ 字节数组
+                                                    │
+                            内嵌进 C 扩展 ◀─────────┘
+                                    │
+                     gcc -shared -fPIC  ▼
+                            .so  导出 init<basename>
+```
+
+运行时：`PyMarshal_ReadObjectFromString` 还原字节码 →
+`_Py_PackageContext` 取导入时的全限定名 → `PyImport_ExecCodeModuleEx` 执行。
+
+因为 py2 的导入表里 `.so` 排在 `.py`/`.pyc` 之前，
+`mix.addon.*` 的导入路径与 py2 隐式相对导入（`from ads1115 import ADS1115`）
+全部保持不变。
+
+---
+
+## 8. 相关文件
+
+| 文件 | 作用 |
+|---|---|
+| `.github/workflows/build-addon-so.yml` | GitHub Actions workflow（交叉编译 + 日志回传） |
+| `B611/FCT/MIX/build_addon_so.py` | 核心构建器（Python 2.7 运行） |
+| `B611/FCT/MIX/build_addon_so.sh` | 包装脚本（环境探测 / 交叉编译 / 产物清单） |
+| `B611/FCT/MIX/verify_addon_so.py` | 纯 Python 的 ELF ABI 自检（不依赖交叉 binutils） |
+| `B611/FCT/MIX/GITHUB_BUILD.md` | 构建原理与踩坑详解 |
+| `B611/FCT/MIX/WORKFLOW.md` | 本文件：流程手册 |
