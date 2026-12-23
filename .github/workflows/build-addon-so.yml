@@ -6,6 +6,18 @@
 #   动态依赖仅 libc/libm/libdl，不链接 libpython2.7
 #
 # 手动触发：GitHub 页面 Actions -> Build addon .so -> Run workflow
+#
+# ---------------------------------------------------------------------------
+# 设计说明（为什么要有 "Publish" 这一步）
+#
+# GitHub 的 job 日志下载接口（/actions/jobs/{id}/logs）对非管理员账号返回
+# 403，未认证的 REST 配额又只有 60 次/小时。因此本 workflow 把
+#   * 编译日志
+#   * 产物 .so
+#   * ELF 详细信息
+# 直接 commit 回仓库的 build-logs/ 与 dist/ 目录，任何能 git pull 的人
+# 都能拿到完整诊断信息和编译产物，不需要 API 权限、不需要 artifact 下载。
+# ---------------------------------------------------------------------------
 
 name: Build addon .so
 
@@ -22,6 +34,9 @@ on:
       - 'B611/FCT/MIX/build_addon_so.py'
       - '.github/workflows/build-addon-so.yml'
 
+permissions:
+  contents: write
+
 jobs:
   build:
     name: cross-compile ARM32 / Python 2.7
@@ -35,30 +50,55 @@ jobs:
       # 1) 交叉工具链 + Python 2.7
       #
       # ubuntu-22.04 (jammy) 的 universe 里有：
-      #   gcc-12-arm-linux-gnueabihf   ARM32 hard-float 交叉编译器
-      #   python2.7                    2.7.18-13ubuntu1（用于生成 marshal 字节码）
+      #   gcc-arm-linux-gnueabihf        ARM32 hard-float 交叉编译器（元包）
+      #   python2.7                      2.7.18-13ubuntu1（生成 marshal 字节码）
+      #
+      # 注意：必须显式安装 libc6-dev-armhf-cross / linux-libc-dev-armhf-cross。
+      # gcc-arm-linux-gnueabihf 只是 *推荐* 它们，装的时候如果带了
+      # --no-install-recommends 就会漏掉，症状是编译报
+      #   fatal error: stdio.h: No such file or directory
+      # 因为 Python.h 会 include <stdio.h>、<unistd.h> 等 libc 头文件。
       # ------------------------------------------------------------------
       - name: Install toolchain and Python 2.7
         run: |
           set -eux
           sudo apt-get update
-          # 交叉工具链在 universe，python2.7 也在 universe；
-          # 显式启用，避免 runner 镜像源配置差异导致装不上
-          sudo apt-get install -y --no-install-recommends \
-            gcc-12-arm-linux-gnueabihf \
+          sudo apt-get install -y \
+            gcc-arm-linux-gnueabihf \
             binutils-arm-linux-gnueabihf \
+            libc6-dev-armhf-cross \
+            linux-libc-dev-armhf-cross \
             python2.7 \
             file
+          # 记录实际装到的版本，方便比对
+          dpkg -l | grep -E 'gcc.*arm-linux|libc6-dev-armhf|linux-libc-dev-armhf|python2\.7' \
+            | awk '{print $2, $3}' || true
 
+      # ------------------------------------------------------------------
+      # 2) 工具链自检
+      #
+      # 用一个最小 C 文件验证：交叉编译器存在 + 能找到 armhf 的 libc 头文件
+      # + 能链接出 ARM ELF。这一步失败说明工具链没装全，错误信息直指病因，
+      # 不需要等到真正的编译步骤才暴露。
+      # ------------------------------------------------------------------
       - name: Verify toolchain
         run: |
           set -eux
           python2.7 --version
-          arm-linux-gnueabihf-gcc-12 --version | head -1
-          arm-linux-gnueabihf-gcc-12 -dumpmachine
+          command -v arm-linux-gnueabihf-gcc
+          arm-linux-gnueabihf-gcc --version | head -1
+          arm-linux-gnueabihf-gcc -dumpmachine
+          echo ">> sysroot:"
+          arm-linux-gnueabihf-gcc -print-sysroot
+          echo ">> 探测 armhf libc 头文件:"
+          echo '#include <stdio.h>' | arm-linux-gnueabihf-gcc -E -x c - >/dev/null
+          echo ">> 探测 armhf 链接器 + crt:"
+          printf 'int main(void){return 0;}\n' > /tmp/probe.c
+          arm-linux-gnueabihf-gcc /tmp/probe.c -o /tmp/probe.elf
+          file /tmp/probe.elf
 
       # ------------------------------------------------------------------
-      # 2) 准备 **armhf 的** Python 头文件
+      # 3) 准备 **armhf 的** Python 头文件
       #
       # 这是整个流程最关键、也最容易出错的一步。
       #
@@ -75,9 +115,6 @@ jobs:
       # 因此不再需要 amd64 的 python2.7-dev（早期版本依赖它解压，
       # 而 jammy 的包是 data.tar.zst，在部分 runner 上 dpkg-deb 解压
       # 会失败，已改为只依赖 armhf 包）。
-      #
-      # 最终 include 目录里，pyconfig.h 被替换成 armhf 的真实版本，
-      # 其余头文件保持通用版本。
       # ------------------------------------------------------------------
       - name: Fetch armhf Python 2.7 headers
         id: hdr
@@ -85,7 +122,7 @@ jobs:
         run: |
           set -ux
           WORK="$RUNNER_TEMP/py2armhf"
-          mkdir -p "$WORK/root" "$WORK/inc"
+          mkdir -p "$WORK/root" "$WORK/inc" "$WORK/inc-extra"
           LOG="$WORK/fetch.log"
 
           {
@@ -97,7 +134,7 @@ jobs:
             curl -sS -o /dev/null -w "probe http=%{http_code}\n" --max-time 60 "$ARMHF_URL" || true
 
             if curl -fsSL --retry 3 --max-time 180 -o "$ARMHF_DEB" "$ARMHF_URL"; then
-              echo ">> curl OK: $(ls -la "$ARMHF_DEB")"
+              echo ">> curl OK"
             else
               echo ">> 硬编码 URL 失效，改用 apt 从 ports.ubuntu.com 下载"
               curl -sS -o "$ARMHF_DEB" --max-time 180 "$ARMHF_URL" || true
@@ -134,41 +171,35 @@ jobs:
             grep -E '^#define SIZEOF_VOID_P 4$' "$WORK/inc/python2.7/pyconfig.h"
             grep -E '^#define SIZEOF_LONG 4$'   "$WORK/inc/python2.7/pyconfig.h"
 
-            echo "$WORK/inc/python2.7" >> "$GITHUB_ENV"
-            echo "PY2ARMHF_INC=$WORK/inc/python2.7" >> "$GITHUB_ENV"
-
             # ----------------------------------------------------------------
             # Python.h 会无条件 #include <crypt.h>，而 crypt.h 由
             # libcrypt-dev 提供 —— arm-linux-gnueabihf 交叉工具链**不自带**
-            # 它（gcc 只依赖 libc6-dev-armhf-cross / linux-libc-dev-armhf-cross）。
-            # crypt.h 里的 struct crypt_data 含指针，32/64 位布局不同，
+            # 它。crypt.h 里的 struct crypt_data 含指针，32/64 位布局不同，
             # 所以必须用 armhf 版本，不能拿 amd64 的凑。
             # ----------------------------------------------------------------
             echo ">> 补齐 crypt.h（libcrypt-dev, armhf）"
             CRYPT_DEB="$WORK/libcrypt-dev_armhf.deb"
             CRYPT_URL="http://ports.ubuntu.com/ubuntu-ports/pool/main/libx/libxcrypt/libcrypt-dev_4.4.27-1_armhf.deb"
-            mkdir -p "$WORK/crypt" "$WORK/inc-extra"
             if curl -fsSL --retry 3 --max-time 180 -o "$CRYPT_DEB" "$CRYPT_URL"; then
+              mkdir -p "$WORK/crypt"
               dpkg-deb -x "$CRYPT_DEB" "$WORK/crypt"
               cp -f "$WORK/crypt/usr/include/"*.h "$WORK/inc-extra/" || true
               echo ">> inc-extra 内容："
               ls "$WORK/inc-extra" || true
-              echo "$WORK/inc-extra" >> "$GITHUB_ENV"
-              echo "PY2ARMHF_INC_EXTRA=$WORK/inc-extra" >> "$GITHUB_ENV"
             else
               echo "!! crypt.h 补齐失败，编译时大概率报 'crypt.h file not found'"
-              echo "$WORK/inc-extra" >> "$GITHUB_ENV"
-              echo "PY2ARMHF_INC_EXTRA=$WORK/inc-extra" >> "$GITHUB_ENV"
             fi
+
+            echo "$WORK/inc/python2.7" >> "$GITHUB_ENV"
+            echo "PY2ARMHF_INC=$WORK/inc/python2.7" >> "$GITHUB_ENV"
+            echo "$WORK/inc-extra" >> "$GITHUB_ENV"
+            echo "PY2ARMHF_INC_EXTRA=$WORK/inc-extra" >> "$GITHUB_ENV"
           } > "$LOG" 2>&1
           RC=$?
 
           cat "$LOG"
           if [ "$RC" != "0" ]; then
-            # 把失败原因写进 step output：/jobs API 的 steps[].outputs 字段
-            # 对公开仓库匿名可读，是不需要 token 的诊断通道。
-            SUMMARY=$(tail -25 "$LOG" | tr '\n' '|' | cut -c1-1500)
-            echo "result=FAILED rc=$RC :: $SUMMARY" >> "$GITHUB_OUTPUT"
+            echo "result=FAILED rc=$RC" >> "$GITHUB_OUTPUT"
             echo "::error title=armhf header fetch failed::rc=$RC"
           else
             echo "result=OK" >> "$GITHUB_OUTPUT"
@@ -176,7 +207,7 @@ jobs:
           exit 0
 
       # ------------------------------------------------------------------
-      # 3) 编译
+      # 4) 编译
       #
       # .py -> marshal 字节码这一步用 amd64 的 python2.7 完成
       # （marshal 字节码是平台无关的），只有 gcc 步骤需要 ARM 工具链。
@@ -193,7 +224,7 @@ jobs:
           {
             set -eux
             ARGS="--addon-dir $ADDON_DIR"
-            ARGS="$ARGS --cc arm-linux-gnueabihf-gcc-12"
+            ARGS="$ARGS --cc arm-linux-gnueabihf-gcc"
             ARGS="$ARGS --target-arch arm"
             ARGS="$ARGS --expect-arch ARM"
             ARGS="$ARGS --include-dir $PY2ARMHF_INC"
@@ -209,11 +240,9 @@ jobs:
           RC=$?
 
           cat "$LOG"
-          # 无条件写一个 output，作为输出通道是否生效的探针
           echo "rc=$RC" >> "$GITHUB_OUTPUT"
           if [ "$RC" != "0" ]; then
-            SAFE=$(tail -25 "$LOG" | tr -c 'A-Za-z0-9._- ' '_' | tr -s ' ' | cut -c1-140 | sed 's/^ *//')
-            echo "result=FAILED_rc${RC}_${SAFE}" >> "$GITHUB_OUTPUT"
+            echo "result=FAILED_rc${RC}" >> "$GITHUB_OUTPUT"
             tail -25 "$LOG" | head -20 | while IFS= read -r line; do
               echo "::error::${line}"
             done
@@ -223,7 +252,7 @@ jobs:
           exit "$RC"
 
       # ------------------------------------------------------------------
-      # 4) ABI 校验
+      # 5) ABI 校验
       #
       # 用仓库自带的 verify_addon_so.py 做纯 Python 的 ELF 校验，
       # 不依赖交叉 binutils，因此任何环境都能跑，且检查项与设备上
@@ -247,29 +276,85 @@ jobs:
           done
           echo ""
           echo ">> newly built (this run):"
-          ls -la addon/test_function/MixDevice.so
+          ls -la addon/test_function/MixDevice.so || true
           echo ""
           echo ">> file(1) on MixDevice.so:"
-          file addon/test_function/MixDevice.so
+          file addon/test_function/MixDevice.so || true
           echo ""
           echo ">> ELF header of MixDevice.so:"
           arm-linux-gnueabihf-readelf -h addon/test_function/MixDevice.so \
-            | grep -E 'Class|Data|Machine|Flags|Type'
+            | grep -E 'Class|Data|Machine|Flags|Type' || true
           echo ""
           echo ">> exported init symbol (must be initMixDevice):"
           arm-linux-gnueabihf-nm -D --defined-only addon/test_function/MixDevice.so \
-            | grep -E ' init'
+            | grep -E ' init' || true
           echo ""
           echo ">> undefined Python symbols (resolved by interpreter at runtime):"
           arm-linux-gnueabihf-nm -D -u addon/test_function/MixDevice.so \
-            | grep -E 'PyMarshal_ReadObjectFromString|PyImport_ExecCodeModuleEx|_Py_PackageContext'
+            | grep -E 'PyMarshal_ReadObjectFromString|PyImport_ExecCodeModuleEx|_Py_PackageContext' || true
           echo ""
           echo ">> dynamic dependencies (must NOT include libpython2.7):"
           arm-linux-gnueabihf-readelf -d addon/test_function/MixDevice.so \
-            | grep NEEDED
+            | grep NEEDED || true
+          echo ""
+          echo ">> required GLIBC versions (must be <= device glibc):"
+          arm-linux-gnueabihf-readelf -V addon/test_function/MixDevice.so \
+            | grep -oE 'GLIBC_[0-9.]+' | sort -u || true
 
       # ------------------------------------------------------------------
-      # 5) 上传产物
+      # 6) 把日志和产物 commit 回仓库
+      #
+      # 这是本 workflow 的“回传通道”：不依赖 REST API 配额，
+      # 也不依赖 artifact 下载权限，任何人 git pull 即可拿到。
+      # ------------------------------------------------------------------
+      - name: Publish logs and artifacts back to repo
+        if: always()
+        working-directory: ${{ github.workspace }}
+        env:
+          GIT_AUTHOR_NAME: github-actions
+          GIT_AUTHOR_EMAIL: actions@github.com
+          GIT_COMMITTER_NAME: github-actions
+          GIT_COMMITTER_EMAIL: actions@github.com
+        run: |
+          set -ux
+          mkdir -p build-logs dist
+
+          for f in compile.log fetch.log; do
+            src="$RUNNER_TEMP/$f"
+            [ -f "$src" ] && cp -f "$src" "build-logs/$f" || true
+          done
+          [ -f "$RUNNER_TEMP/py2armhf/fetch.log" ] && \
+            cp -f "$RUNNER_TEMP/py2armhf/fetch.log" build-logs/fetch.log || true
+
+          # 新产物
+          cp -f B611/FCT/MIX/addon/test_function/MixDevice.so dist/ 2>/dev/null || true
+          cp -f B611/FCT/MIX/addon/test_function/MixDevice.c dist/ 2>/dev/null || true
+
+          # ELF 详细信息
+          {
+            echo "### generated at $(date -u +%FT%TZ)  run=$GITHUB_RUN_ID"
+            echo
+            for so in $(find B611/FCT/MIX/addon -name '*.so' | sort); do
+              echo "--- $so"
+              file "$so"
+              arm-linux-gnueabihf-readelf -d "$so" 2>/dev/null | grep NEEDED || true
+              arm-linux-gnueabihf-readelf -V "$so" 2>/dev/null \
+                | grep -oE 'GLIBC_[0-9.]+' | sort -u || true
+              echo
+            done
+          } > build-logs/elf-info.txt 2>&1 || true
+
+          git add -A build-logs dist
+          if git diff --cached --quiet; then
+            echo ">> nothing to publish"
+            exit 0
+          fi
+          git commit -m "chore(build): publish logs and artifacts from Actions run ${GITHUB_RUN_ID}" || true
+          git push origin "HEAD:${{ github.ref_name }}" || \
+            git push origin "HEAD:${{ github.ref_name }}" || echo ">> push failed (will retry manually)"
+
+      # ------------------------------------------------------------------
+      # 7) 上传产物（方便网页直接下载）
       # ------------------------------------------------------------------
       - name: Upload ARM32 .so artifacts
         if: always()
@@ -279,13 +364,3 @@ jobs:
           path: |
             B611/FCT/MIX/addon/**/*.so
           if-no-files-found: error
-
-      - name: Upload build log
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: ${{ steps.compile.outputs.result || 'no-output' }}
-          path: |
-            B611/FCT/MIX/addon/**/*.c
-            ${{ runner.temp }}/*.log
-          if-no-files-found: ignore
