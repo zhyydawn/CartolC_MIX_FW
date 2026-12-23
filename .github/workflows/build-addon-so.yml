@@ -154,23 +154,31 @@ jobs:
         working-directory: B611/FCT/MIX
         run: |
           set -eux
-          echo ">> file(1):"
-          file addon/driver/module/rt_capdetect.so
+          echo ">> all .so under addon/ (name + arch):"
+          for so in $(find addon -name '*.so' | sort); do
+            printf '%-46s %s\n' "$so" "$(file -b "$so" | cut -d, -f1-2)"
+          done
           echo ""
-          echo ">> ELF header:"
-          arm-linux-gnueabihf-readelf -h addon/driver/module/rt_capdetect.so \
+          echo ">> newly built (this run):"
+          ls -la addon/test_function/MixDevice.so
+          echo ""
+          echo ">> file(1) on MixDevice.so:"
+          file addon/test_function/MixDevice.so
+          echo ""
+          echo ">> ELF header of MixDevice.so:"
+          arm-linux-gnueabihf-readelf -h addon/test_function/MixDevice.so \
             | grep -E 'Class|Data|Machine|Flags|Type'
           echo ""
-          echo ">> exported init symbol:"
-          arm-linux-gnueabihf-nm -D --defined-only addon/driver/module/rt_capdetect.so \
+          echo ">> exported init symbol (must be initMixDevice):"
+          arm-linux-gnueabihf-nm -D --defined-only addon/test_function/MixDevice.so \
             | grep -E ' init'
           echo ""
           echo ">> undefined Python symbols (resolved by interpreter at runtime):"
-          arm-linux-gnueabihf-nm -D -u addon/driver/module/rt_capdetect.so \
+          arm-linux-gnueabihf-nm -D -u addon/test_function/MixDevice.so \
             | grep -E 'PyMarshal_ReadObjectFromString|PyImport_ExecCodeModuleEx|_Py_PackageContext'
           echo ""
           echo ">> dynamic dependencies (must NOT include libpython2.7):"
-          arm-linux-gnueabihf-readelf -d addon/driver/module/rt_capdetect.so \
+          arm-linux-gnueabihf-readelf -d addon/test_function/MixDevice.so \
             | grep NEEDED
 
       # ------------------------------------------------------------------
