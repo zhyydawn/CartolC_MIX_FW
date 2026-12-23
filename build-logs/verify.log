@@ -17,10 +17,12 @@
   driver/module/pcf8574.so                   OK   32-bit ARM | init=initpcf8574 | libdl.so.2,libm.so.6,libc.so.6,ld-linux-armhf.so.3
   driver/module/relay.so                     OK   32-bit ARM | init=initrelay | libdl.so.2,libm.so.6,libc.so.6,ld-linux-armhf.so.3
 Traceback (most recent call last):
-  File "verify_addon_so.py", line 254, in <module>
+  File "verify_addon_so.py", line 317, in <module>
     sys.exit(main(sys.argv))
-  File "verify_addon_so.py", line 239, in main
+  File "verify_addon_so.py", line 302, in main
     ",".join(e["needed"]) or u"静态(无动态依赖)"))
-  File "verify_addon_so.py", line 35, in log
-    sys.stdout.write(msg + "\n")
+  File "verify_addon_so.py", line 80, in log
+    msg = _to_text(msg)
+  File "verify_addon_so.py", line 45, in _to_text
+    return str(msg)
 UnicodeEncodeError: 'ascii' codec can't encode characters in position 87-88: ordinal not in range(128)
