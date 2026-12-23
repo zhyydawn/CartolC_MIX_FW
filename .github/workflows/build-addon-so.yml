@@ -248,6 +248,14 @@ jobs:
             if [ "${{ inputs.force }}" = "true" ]; then
               ARGS="$ARGS --force"
             fi
+            # push 触发时一律强制重编：build_addon_so.py 默认不覆盖已存在的
+            # .so，而 push 的前提就是有人改了 .py —— 不重编的话产物会永远
+            # 停在旧源码上，改动形同虚设。workflow_dispatch 仍由 force 输入
+            # 决定，避免误伤既有可用产物。
+            if [ "${{ github.event_name }}" = "push" ]; then
+              ARGS="$ARGS --force"
+              echo ">> push 触发，启用 --force 以同步最新源码"
+            fi
             ARGS="$ARGS --keep-c"
             python2.7 build_addon_so.py $ARGS
           } > "$LOG" 2>&1
