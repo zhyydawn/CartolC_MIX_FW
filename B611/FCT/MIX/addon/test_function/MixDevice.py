@@ -892,7 +892,7 @@ class MixDevice(RTMIXBoard):
     ## --- Starlord Moudle API
     ## ---------------------------------------------
 
-    def starlordEnable(self, freq, vpp, audio_type, use_cal=True,index=None):
+    def starlordEnable(self, freq, vpp, audio_type, use_cal=False,index=None):
         """
         Enable audio signal output (CS5361) with sine waveform
 
@@ -907,12 +907,12 @@ class MixDevice(RTMIXBoard):
         Examples:
             mixdevice.starlordEnable(1000, 500, 'MIC')
         """
-        # if use_cal:
-        #     range_key = '{}_{}mv'.format(audio_type.upper(), str(vpp - vpp % 100))
-        #     cal_data = self.base_eeprom.read_calibration_cell(index)
-        #     gain = cal_data.get("gain", 1)
-        #     offset = cal_data.get("offset", 0)
-        #     vpp = vpp * gain + offset
+        if use_cal:
+            range_key = '{}_{}mv'.format(audio_type.upper(), str(vpp - vpp % 100))
+            cal_data = self.base_eeprom.read_calibration_cell(index)
+            gain = cal_data.get("gain", 1)
+            offset = cal_data.get("offset", 0)
+            vpp = vpp * gain + offset
         ret = self.starlord.enable_output(freq,vpp)
         return RETURN_PASS if "done" == ret else RETURN_ERROR
 
