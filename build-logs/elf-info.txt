@@ -1,6 +1,6 @@
 ++ date -u +%FT%TZ
-+ echo '### generated at 2026-12-23T08:30:26Z  run=51287054453'
-### generated at 2026-12-23T08:30:26Z  run=51287054453
++ echo '### generated at 2026-12-23T08:32:27Z  run=51287416517'
+### generated at 2026-12-23T08:32:27Z  run=51287416517
 + echo
 
 ++ find B611/FCT/MIX/origin/addon B611/FCT/MIX/build -name '*.so'
@@ -555,8 +555,8 @@ GLIBC_2.4
 --- B611/FCT/MIX/origin/addon/driver/module/rt_mix_board.so
 + file B611/FCT/MIX/origin/addon/driver/module/rt_mix_board.so
 B611/FCT/MIX/origin/addon/driver/module/rt_mix_board.so: ELF 32-bit LSB shared object, ARM, EABI5 version 1 (SYSV), dynamically linked, BuildID[sha1]=fca153c98883672c43014453e8989c6288442e4b, stripped
-+ grep NEEDED
 + arm-linux-gnueabihf-readelf -d B611/FCT/MIX/origin/addon/driver/module/rt_mix_board.so
++ grep NEEDED
  0x00000001 (NEEDED)                     Shared library: [libdl.so.2]
  0x00000001 (NEEDED)                     Shared library: [libm.so.6]
  0x00000001 (NEEDED)                     Shared library: [libc.so.6]
