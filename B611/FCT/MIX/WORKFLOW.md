@@ -167,9 +167,16 @@ python2.7 build_addon_so.py \
 | 场景 | 命令 |
 |---|---|
 | 设备能装 gcc（ABI 天然 100% 匹配，**最推荐**） | `apt-get update && apt-get install -y gcc` 后 `python2.7 build_addon_so.py --addon-dir /mix/addon --cc gcc` |
-| x86 Linux 交叉编译 | `./build_addon_so.sh --cross --verify` |
+| x86_64 Linux 交叉编译 | `sudo apt-get install gcc-12-arm-linux-gnueabihf python2.7` 后 `./build_addon_so.sh --cross --verify` |
 | 只生成 C，拿到别处编 | `./build_addon_so.sh --emit-c-only` |
 | macOS 本机 | Apple 链接器不支持 ELF 目标，**产不出 ARM .so**，只能做语义级验证 |
+
+Ubuntu ARM 目标机（最简单，设备本机就是 ARM）：
+
+```bash
+sudo apt-get install python2.7 python2.7-dev gcc
+./build_addon_so.sh --verify
+```
 
 设备原生编译的前提是能连 apt 源。产线设备常无外网，所以默认走 GitHub。
 
@@ -232,6 +239,65 @@ python2.7 build_addon_so.py \
 `mix.addon.*` 的导入路径与 py2 隐式相对导入（`from ads1115 import ADS1115`）
 全部保持不变。
 
+### 7.1 armhf 的 Python 头文件必须手工拼装
+
+CPython 2.7 的 `pyconfig.h` 里 `SIZEOF_VOID_P` / `SIZEOF_LONG` 决定
+`PyObject` 等结构体的布局：
+
+| 架构 | SIZEOF_VOID_P | SIZEOF_LONG |
+|---|---|---|
+| armhf | 4 | 4 |
+| amd64 | 8 | 8 |
+
+`pyconfig.h` 本身是 multiarch wrapper，按 `__ARM_EABI__` 自动路由。
+如果直接用 amd64 的头文件去交叉编译，**编译能通过，但 `.so` 加载到设备上
+会因结构体大小不匹配而崩溃，且没有任何编译期报错**。
+
+所以 workflow 里取**一个** armhf 包就够了 —— `libpython2.7-dev` 本身就同时提供
+通用头文件和 armhf 的 `pyconfig.h`：
+
+- `/usr/include/python2.7/*.h` ← armhf 的 `libpython2.7-dev`（92 个通用头文件）
+- `pyconfig.h` ← armhf 的 `libpython2.7-dev`（`arm-linux-gnueabihf/` 下的真实版本）
+
+并用 `grep '^#define SIZEOF_VOID_P 4$'` 硬断言，防止以后回归。
+
+另外 `Python.h` 会无条件 `#include <crypt.h>`，而 `crypt.h` 由 `libcrypt-dev`
+提供，**交叉工具链不自带**，必须单独补 armhf 版本
+（`struct crypt_data` 含指针，32/64 位布局不同）。
+
+### 7.2 交叉 libc 必须显式安装
+
+`gcc-arm-linux-gnueabihf` 只是 *recommends*（不是 depends）
+`libc6-dev-armhf-cross` 和 `linux-libc-dev-armhf-cross`。
+如果装的时候带了 `--no-install-recommends`，交叉 libc 头文件就缺失，
+编译会报 `fatal error: stdio.h: No such file or directory`。
+所以 workflow 里显式列出这两个包，并加了一步工具链自检
+（先编一个探针程序验证 sysroot 完整）。
+
+### 7.3 编译目标参数要带 `-mfpu`
+
+单独指定 `-march=armv7-a` 会把 FPU 选择重置为「无」，于是
+`-mfloat-abi=hard` 被 cc1 拒绝：
+
+```
+cc1: error: '-mfloat-abi=hard': selected architecture lacks an FPU
+```
+
+设备上既有 17 个 `.so` 的 `.ARM.attributes` 里 `Tag_CPU_arch = "7-A"`，
+Ubuntu armhf 的默认 FPU 是 `vfpv3-d16`，所以目标是：
+
+```
+-march=armv7-a -mfpu=vfpv3-d16 -mfloat-abi=hard
+```
+
+### 7.4 `GITHUB_ENV` 只能写 `KEY=VALUE`
+
+runner 解析 `GITHUB_ENV` 时，遇到**不含 `=`** 的行会抛异常，
+结果是整个文件的变量**全部丢失**，下一步报
+`PY2ARMHF_INC: unbound variable`。因为头文件步骤带
+`continue-on-error`，这个异常会被静默吞掉，非常难查。
+写 `GITHUB_ENV` 时不要多写裸路径行。
+
 ---
 
 ## 8. 相关文件
@@ -242,5 +308,12 @@ python2.7 build_addon_so.py \
 | `B611/FCT/MIX/build_addon_so.py` | 核心构建器（Python 2.7 运行） |
 | `B611/FCT/MIX/build_addon_so.sh` | 包装脚本（环境探测 / 交叉编译 / 产物清单） |
 | `B611/FCT/MIX/verify_addon_so.py` | 纯 Python 的 ELF ABI 自检（不依赖交叉 binutils） |
-| `B611/FCT/MIX/GITHUB_BUILD.md` | 构建原理与踩坑详解 |
-| `B611/FCT/MIX/WORKFLOW.md` | 本文件：流程手册 |
+| `B611/FCT/MIX/WORKFLOW.md` | 本文件：流程手册 + 构建原理 + 踩坑详解 |
+
+### 构建脚本的安全设计
+
+- 默认**不覆盖**已存在的 `.so`（addon 内已有 17 个 ARM 产物，误覆盖会毁掉可用版本）
+- 编译先落临时文件，成功后才替换目标
+- 覆盖前自动备份到 `--backup-dir`
+- `--expect-arch` 校验架构；`--target-arch arm` 时额外校验浮点 ABI 与 `init` 符号
+- `verify_addon_so.py` 做完整 ABI 校验：架构 / 浮点 ABI / init 符号 / libpython / GLIBC

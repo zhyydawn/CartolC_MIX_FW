@@ -16,7 +16,6 @@
 !/B611/FCT/MIX/build_addon_so.py
 !/B611/FCT/MIX/build_addon_so.sh
 !/B611/FCT/MIX/verify_addon_so.py
-!/B611/FCT/MIX/GITHUB_BUILD.md
 # 该目录下的说明文档与新增脚本一并跟踪
 !/B611/FCT/MIX/*.md
 !/B611/FCT/MIX/*.py
