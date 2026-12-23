@@ -29,13 +29,13 @@ probe http=200
 + ls -la /home/runner/work/_temp/py2armhf/inc/python2.7
 + head -8
 total 692
-drwxr-xr-x 2 runner runner  4096 Dec 23 08:28 .
-drwxr-xr-x 3 runner runner  4096 Dec 23 08:28 ..
--rw-r--r-- 1 runner runner 21113 Dec 23 08:28 Python-ast.h
--rw-r--r-- 1 runner runner  4375 Dec 23 08:28 Python.h
--rw-r--r-- 1 runner runner 45225 Dec 23 08:28 abstract.h
--rw-r--r-- 1 runner runner  1099 Dec 23 08:28 asdl.h
--rw-r--r-- 1 runner runner   230 Dec 23 08:28 ast.h
+drwxr-xr-x 2 runner runner  4096 Dec 23 08:30 .
+drwxr-xr-x 3 runner runner  4096 Dec 23 08:30 ..
+-rw-r--r-- 1 runner runner 21113 Dec 23 08:30 Python-ast.h
+-rw-r--r-- 1 runner runner  4375 Dec 23 08:30 Python.h
+-rw-r--r-- 1 runner runner 45225 Dec 23 08:30 abstract.h
+-rw-r--r-- 1 runner runner  1099 Dec 23 08:30 asdl.h
+-rw-r--r-- 1 runner runner   230 Dec 23 08:30 ast.h
 + echo '>> asserting armhf pyconfig.h'
 >> asserting armhf pyconfig.h
 + grep -E '^#define SIZEOF_VOID_P 4$' /home/runner/work/_temp/py2armhf/inc/python2.7/pyconfig.h

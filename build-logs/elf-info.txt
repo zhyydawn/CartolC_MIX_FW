@@ -1,6 +1,6 @@
 ++ date -u +%FT%TZ
-+ echo '### generated at 2026-12-23T08:28:32Z  run=51286124162'
-### generated at 2026-12-23T08:28:32Z  run=51286124162
++ echo '### generated at 2026-12-23T08:30:26Z  run=51287054453'
+### generated at 2026-12-23T08:30:26Z  run=51287054453
 + echo
 
 ++ find B611/FCT/MIX/origin/addon B611/FCT/MIX/build -name '*.so'
@@ -328,8 +328,8 @@ B611/FCT/MIX/origin/addon/driver/module/BQDevice.so: ELF 32-bit LSB shared objec
  0x00000001 (NEEDED)                     Shared library: [libc.so.6]
  0x00000001 (NEEDED)                     Shared library: [ld-linux-armhf.so.3]
 + arm-linux-gnueabihf-readelf -V B611/FCT/MIX/origin/addon/driver/module/BQDevice.so
-+ sort -u
 + grep -oE 'GLIBC_[0-9.]+'
++ sort -u
 GLIBC_2.4
 + echo
 
@@ -555,8 +555,8 @@ GLIBC_2.4
 --- B611/FCT/MIX/origin/addon/driver/module/rt_mix_board.so
 + file B611/FCT/MIX/origin/addon/driver/module/rt_mix_board.so
 B611/FCT/MIX/origin/addon/driver/module/rt_mix_board.so: ELF 32-bit LSB shared object, ARM, EABI5 version 1 (SYSV), dynamically linked, BuildID[sha1]=fca153c98883672c43014453e8989c6288442e4b, stripped
-+ arm-linux-gnueabihf-readelf -d B611/FCT/MIX/origin/addon/driver/module/rt_mix_board.so
 + grep NEEDED
++ arm-linux-gnueabihf-readelf -d B611/FCT/MIX/origin/addon/driver/module/rt_mix_board.so
  0x00000001 (NEEDED)                     Shared library: [libdl.so.2]
  0x00000001 (NEEDED)                     Shared library: [libm.so.6]
  0x00000001 (NEEDED)                     Shared library: [libc.so.6]
