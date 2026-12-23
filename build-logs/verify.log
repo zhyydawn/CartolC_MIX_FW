@@ -16,19 +16,11 @@
   driver/module/mcp4728.so                   OK   32-bit ARM | init=initmcp4728 | libdl.so.2,libm.so.6,libc.so.6,ld-linux-armhf.so.3
   driver/module/pcf8574.so                   OK   32-bit ARM | init=initpcf8574 | libdl.so.2,libm.so.6,libc.so.6,ld-linux-armhf.so.3
   driver/module/relay.so                     OK   32-bit ARM | init=initrelay | libdl.so.2,libm.so.6,libc.so.6,ld-linux-armhf.so.3
-  driver/module/rt_capdetect.so              OK   32-bit ARM | init=initrt_capdetect | libdl.so.2,libm.so.6,libc.so.6,ld-linux-armhf.so.3
-  driver/module/rt_ccs.so                    OK   32-bit ARM | init=initrt_ccs | libdl.so.2,libm.so.6,libc.so.6,ld-linux-armhf.so.3
-  driver/module/rt_dmm.so                    OK   32-bit ARM | init=initrt_dmm | libdl.so.2,libm.so.6,libc.so.6,ld-linux-armhf.so.3
-  driver/module/rt_eeprom.so                 OK   32-bit ARM | init=initrt_eeprom | libdl.so.2,libm.so.6,libc.so.6,ld-linux-armhf.so.3
-  driver/module/rt_eload.so                  OK   32-bit ARM | init=initrt_eload | libdl.so.2,libm.so.6,libc.so.6,ld-linux-armhf.so.3
-  driver/module/rt_freq.so                   OK   32-bit ARM | init=initrt_freq | libdl.so.2,libm.so.6,libc.so.6,ld-linux-armhf.so.3
-  driver/module/rt_i2c.so                    OK   32-bit ARM | init=initrt_i2c | libdl.so.2,libm.so.6,libc.so.6,ld-linux-armhf.so.3
-  driver/module/rt_mix_board.so              OK   32-bit ARM | init=initrt_mix_board | libdl.so.2,libm.so.6,libc.so.6,ld-linux-armhf.so.3
-  driver/module/rt_psu.so                    OK   32-bit ARM | init=initrt_psu | libdl.so.2,libm.so.6,libc.so.6,ld-linux-armhf.so.3
-  driver/module/sht85.so                     OK   32-bit ARM | init=initsht85 | libdl.so.2,libm.so.6,libc.so.6,ld-linux-armhf.so.3
 Traceback (most recent call last):
-  File "verify_addon_so.py", line 249, in <module>
+  File "verify_addon_so.py", line 254, in <module>
     sys.exit(main(sys.argv))
-  File "verify_addon_so.py", line 234, in main
-    ",".join(e["needed"]) or "静态"))
-UnicodeDecodeError: 'ascii' codec can't decode byte 0xe9 in position 0: ordinal not in range(128)
+  File "verify_addon_so.py", line 239, in main
+    ",".join(e["needed"]) or u"静态(无动态依赖)"))
+  File "verify_addon_so.py", line 35, in log
+    sys.stdout.write(msg + "\n")
+UnicodeEncodeError: 'ascii' codec can't encode characters in position 87-88: ordinal not in range(128)
