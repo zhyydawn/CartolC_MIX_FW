@@ -1,4 +1,4 @@
-#!/usr/bin/env python2
+#!/usr/bin/env python
 # -*- coding: utf-8 -*-
 """
 build_addon_so.py
@@ -90,6 +90,7 @@ armhf 版本。GitHub Actions workflow（``.github/workflows/build-addon-so.yml`
   无法加载的 ``.so``。
 """
 
+import errno
 import marshal
 import os
 import shutil
@@ -248,12 +249,62 @@ ARM_TARGET_CFLAGS = ["-march=armv7-a", "-mfloat-abi=hard"]
 
 
 def run(cmd):
-    proc = subprocess.Popen(cmd, stdout=subprocess.PIPE,
-                            stderr=subprocess.STDOUT)
+    """执行外部命令，返回 (returncode, 合并后的 stdout/stderr)。
+
+    编译器不存在时 subprocess.Popen 会抛 OSError(ENOENT)，
+    这里转成 returncode=127 + 可读信息，避免整段 traceback 淹没真正的病因。
+    """
+    try:
+        proc = subprocess.Popen(cmd, stdout=subprocess.PIPE,
+                                stderr=subprocess.STDOUT)
+    except OSError as e:
+        if e.errno == errno.ENOENT:
+            return 127, ("[ERROR] 找不到可执行文件: %s\n"
+                         "        编译器未安装，或不在 PATH 中。" % cmd[0])
+        raise
     out, _ = proc.communicate()
     if not isinstance(out, str):
         out = out.decode("utf-8", "replace")
     return proc.returncode, out
+
+
+def compiler_available(cc):
+    """检查编译器是否存在于 PATH。cc 可能是带路径的完整路径。"""
+    if os.path.isabs(cc):
+        return os.path.isfile(cc) and os.access(cc, os.X_OK)
+    for d in os.environ.get("PATH", "").split(os.pathsep):
+        if not d:
+            continue
+        p = os.path.join(d, cc)
+        if os.path.isfile(p) and os.access(p, os.X_OK):
+            return True
+    return False
+
+
+def check_pyconfig_abi(inc_dirs):
+    """检查 pyconfig.h 的 SIZEOF_VOID_P 是否为 4（32 位指针）。
+
+    这是整套流程最隐蔽的坑：armhf 的 pyconfig.h 里 SIZEOF_VOID_P=4，
+    amd64 是 8。用错头文件编译能通过，但 .so 装到设备上会因为
+    PyObject 结构体布局不一致而崩溃，且没有任何编译期告警。
+    返回 (ok, 实际值, 所在文件)
+    """
+    for d in inc_dirs:
+        pc = os.path.join(d, "pyconfig.h")
+        if not os.path.isfile(pc):
+            continue
+        try:
+            data = open(pc, "r").read()
+        except Exception:
+            continue
+        for line in data.splitlines():
+            line = line.strip()
+            if line.startswith("#define SIZEOF_VOID_P"):
+                parts = line.split()
+                if len(parts) >= 3 and parts[2].isdigit():
+                    return int(parts[2]) == 4, int(parts[2]), pc
+    # 找不到 pyconfig.h（可能它 include 了别的路径），交给编译器判断
+    return None, None, None
 
 
 def elf_arch(path):
@@ -459,6 +510,43 @@ def main(argv):
                  % " ".join(ARM_TARGET_CFLAGS))
     log_info("")
 
+    # ---- 编译前检查：头文件 ABI ----
+    # pyconfig.h 决定 PyObject 结构体布局，必须与目标平台一致。
+    abi_ok, ptr_size, pc_file = check_pyconfig_abi(inc_dirs)
+    if abi_ok is None:
+        log_warn("未找到 pyconfig.h，跳过指针宽度检查（交给编译器判断）")
+    elif abi_ok:
+        log_info("pyconfig.h 指针宽度: 4 字节 (32-bit)  OK  [%s]" % pc_file)
+    else:
+        log_error("pyconfig.h 指针宽度为 %d 字节（64-bit），与 ARM32 目标不符！"
+                  % ptr_size)
+        log_error("  文件: %s" % pc_file)
+        log_error("  必须使用 armhf 的 Python 头文件（--include-dir 指定）。")
+        log_error("  用 amd64 头文件编出的 .so 加载到设备上会因结构体布局")
+        log_error("  不一致而崩溃，且不会有任何编译期报错。")
+        return 2
+    log_info("")
+
+    # ---- 编译前检查：编译器是否存在 ----
+    if not compiler_available(cc):
+        log_error("找不到编译器: %s" % cc)
+        log_error("当前 PATH: %s" % os.environ.get("PATH", "(未设置)"))
+        log_error("")
+        log_error("请先安装 C 编译器，或用 --cc 指定完整路径。常见做法：")
+        if sys.platform == "linux" and target_arch == "arm":
+            log_error("  # 在 ARM 设备上原生编译（推荐，产物 ABI 天然匹配）")
+            log_error("  apt-get update && apt-get install -y gcc")
+            log_error("  # 在 x86 主机上交叉编译")
+            log_error("  apt-get install -y gcc-arm-linux-gnueabihf")
+            log_error("  ./build_addon_so.py --cc arm-linux-gnueabihf-gcc \\")
+            log_error("      --target-arch arm --expect-arch ARM")
+        else:
+            log_error("  apt-get install -y gcc")
+        log_error("")
+        log_error("如果本机没有编译器，也可以在任意 Linux 机器上用")
+        log_error("--emit-c-only 只生成 .c，再拷贝到目标机上编译。")
+        return 2
+
     tmpdir = tempfile.mkdtemp(prefix="py2so_")
     ok_count = 0
     fail_count = 0
@@ -518,7 +606,10 @@ def main(argv):
 
             rc, out = run(cmd)
             if rc != 0:
-                log_error("gcc 失败: %s\n%s" % (rel, out))
+                if rc == 127:
+                    log_error("编译器不可用，跳过 %s:\n%s" % (rel, out))
+                else:
+                    log_error("编译失败，跳过 %s:\n%s" % (rel, out))
                 fail_count += 1
                 continue
 
@@ -532,9 +623,12 @@ def main(argv):
                     continue
 
             # 4b) 浮点 ABI 校验：设备上既有 .so 是 hard-float，
-            #     新产物必须一致，否则加载时 ABI 不匹配
+            #     新产物必须一致，否则加载时 ABI 不匹配。
+            #     注意：不依赖 --target-arch，只看产物本身是不是 ARM ELF。
+            #     在 ARM 设备上原生编译时（默认 native 模式），产物同样是
+            #     ARM ELF，也必须通过这个校验，否则 soft-float 产物会漏网。
             hf = elf_hard_float(tmp_so)
-            if hf is False and target_arch == "arm":
+            if hf is False and arch and arch[1] == "ARM":
                 log_error("浮点 ABI 不符（既有产物为 hard-float），丢弃: %s" % rel)
                 fail_count += 1
                 continue
