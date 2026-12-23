@@ -67,11 +67,17 @@ jobs:
       # 头文件，编译能通过，但 .so 加载到设备上会因结构体大小不匹配
       # 而崩溃，且不会有任何编译期警告。
       #
-      # 因此这里取两套头文件拼装：
-      #   - 通用头文件（Python.h / object.h / ...）→ 取自 amd64 的 python2.7-dev
-      #   - pyconfig.h                        → 取自 armhf 的 libpython2.7-dev
+      # 结论：**只需要一个包**。
+      # libpython2.7-dev (armhf) 同时提供：
+      #   /usr/include/python2.7/*.h            → 通用头文件（Python.h 等，93 个）
+      #   /usr/include/python2.7/pyconfig.h    → multiarch wrapper
+      #   /usr/include/arm-linux-gnueabihf/python2.7/pyconfig.h → armhf 真实配置
+      # 因此不再需要 amd64 的 python2.7-dev（早期版本依赖它解压，
+      # 而 jammy 的包是 data.tar.zst，在部分 runner 上 dpkg-deb 解压
+      # 会失败，已改为只依赖 armhf 包）。
       #
-      # 两个包的 Python 版本都是 2.7.18，ABI 一致。
+      # 最终 include 目录里，pyconfig.h 被替换成 armhf 的真实版本，
+      # 其余头文件保持通用版本。
       # ------------------------------------------------------------------
       - name: Fetch armhf Python 2.7 headers
         run: |
@@ -79,33 +85,37 @@ jobs:
           WORK="$RUNNER_TEMP/py2armhf"
           mkdir -p "$WORK/root" "$WORK/inc"
 
-          # armhf 侧只需要 libpython2.7-dev（它带 pyconfig.h）
-          # amd64 侧只需要 python2.7-dev（它带通用头文件）
-          # 版本固定为 focal/jammy 仓库中的 2.7.18
-          BASE_ARMHF="http://ports.ubuntu.com/ubuntu-ports/pool/universe/p/python2.7"
-          BASE_AMD64="http://archive.ubuntu.com/ubuntu/pool/universe/p/python2.7"
+          ARMHF_DEB="$WORK/libpython2.7-dev_armhf.deb"
+          ARMHF_URL="http://ports.ubuntu.com/ubuntu-ports/pool/universe/p/python2.7/libpython2.7-dev_2.7.18~rc1-2_armhf.deb"
 
-          fetch_deb() {
-            local url="$1" out="$2"
-            echo ">> downloading $url"
-            curl -fsSL --retry 3 --max-time 180 -o "$out" "$url"
-            dpkg-deb -x "$out" "$WORK/root"
-          }
+          if ! curl -fsSL --retry 3 --max-time 180 -o "$ARMHF_DEB" "$ARMHF_URL"; then
+            echo ">> 硬编码 URL 失效，改用 apt 从 ports.ubuntu.com 下载"
+            sudo dpkg --add-architecture armhf
+            echo "deb [arch=armhf] http://ports.ubuntu.com/ubuntu-ports jammy main universe" \
+              | sudo tee -a /etc/apt/sources.list.d/ports-armhf.list
+            echo "deb [arch=armhf] http://ports.ubuntu.com/ubuntu-ports jammy-updates main universe" \
+              | sudo tee -a /etc/apt/sources.list.d/ports-armhf.list
+            sudo apt-get update
+            ( cd "$WORK" && apt-get download libpython2.7-dev:armhf )
+            mv "$WORK"/libpython2.7-dev_*_armhf.deb "$ARMHF_DEB"
+          fi
 
-          # libpython2.7-dev (armhf) —— 提供 armhf 的 pyconfig.h
-          fetch_deb "$BASE_ARMHF/libpython2.7-dev_2.7.18~rc1-2_armhf.deb" "$WORK/libpy-armhf.deb"
-          # python2.7-dev (amd64) —— 提供通用头文件
-          fetch_deb "$BASE_AMD64/python2.7-dev_2.7.18-13ubuntu1_amd64.deb" "$WORK/pydev-amd64.deb"
+          echo ">> 解包 armhf libpython2.7-dev"
+          dpkg-deb -x "$ARMHF_DEB" "$WORK/root"
+
+          echo ">> 包内 pyconfig.h 清单："
+          find "$WORK/root/usr/include" -name 'pyconfig.h' | sort
+          echo ">> 通用头文件数量："
+          find "$WORK/root/usr/include/python2.7" -maxdepth 1 -name '*.h' | wc -l
 
           # 拼装最终 include 目录
           cp -r "$WORK/root/usr/include/python2.7" "$WORK/inc/"
-          # 用 armhf 的 pyconfig.h 覆盖 amd64 的（multiarch wrapper 会
-          # 按 __ARM_EABI__ 路由到 x86_64 目录，必须换掉）
+          # 用 armhf 的真实 pyconfig.h 覆盖 wrapper
           cp -f "$WORK/root/usr/include/arm-linux-gnueabihf/python2.7/pyconfig.h" \
                 "$WORK/inc/python2.7/pyconfig.h"
 
           echo ">> resulting include dir:"
-          ls -la "$WORK/inc/python2.7" | head -5
+          ls -la "$WORK/inc/python2.7" | head -8
 
           # 断言 pyconfig.h 确实是 armhf 的（SIZEOF_VOID_P 必须是 4）
           echo ">> asserting armhf pyconfig.h"
