@@ -1,0 +1,204 @@
+{
+    "shared_devices": {
+        "dma": {"class": "MIXDMASG", "dev_name": "/dev/MIX_DMA_0", "dma_size_mb": 64},
+    },
+    "duts": {
+        "dut0": {
+            "i2c_base":           {"class": "I2C", "dev_name": "/dev/i2c-0"},
+            "i2c_sib":            {"class": "I2C", "dev_name": "/dev/i2c-1"},
+            "i2c_switch":         {"class": "I2C", "dev_name": "/dev/i2c-2"},
+            "i2c_starlord":       {"class": "I2C", "dev_name": "/dev/i2c-3"},
+            "i2c_dmm":            {"class": "I2C", "dev_name": "/dev/i2c-4"},
+            "i2c_psu":            {"class": "I2C", "dev_name": "/dev/i2c-5"},
+            "i2c_eload":          {"class": "I2C", "dev_name": "/dev/i2c-6"},
+            "i2c_dut":            {"class": "I2C", "dev_name": "/dev/i2c-7"},
+            "i2c_ccs":            {"class": "I2C", "dev_name": "/dev/i2c-8"},
+            "i2c_wib":            {"class": "I2C", "dev_name": "/dev/i2c-9"},
+
+            "pdm_ip":             {"class": "MIXAUT3SGR", "axi4_bus": "/dev/MIX_PDM_SG_R_0"},
+            "signal_source":      {"class": "MIXSignalSourceSG", "axi4_bus":"/dev/MIX_SignalSource_SG_0"},
+            "signal_meter0":      {"class": "MIXSignalMeterSG", "axi4_bus": "/dev/MIX_SignalMeter_SG_0"},
+            "signal_meter1":      {"class": "MIXSignalMeterSG", "axi4_bus": "/dev/MIX_SignalMeter_SG_1"},
+            "width_meter0":       {"class": "MIXWidthMeasureSG", "axi4_bus": "/dev/MIX_WidthMeasure_SG_0"},
+            "width_meter1":       {"class": "MIXWidthMeasureSG", "axi4_bus": "/dev/MIX_WidthMeasure_SG_1"},
+            "width_meter2":       {"class": "MIXWidthMeasureSG", "axi4_bus": "/dev/MIX_WidthMeasure_SG_2"},
+            "width_meter3":       {"class": "MIXWidthMeasureSG", "axi4_bus": "/dev/MIX_WidthMeasure_SG_3"},
+
+            "daq_dmm":            {"class": "MIXDAQT1SGR", "axi4_bus": "/dev/MIX_DMM_DAQT1_R_0", "ad717x_chip": "AD7175", "clock": "internal"},
+            "daq_psu":            {"class": "MIXDAQT1SGR", "axi4_bus": "/dev/MIX_PSU_DAQT1_R_0", "ad717x_chip": "AD7175", "clock": "internal"},
+            "daq_magma":          {"class": "MIXWCT001001SGR", "axi4_bus": "/dev/MIX_WCT001_SG_R_0"},
+
+            "mcp4728_base":       {"class": "MCP4728", "i2c_bus": "@i2c_base", "dev_addr":96, "mvref":5000},
+            "mcp4728_sib":        {"class": "MCP4728", "i2c_bus": "@i2c_sib", "dev_addr":96, "mvref":5000},
+            "mcp4728_switch":     {"class": "MCP4728", "i2c_bus": "@i2c_switch", "dev_addr":96, "mvref":5000},
+            
+            "eeprom_dmm":         {"class": "CAT24C256", "i2c_bus": "@i2c_dmm", "dev_addr": 80},
+            "eeprom_psu":         {"class": "CAT24C256", "i2c_bus": "@i2c_psu", "dev_addr": 80},
+            "eeprom_eload":       {"class": "CAT24C256", "i2c_bus": "@i2c_eload", "dev_addr": 80},
+            "eeprom_base":        {"class": "CAT24C256", "i2c_bus": "@i2c_base", "dev_addr": 80},
+            "eeprom_sib":         {"class": "CAT24C256", "i2c_bus": "@i2c_sib", "dev_addr": 80},
+            "eeprom_switch":      {"class": "CAT24C256", "i2c_bus": "@i2c_switch", "dev_addr": 80},
+            "eeprom_wib":         {"class": "CAT24C256", "i2c_bus": "@i2c_wib", "dev_addr": 80},
+
+            "base_eeprom":        {"class": "RTEeprom", "eeprom": "@eeprom_base"},
+            "sib_eeprom":         {"class": "RTEeprom", "eeprom": "@eeprom_sib"},
+            "switch_eeprom":      {"class": "RTEeprom", "eeprom": "@eeprom_switch"},
+            "wib_eeprom":         {"class": "RTEeprom", "eeprom": "@eeprom_wib"},
+            "psu_eeprom":         {"class": "RTEeprom", "eeprom": "@eeprom_psu"},
+            "dmm_eeprom":         {"class": "RTEeprom", "eeprom": "@eeprom_dmm"},
+
+            "sht85":              {"class": "RTSHT85", "i2c_bus": "@i2c_wib"},
+            "mcp4728_wib":       {"class": "MCP4728", "i2c_bus": "@i2c_wib", "dev_addr":96, "mvref":5000},
+        
+
+            "dmm": {
+                "class": "DMM00100X",
+                "i2c_bus": "@i2c_dmm",
+                "eeprom": "@eeprom_dmm",
+                "ipcore": "@daq_dmm",
+                "dma": "@dma",
+                "dma_ch": 0
+            },
+            "psu": {
+                "class": "PSU001015",
+                "i2c_bus": "@i2c_psu",
+                "eeprom": "@eeprom_psu",
+                "ipcore": "@daq_psu",
+                "dma": "@dma",
+                "dma_ch": 2
+            },
+            "eload": {
+                "class": "UEL003001",
+                "i2c_bus": "@i2c_eload",
+                "eeprom": "@eeprom_eload",
+            },
+            "cat_relay": {
+                "class": "Relay",
+                "i2c_base": "@i2c_base",
+                "i2c_sib": "@i2c_sib",
+                "i2c_wib": "@i2c_wib",
+            },
+            "adg_relay": {
+                "class": "GPIOArray",
+                "i2c_bus": "@i2c_switch"
+            },
+            "wpi2c": {
+                "class": "WPI2C",
+                "i2c_bus": "@i2c_dut"
+            },
+            "capdetect": {
+                "class": "rtCapDetect",
+                "i2c_bus": "@i2c_wib",
+                "signal_meter": "@signal_meter1"
+            },
+            "swd": {
+                "class": "SWDProgrammer",
+                "slot_id":0,
+                "target_device": "/dev/axiswd0"
+            },
+            "site": 0,
+            "server": {"endpoint": "tcp://*:7801"}
+        },
+        "dut1": {
+            "i2c_base":           {"class": "I2C", "dev_name": "/dev/i2c-10"},
+            "i2c_sib":            {"class": "I2C", "dev_name": "/dev/i2c-11"},
+            "i2c_switch":         {"class": "I2C", "dev_name": "/dev/i2c-12"},
+            "i2c_starlord":       {"class": "I2C", "dev_name": "/dev/i2c-13"},
+            "i2c_dmm":            {"class": "I2C", "dev_name": "/dev/i2c-14"},
+            "i2c_psu":            {"class": "I2C", "dev_name": "/dev/i2c-15"},
+            "i2c_eload":          {"class": "I2C", "dev_name": "/dev/i2c-16"},
+            "i2c_dut":            {"class": "I2C", "dev_name": "/dev/i2c-17"},
+            "i2c_ccs":            {"class": "I2C", "dev_name": "/dev/i2c-18"},
+            "i2c_wib":            {"class": "I2C", "dev_name": "/dev/i2c-19"},
+
+            "pdm_ip":             {"class": "MIXAUT3SGR", "axi4_bus": "/dev/MIX_PDM_SG_R_1"},
+            "signal_source":      {"class": "MIXSignalSourceSG", "axi4_bus":"/dev/MIX_SignalSource_SG_1"},
+            "signal_meter0":      {"class": "MIXSignalMeterSG", "axi4_bus": "/dev/MIX_SignalMeter_SG_2"},
+            "signal_meter1":      {"class": "MIXSignalMeterSG", "axi4_bus": "/dev/MIX_SignalMeter_SG_3"},
+            "width_meter0":       {"class": "MIXWidthMeasureSG", "axi4_bus": "/dev/MIX_WidthMeasure_SG_4"},
+            "width_meter1":       {"class": "MIXWidthMeasureSG", "axi4_bus": "/dev/MIX_WidthMeasure_SG_5"},
+            "width_meter2":       {"class": "MIXWidthMeasureSG", "axi4_bus": "/dev/MIX_WidthMeasure_SG_6"},
+            "width_meter3":       {"class": "MIXWidthMeasureSG", "axi4_bus": "/dev/MIX_WidthMeasure_SG_7"},
+
+            "daq_dmm":            {"class": "MIXDAQT1SGR", "axi4_bus": "/dev/MIX_DMM_DAQT1_R_1", "ad717x_chip": "AD7175", "clock": "internal"},
+            "daq_psu":            {"class": "MIXDAQT1SGR", "axi4_bus": "/dev/MIX_PSU_DAQT1_R_1", "ad717x_chip": "AD7175", "clock": "internal"},
+            "daq_magma":          {"class": "MIXWCT001001SGR", "axi4_bus": "/dev/MIX_WCT001_SG_R_1"},
+
+            "mcp4728_base":       {"class": "MCP4728", "i2c_bus": "@i2c_base", "dev_addr":96, "mvref":5000},
+            "mcp4728_sib":        {"class": "MCP4728", "i2c_bus": "@i2c_sib", "dev_addr":96, "mvref":5000},
+            "mcp4728_switch":     {"class": "MCP4728", "i2c_bus": "@i2c_switch", "dev_addr":96, "mvref":5000},
+            
+            "eeprom_dmm":         {"class": "CAT24C256", "i2c_bus": "@i2c_dmm", "dev_addr": 80},
+            "eeprom_psu":         {"class": "CAT24C256", "i2c_bus": "@i2c_psu", "dev_addr": 80},
+            "eeprom_eload":       {"class": "CAT24C256", "i2c_bus": "@i2c_eload", "dev_addr": 80},
+            "eeprom_base":        {"class": "CAT24C256", "i2c_bus": "@i2c_base", "dev_addr": 80},
+            "eeprom_sib":         {"class": "CAT24C256", "i2c_bus": "@i2c_sib", "dev_addr": 80},
+            "eeprom_switch":      {"class": "CAT24C256", "i2c_bus": "@i2c_switch", "dev_addr": 80},
+            "eeprom_wib":         {"class": "CAT24C256", "i2c_bus": "@i2c_wib", "dev_addr": 80},
+
+            "base_eeprom":        {"class": "RTEeprom", "eeprom": "@eeprom_base"},
+            "sib_eeprom":         {"class": "RTEeprom", "eeprom": "@eeprom_sib"},
+            "switch_eeprom":      {"class": "RTEeprom", "eeprom": "@eeprom_switch"},
+            "wib_eeprom":         {"class": "RTEeprom", "eeprom": "@eeprom_wib"},
+            "psu_eeprom":         {"class": "RTEeprom", "eeprom": "@eeprom_psu"},
+            "dmm_eeprom":         {"class": "RTEeprom", "eeprom": "@eeprom_dmm"},
+
+            "sht85":              {"class": "RTSHT85", "i2c_bus": "@i2c_wib"},
+            "mcp4728_wib":       {"class": "MCP4728", "i2c_bus": "@i2c_wib", "dev_addr":96, "mvref":5000},
+
+            "dmm": {
+                "class": "DMM00100X",
+                "i2c_bus": "@i2c_dmm",
+                "eeprom": "@eeprom_dmm",
+                "ipcore": "@daq_dmm",
+                "dma": "@dma",
+                "dma_ch": 1
+            },
+            "psu": {
+                "class": "PSU001015",
+                "i2c_bus": "@i2c_psu",
+                "eeprom": "@eeprom_psu",
+                "ipcore": "@daq_psu",
+                "dma": "@dma",
+                "dma_ch": 3
+            },
+            "eload": {
+                "class": "UEL003001",
+                "i2c_bus": "@i2c_eload",
+                "eeprom": "@eeprom_eload",
+            },
+            "cat_relay": {
+                "class": "Relay",
+                "i2c_base": "@i2c_base",
+                "i2c_sib": "@i2c_sib",
+                "i2c_wib": "@i2c_wib",
+            },
+            "adg_relay": {
+                "class": "GPIOArray",
+                "i2c_bus": "@i2c_switch"
+            },
+            "wpi2c": {
+                "class": "WPI2C",
+                "i2c_bus": "@i2c_dut"
+            },
+            "capdetect": {
+                "class": "rtCapDetect",
+                "i2c_bus": "@i2c_wib",
+                "signal_meter": "@signal_meter1"
+            },
+            "swd": {
+                "class": "SWDProgrammer",
+                "slot_id":1,
+                "target_device": "/dev/axiswd1"
+            },
+            "site": 1,
+            "server": {"endpoint": "tcp://*:7802"}
+        },
+    },
+    "test_function_path": "test_function",
+    "network": {
+        "base_ip": "169.254.1.32",
+        "ip_addr_file": "/boot/ip_addr.conf",
+        "default_ip": "169.254.1.32"
+    }
+}

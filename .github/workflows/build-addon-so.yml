@@ -1,0 +1,194 @@
+# 把 addon/ 下的 Python 源文件编译成 Ubuntu ARM32 (Python 2.7) 可用的 .so
+#
+# 目标 ABI（从设备上既有的 .so 实测反查得到）：
+#   ELF 32-bit LSB shared object, ARM, EABI5
+#   hard-float (EF_ARM_ABI_FLOAT_HARD, ld-linux-armhf.so.3)
+#   动态依赖仅 libc/libm/libdl，不链接 libpython2.7
+#
+# 手动触发：GitHub 页面 Actions -> Build addon .so -> Run workflow
+
+name: Build addon .so
+
+on:
+  workflow_dispatch:
+    inputs:
+      force:
+        description: '覆盖已存在的 .so（默认跳过，避免破坏既有 ARM 产物）'
+        type: boolean
+        default: false
+  push:
+    paths:
+      - 'B611/FCT/MIX/addon/**/*.py'
+      - 'B611/FCT/MIX/build_addon_so.py'
+      - '.github/workflows/build-addon-so.yml'
+
+jobs:
+  build:
+    name: cross-compile ARM32 / Python 2.7
+    runs-on: ubuntu-22.04
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      # ------------------------------------------------------------------
+      # 1) 交叉工具链 + Python 2.7
+      #
+      # ubuntu-22.04 (jammy) 的 universe 里有：
+      #   gcc-12-arm-linux-gnueabihf   ARM32 hard-float 交叉编译器
+      #   python2.7                    2.7.18-13ubuntu1（用于生成 marshal 字节码）
+      # ------------------------------------------------------------------
+      - name: Install toolchain and Python 2.7
+        run: |
+          set -eux
+          sudo apt-get update
+          # 交叉工具链在 universe，python2.7 也在 universe；
+          # 显式启用，避免 runner 镜像源配置差异导致装不上
+          sudo apt-get install -y --no-install-recommends \
+            gcc-12-arm-linux-gnueabihf \
+            binutils-arm-linux-gnueabihf \
+            python2.7 \
+            file
+
+      - name: Verify toolchain
+        run: |
+          set -eux
+          python2.7 --version
+          arm-linux-gnueabihf-gcc-12 --version | head -1
+          arm-linux-gnueabihf-gcc-12 -dumpmachine
+
+      # ------------------------------------------------------------------
+      # 2) 准备 **armhf 的** Python 头文件
+      #
+      # 这是整个流程最关键、也最容易出错的一步。
+      #
+      # CPython 2.7 的 pyconfig.h 里 SIZEOF_VOID_P / SIZEOF_LONG 决定
+      # PyObject 等结构体的布局：armhf = 4，amd64 = 8。若误用 amd64
+      # 头文件，编译能通过，但 .so 加载到设备上会因结构体大小不匹配
+      # 而崩溃，且不会有任何编译期警告。
+      #
+      # 因此这里取两套头文件拼装：
+      #   - 通用头文件（Python.h / object.h / ...）→ 取自 amd64 的 python2.7-dev
+      #   - pyconfig.h                        → 取自 armhf 的 libpython2.7-dev
+      #
+      # 两个包的 Python 版本都是 2.7.18，ABI 一致。
+      # ------------------------------------------------------------------
+      - name: Fetch armhf Python 2.7 headers
+        run: |
+          set -eux
+          WORK="$RUNNER_TEMP/py2armhf"
+          mkdir -p "$WORK/root" "$WORK/inc"
+
+          # armhf 侧只需要 libpython2.7-dev（它带 pyconfig.h）
+          # amd64 侧只需要 python2.7-dev（它带通用头文件）
+          # 版本固定为 focal/jammy 仓库中的 2.7.18
+          BASE_ARMHF="http://ports.ubuntu.com/ubuntu-ports/pool/universe/p/python2.7"
+          BASE_AMD64="http://archive.ubuntu.com/ubuntu/pool/universe/p/python2.7"
+
+          fetch_deb() {
+            local url="$1" out="$2"
+            echo ">> downloading $url"
+            curl -fsSL --retry 3 --max-time 180 -o "$out" "$url"
+            dpkg-deb -x "$out" "$WORK/root"
+          }
+
+          # libpython2.7-dev (armhf) —— 提供 armhf 的 pyconfig.h
+          fetch_deb "$BASE_ARMHF/libpython2.7-dev_2.7.18~rc1-2_armhf.deb" "$WORK/libpy-armhf.deb"
+          # python2.7-dev (amd64) —— 提供通用头文件
+          fetch_deb "$BASE_AMD64/python2.7-dev_2.7.18-13ubuntu1_amd64.deb" "$WORK/pydev-amd64.deb"
+
+          # 拼装最终 include 目录
+          cp -r "$WORK/root/usr/include/python2.7" "$WORK/inc/"
+          # 用 armhf 的 pyconfig.h 覆盖 amd64 的（multiarch wrapper 会
+          # 按 __ARM_EABI__ 路由到 x86_64 目录，必须换掉）
+          cp -f "$WORK/root/usr/include/arm-linux-gnueabihf/python2.7/pyconfig.h" \
+                "$WORK/inc/python2.7/pyconfig.h"
+
+          echo ">> resulting include dir:"
+          ls -la "$WORK/inc/python2.7" | head -5
+
+          # 断言 pyconfig.h 确实是 armhf 的（SIZEOF_VOID_P 必须是 4）
+          echo ">> asserting armhf pyconfig.h"
+          grep -E '^#define SIZEOF_VOID_P 4$' "$WORK/inc/python2.7/pyconfig.h"
+          grep -E '^#define SIZEOF_LONG 4$'   "$WORK/inc/python2.7/pyconfig.h"
+
+          echo "$WORK/inc/python2.7" >> "$GITHUB_ENV"
+          echo "PY2ARMHF_INC=$WORK/inc/python2.7" >> "$GITHUB_ENV"
+
+      # ------------------------------------------------------------------
+      # 3) 编译
+      #
+      # .py -> marshal 字节码这一步用 amd64 的 python2.7 完成
+      # （marshal 字节码是平台无关的），只有 gcc 步骤需要 ARM 工具链。
+      # ------------------------------------------------------------------
+      - name: Compile .py to ARM32 .so
+        working-directory: B611/FCT/MIX
+        env:
+          ADDON_DIR: ${{ github.workspace }}/B611/FCT/MIX/addon
+        run: |
+          set -eux
+          ARGS="--addon-dir $ADDON_DIR"
+          ARGS="$ARGS --cc arm-linux-gnueabihf-gcc-12"
+          ARGS="$ARGS --target-arch arm"
+          ARGS="$ARGS --expect-arch ARM"
+          ARGS="$ARGS --include-dir $PY2ARMHF_INC"
+          if [ "${{ inputs.force }}" = "true" ]; then
+            ARGS="$ARGS --force"
+          fi
+          python2.7 build_addon_so.py $ARGS
+
+      # ------------------------------------------------------------------
+      # 4) ABI 校验
+      #
+      # 用仓库自带的 verify_addon_so.py 做纯 Python 的 ELF 校验，
+      # 不依赖交叉 binutils，因此任何环境都能跑，且检查项与设备上
+      # 既有产物的实测基线严格对齐。
+      # ------------------------------------------------------------------
+      - name: Verify ABI against device baseline
+        working-directory: B611/FCT/MIX
+        run: |
+          set -eux
+          python2.7 verify_addon_so.py ./addon
+
+      - name: Show ELF details of produced .so
+        working-directory: B611/FCT/MIX
+        run: |
+          set -eux
+          echo ">> file(1):"
+          file addon/driver/module/rt_capdetect.so
+          echo ""
+          echo ">> ELF header:"
+          arm-linux-gnueabihf-readelf -h addon/driver/module/rt_capdetect.so \
+            | grep -E 'Class|Data|Machine|Flags|Type'
+          echo ""
+          echo ">> exported init symbol:"
+          arm-linux-gnueabihf-nm -D --defined-only addon/driver/module/rt_capdetect.so \
+            | grep -E ' init'
+          echo ""
+          echo ">> undefined Python symbols (resolved by interpreter at runtime):"
+          arm-linux-gnueabihf-nm -D -u addon/driver/module/rt_capdetect.so \
+            | grep -E 'PyMarshal_ReadObjectFromString|PyImport_ExecCodeModuleEx|_Py_PackageContext'
+          echo ""
+          echo ">> dynamic dependencies (must NOT include libpython2.7):"
+          arm-linux-gnueabihf-readelf -d addon/driver/module/rt_capdetect.so \
+            | grep NEEDED
+
+      # ------------------------------------------------------------------
+      # 5) 上传产物
+      # ------------------------------------------------------------------
+      - name: Upload ARM32 .so artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: addon-arm32-py27-so
+          path: |
+            B611/FCT/MIX/addon/**/*.so
+          if-no-files-found: error
+
+      - name: Upload build log
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: build-log
+          path: |
+            B611/FCT/MIX/**/*.c
+          if-no-files-found: ignore

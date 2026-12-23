@@ -1,0 +1,35 @@
+# ---- 本仓库只跟踪构建所需内容，其余全部忽略 ----
+
+/*
+!/.gitignore
+!/.github/
+!/.github/workflows/
+!/.github/workflows/build-addon-so.yml
+
+!/B611/
+/B611/*
+!/B611/FCT/
+/B611/FCT/*
+!/B611/FCT/MIX/
+/B611/FCT/MIX/*
+!/B611/FCT/MIX/addon/
+!/B611/FCT/MIX/build_addon_so.py
+!/B611/FCT/MIX/build_addon_so.sh
+!/B611/FCT/MIX/verify_addon_so.py
+!/B611/FCT/MIX/GITHUB_BUILD.md
+
+# ---- 通用忽略 ----
+.DS_Store
+*.pyc
+__pycache__/
+*.pyo
+
+# 构建中间产物（生成的 C 源码）
+*.c
+
+# 固件/压缩包等大文件
+*.tgz
+*.tar.gz
+*.zip
+addon.zip
+*.key
