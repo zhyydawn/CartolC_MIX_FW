@@ -187,6 +187,7 @@ python2.7 build_addon_so.py \
 | `UnicodeDecodeError: 'ascii' codec` in verify | py2 下 unicode 与字节串混用做 `%` 格式化 | 中文字面量加 `u""` 前缀 |
 | Actions 页面看不到日志 | job 日志接口要管理员权限 | 看仓库里的 `build-logs/`（已自动回传） |
 | `git pull` 后没有新产物 | `.gitignore` 是白名单模式，`dist/` `build-logs/` 被忽略 | 加 `!/dist/` `!/build-logs/`（放在 `*.c` 规则**之后**） |
+| `git add` 提示 "ignored by one of your .gitignore files" | 同上，新增源文件被白名单挡掉 | 在 `.gitignore` 里为该路径加 `!` 放行行，或 `git add -f` |
 
 ---
 
