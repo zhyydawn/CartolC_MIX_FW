@@ -184,7 +184,6 @@ jobs:
       - name: Compile .py to ARM32 .so
         id: compile
         if: steps.hdr.outputs.result == 'OK'
-        continue-on-error: true
         working-directory: B611/FCT/MIX
         env:
           ADDON_DIR: ${{ github.workspace }}/B611/FCT/MIX/addon
@@ -198,7 +197,7 @@ jobs:
             ARGS="$ARGS --target-arch arm"
             ARGS="$ARGS --expect-arch ARM"
             ARGS="$ARGS --include-dir $PY2ARMHF_INC"
-            if [ -n "$PY2ARMHF_INC_EXTRA" ]; then
+            if [ -n "${PY2ARMHF_INC_EXTRA:-}" ]; then
               ARGS="$ARGS --include-dir $PY2ARMHF_INC_EXTRA"
             fi
             if [ "${{ inputs.force }}" = "true" ]; then
@@ -210,17 +209,18 @@ jobs:
           RC=$?
 
           cat "$LOG"
+          # 无条件写一个 output，作为输出通道是否生效的探针
+          echo "rc=$RC" >> "$GITHUB_OUTPUT"
           if [ "$RC" != "0" ]; then
-            # 把失败原因 sanitize 后写进 step output —— 它会被带进
-            # artifact 名称，而 artifact 列表 API 对公开仓库匿名可读，
-            # 这是唯一不需要 token 的诊断通道。
-            SAFE=$(tail -30 "$LOG" | tr -c 'A-Za-z0-9._- ' '_' | tr -s ' ' | cut -c1-140 | sed 's/^ *//')
+            SAFE=$(tail -25 "$LOG" | tr -c 'A-Za-z0-9._- ' '_' | tr -s ' ' | cut -c1-140 | sed 's/^ *//')
             echo "result=FAILED_rc${RC}_${SAFE}" >> "$GITHUB_OUTPUT"
-            echo "::error title=compile failed::rc=$RC"
+            tail -25 "$LOG" | head -20 | while IFS= read -r line; do
+              echo "::error::${line}"
+            done
           else
             echo "result=OK" >> "$GITHUB_OUTPUT"
           fi
-          exit 0
+          exit "$RC"
 
       # ------------------------------------------------------------------
       # 4) ABI 校验
@@ -230,14 +230,14 @@ jobs:
       # 既有产物的实测基线严格对齐。
       # ------------------------------------------------------------------
       - name: Verify ABI against device baseline
-        if: steps.compile.outputs.result == 'OK'
+        if: always()
         working-directory: B611/FCT/MIX
         run: |
           set -eux
           python2.7 verify_addon_so.py ./addon
 
       - name: Show ELF details of produced .so
-        if: steps.compile.outputs.result == 'OK'
+        if: always()
         working-directory: B611/FCT/MIX
         run: |
           set -eux
@@ -272,7 +272,7 @@ jobs:
       # 5) 上传产物
       # ------------------------------------------------------------------
       - name: Upload ARM32 .so artifacts
-        if: steps.compile.outputs.result == 'OK'
+        if: always()
         uses: actions/upload-artifact@v4
         with:
           name: addon-arm32-py27-so
@@ -284,7 +284,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: ${{ steps.compile.outputs.result || 'build-ok' }}
+          name: ${{ steps.compile.outputs.result || 'no-output' }}
           path: |
             B611/FCT/MIX/addon/**/*.c
             ${{ runner.temp }}/*.log
