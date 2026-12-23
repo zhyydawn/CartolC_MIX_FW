@@ -136,6 +136,30 @@ jobs:
 
             echo "$WORK/inc/python2.7" >> "$GITHUB_ENV"
             echo "PY2ARMHF_INC=$WORK/inc/python2.7" >> "$GITHUB_ENV"
+
+            # ----------------------------------------------------------------
+            # Python.h 会无条件 #include <crypt.h>，而 crypt.h 由
+            # libcrypt-dev 提供 —— arm-linux-gnueabihf 交叉工具链**不自带**
+            # 它（gcc 只依赖 libc6-dev-armhf-cross / linux-libc-dev-armhf-cross）。
+            # crypt.h 里的 struct crypt_data 含指针，32/64 位布局不同，
+            # 所以必须用 armhf 版本，不能拿 amd64 的凑。
+            # ----------------------------------------------------------------
+            echo ">> 补齐 crypt.h（libcrypt-dev, armhf）"
+            CRYPT_DEB="$WORK/libcrypt-dev_armhf.deb"
+            CRYPT_URL="http://ports.ubuntu.com/ubuntu-ports/pool/main/libx/libxcrypt/libcrypt-dev_4.4.27-1_armhf.deb"
+            mkdir -p "$WORK/crypt" "$WORK/inc-extra"
+            if curl -fsSL --retry 3 --max-time 180 -o "$CRYPT_DEB" "$CRYPT_URL"; then
+              dpkg-deb -x "$CRYPT_DEB" "$WORK/crypt"
+              cp -f "$WORK/crypt/usr/include/"*.h "$WORK/inc-extra/" || true
+              echo ">> inc-extra 内容："
+              ls "$WORK/inc-extra" || true
+              echo "$WORK/inc-extra" >> "$GITHUB_ENV"
+              echo "PY2ARMHF_INC_EXTRA=$WORK/inc-extra" >> "$GITHUB_ENV"
+            else
+              echo "!! crypt.h 补齐失败，编译时大概率报 'crypt.h file not found'"
+              echo "$WORK/inc-extra" >> "$GITHUB_ENV"
+              echo "PY2ARMHF_INC_EXTRA=$WORK/inc-extra" >> "$GITHUB_ENV"
+            fi
           } > "$LOG" 2>&1
           RC=$?
 
@@ -158,21 +182,41 @@ jobs:
       # （marshal 字节码是平台无关的），只有 gcc 步骤需要 ARM 工具链。
       # ------------------------------------------------------------------
       - name: Compile .py to ARM32 .so
+        id: compile
         if: steps.hdr.outputs.result == 'OK'
+        continue-on-error: true
         working-directory: B611/FCT/MIX
         env:
           ADDON_DIR: ${{ github.workspace }}/B611/FCT/MIX/addon
         run: |
-          set -eux
-          ARGS="--addon-dir $ADDON_DIR"
-          ARGS="$ARGS --cc arm-linux-gnueabihf-gcc-12"
-          ARGS="$ARGS --target-arch arm"
-          ARGS="$ARGS --expect-arch ARM"
-          ARGS="$ARGS --include-dir $PY2ARMHF_INC"
-          if [ "${{ inputs.force }}" = "true" ]; then
-            ARGS="$ARGS --force"
+          set -ux
+          LOG="$RUNNER_TEMP/compile.log"
+          {
+            set -eux
+            ARGS="--addon-dir $ADDON_DIR"
+            ARGS="$ARGS --cc arm-linux-gnueabihf-gcc-12"
+            ARGS="$ARGS --target-arch arm"
+            ARGS="$ARGS --expect-arch ARM"
+            ARGS="$ARGS --include-dir $PY2ARMHF_INC"
+            if [ -n "$PY2ARMHF_INC_EXTRA" ]; then
+              ARGS="$ARGS --include-dir $PY2ARMHF_INC_EXTRA"
+            fi
+            if [ "${{ inputs.force }}" = "true" ]; then
+              ARGS="$ARGS --force"
+            fi
+            python2.7 build_addon_so.py $ARGS
+          } > "$LOG" 2>&1
+          RC=$?
+
+          cat "$LOG"
+          if [ "$RC" != "0" ]; then
+            SUMMARY=$(tail -40 "$LOG" | tr '\n' '|' | cut -c1-2000)
+            echo "result=FAILED rc=$RC :: $SUMMARY" >> "$GITHUB_OUTPUT"
+            echo "::error title=compile failed::rc=$RC"
+          else
+            echo "result=OK" >> "$GITHUB_OUTPUT"
           fi
-          python2.7 build_addon_so.py $ARGS
+          exit 0
 
       # ------------------------------------------------------------------
       # 4) ABI 校验
@@ -182,13 +226,14 @@ jobs:
       # 既有产物的实测基线严格对齐。
       # ------------------------------------------------------------------
       - name: Verify ABI against device baseline
+        if: steps.compile.outputs.result == 'OK'
         working-directory: B611/FCT/MIX
         run: |
           set -eux
           python2.7 verify_addon_so.py ./addon
 
       - name: Show ELF details of produced .so
-        if: steps.hdr.outputs.result == 'OK'
+        if: steps.compile.outputs.result == 'OK'
         working-directory: B611/FCT/MIX
         run: |
           set -eux
@@ -223,7 +268,7 @@ jobs:
       # 5) 上传产物
       # ------------------------------------------------------------------
       - name: Upload ARM32 .so artifacts
-        if: steps.hdr.outputs.result == 'OK'
+        if: steps.compile.outputs.result == 'OK'
         uses: actions/upload-artifact@v4
         with:
           name: addon-arm32-py27-so
