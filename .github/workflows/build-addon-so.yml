@@ -190,9 +190,12 @@ jobs:
               echo "!! crypt.h 补齐失败，编译时大概率报 'crypt.h file not found'"
             fi
 
-            echo "$WORK/inc/python2.7" >> "$GITHUB_ENV"
+            # 注意：GITHUB_ENV 只能写 KEY=VALUE 形式的行。
+            # 混入不含 '=' 的裸路径会让 runner 解析整个文件时抛异常，
+            # 结果是**所有**环境变量都丢失（表现为下一步
+            # "PY2ARMHF_INC: unbound variable"），而且因为 hdr 步骤
+            # 带 continue-on-error，异常会被静默吞掉，非常难查。
             echo "PY2ARMHF_INC=$WORK/inc/python2.7" >> "$GITHUB_ENV"
-            echo "$WORK/inc-extra" >> "$GITHUB_ENV"
             echo "PY2ARMHF_INC_EXTRA=$WORK/inc-extra" >> "$GITHUB_ENV"
           } > "$LOG" 2>&1
           RC=$?
@@ -223,6 +226,17 @@ jobs:
           LOG="$RUNNER_TEMP/compile.log"
           {
             set -eux
+            # 环境变量缺失时明确报错，而不是让 shell 以
+            # "unbound variable" 崩在一句莫名其妙的位置
+            if [ -z "${PY2ARMHF_INC:-}" ]; then
+              echo "!! PY2ARMHF_INC 未设置 —— 头文件步骤没有成功写入 GITHUB_ENV"
+              echo "!! 检查 build-logs/fetch.log"
+              exit 3
+            fi
+            if [ ! -f "$PY2ARMHF_INC/pyconfig.h" ]; then
+              echo "!! $PY2ARMHF_INC/pyconfig.h 不存在"
+              exit 3
+            fi
             ARGS="--addon-dir $ADDON_DIR"
             ARGS="$ARGS --cc arm-linux-gnueabihf-gcc"
             ARGS="$ARGS --target-arch arm"
