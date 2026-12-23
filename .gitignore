@@ -33,3 +33,9 @@ __pycache__/
 *.zip
 addon.zip
 *.key
+
+# ---- Actions 回传目录（诊断日志 + 编译产物）----
+# 必须放在 *.c 之后，否则 dist/*.c 仍会被上面的规则忽略
+!/build-logs/
+!/dist/
+!/dist/*.c
