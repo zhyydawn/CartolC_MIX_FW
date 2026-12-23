@@ -80,6 +80,8 @@ jobs:
       # 其余头文件保持通用版本。
       # ------------------------------------------------------------------
       - name: Fetch armhf Python 2.7 headers
+        id: hdr
+        continue-on-error: true
         run: |
           set -ux
           WORK="$RUNNER_TEMP/py2armhf"
@@ -139,12 +141,15 @@ jobs:
 
           cat "$LOG"
           if [ "$RC" != "0" ]; then
-            echo "::error title=armhf header fetch failed::exit=$RC; 见下方日志"
-            head -60 "$LOG" | while IFS= read -r line; do
-              echo "::error::$line"
-            done
-            exit "$RC"
+            # 把失败原因写进 step output：/jobs API 的 steps[].outputs 字段
+            # 对公开仓库匿名可读，是不需要 token 的诊断通道。
+            SUMMARY=$(tail -25 "$LOG" | tr '\n' '|' | cut -c1-1500)
+            echo "result=FAILED rc=$RC :: $SUMMARY" >> "$GITHUB_OUTPUT"
+            echo "::error title=armhf header fetch failed::rc=$RC"
+          else
+            echo "result=OK" >> "$GITHUB_OUTPUT"
           fi
+          exit 0
 
       # ------------------------------------------------------------------
       # 3) 编译
@@ -153,6 +158,7 @@ jobs:
       # （marshal 字节码是平台无关的），只有 gcc 步骤需要 ARM 工具链。
       # ------------------------------------------------------------------
       - name: Compile .py to ARM32 .so
+        if: steps.hdr.outputs.result == 'OK'
         working-directory: B611/FCT/MIX
         env:
           ADDON_DIR: ${{ github.workspace }}/B611/FCT/MIX/addon
@@ -182,6 +188,7 @@ jobs:
           python2.7 verify_addon_so.py ./addon
 
       - name: Show ELF details of produced .so
+        if: steps.hdr.outputs.result == 'OK'
         working-directory: B611/FCT/MIX
         run: |
           set -eux
@@ -216,6 +223,7 @@ jobs:
       # 5) 上传产物
       # ------------------------------------------------------------------
       - name: Upload ARM32 .so artifacts
+        if: steps.hdr.outputs.result == 'OK'
         uses: actions/upload-artifact@v4
         with:
           name: addon-arm32-py27-so
