@@ -1,21 +1,21 @@
 + set -eux
 + '[' -z /home/runner/work/_temp/py2armhf/inc/python2.7 ']'
 + '[' '!' -f /home/runner/work/_temp/py2armhf/inc/python2.7/pyconfig.h ']'
-+ ARGS='--addon-dir /home/runner/work/CartolC_MIX_FW/CartolC_MIX_FW/B611/FCT/MIX/addon'
-+ ARGS='--addon-dir /home/runner/work/CartolC_MIX_FW/CartolC_MIX_FW/B611/FCT/MIX/addon --cc arm-linux-gnueabihf-gcc'
-+ ARGS='--addon-dir /home/runner/work/CartolC_MIX_FW/CartolC_MIX_FW/B611/FCT/MIX/addon --cc arm-linux-gnueabihf-gcc --target-arch arm'
-+ ARGS='--addon-dir /home/runner/work/CartolC_MIX_FW/CartolC_MIX_FW/B611/FCT/MIX/addon --cc arm-linux-gnueabihf-gcc --target-arch arm --expect-arch ARM'
-+ ARGS='--addon-dir /home/runner/work/CartolC_MIX_FW/CartolC_MIX_FW/B611/FCT/MIX/addon --cc arm-linux-gnueabihf-gcc --target-arch arm --expect-arch ARM --include-dir /home/runner/work/_temp/py2armhf/inc/python2.7'
++ ARGS='--addon-dir /home/runner/work/CartolC_MIX_FW/CartolC_MIX_FW/B611/FCT/MIX/origin/addon'
++ ARGS='--addon-dir /home/runner/work/CartolC_MIX_FW/CartolC_MIX_FW/B611/FCT/MIX/origin/addon --cc arm-linux-gnueabihf-gcc'
++ ARGS='--addon-dir /home/runner/work/CartolC_MIX_FW/CartolC_MIX_FW/B611/FCT/MIX/origin/addon --cc arm-linux-gnueabihf-gcc --target-arch arm'
++ ARGS='--addon-dir /home/runner/work/CartolC_MIX_FW/CartolC_MIX_FW/B611/FCT/MIX/origin/addon --cc arm-linux-gnueabihf-gcc --target-arch arm --expect-arch ARM'
++ ARGS='--addon-dir /home/runner/work/CartolC_MIX_FW/CartolC_MIX_FW/B611/FCT/MIX/origin/addon --cc arm-linux-gnueabihf-gcc --target-arch arm --expect-arch ARM --include-dir /home/runner/work/_temp/py2armhf/inc/python2.7'
 + '[' -n /home/runner/work/_temp/py2armhf/inc-extra ']'
-+ ARGS='--addon-dir /home/runner/work/CartolC_MIX_FW/CartolC_MIX_FW/B611/FCT/MIX/addon --cc arm-linux-gnueabihf-gcc --target-arch arm --expect-arch ARM --include-dir /home/runner/work/_temp/py2armhf/inc/python2.7 --include-dir /home/runner/work/_temp/py2armhf/inc-extra'
++ ARGS='--addon-dir /home/runner/work/CartolC_MIX_FW/CartolC_MIX_FW/B611/FCT/MIX/origin/addon --cc arm-linux-gnueabihf-gcc --target-arch arm --expect-arch ARM --include-dir /home/runner/work/_temp/py2armhf/inc/python2.7 --include-dir /home/runner/work/_temp/py2armhf/inc-extra'
 + '[' '' = true ']'
 + '[' push = push ']'
-+ ARGS='--addon-dir /home/runner/work/CartolC_MIX_FW/CartolC_MIX_FW/B611/FCT/MIX/addon --cc arm-linux-gnueabihf-gcc --target-arch arm --expect-arch ARM --include-dir /home/runner/work/_temp/py2armhf/inc/python2.7 --include-dir /home/runner/work/_temp/py2armhf/inc-extra --force'
++ ARGS='--addon-dir /home/runner/work/CartolC_MIX_FW/CartolC_MIX_FW/B611/FCT/MIX/origin/addon --cc arm-linux-gnueabihf-gcc --target-arch arm --expect-arch ARM --include-dir /home/runner/work/_temp/py2armhf/inc/python2.7 --include-dir /home/runner/work/_temp/py2armhf/inc-extra --force'
 + echo '>> push 触发，启用 --force 以同步最新源码'
 >> push 触发，启用 --force 以同步最新源码
-+ ARGS='--addon-dir /home/runner/work/CartolC_MIX_FW/CartolC_MIX_FW/B611/FCT/MIX/addon --cc arm-linux-gnueabihf-gcc --target-arch arm --expect-arch ARM --include-dir /home/runner/work/_temp/py2armhf/inc/python2.7 --include-dir /home/runner/work/_temp/py2armhf/inc-extra --force --keep-c'
-+ python2.7 build_addon_so.py --addon-dir /home/runner/work/CartolC_MIX_FW/CartolC_MIX_FW/B611/FCT/MIX/addon --cc arm-linux-gnueabihf-gcc --target-arch arm --expect-arch ARM --include-dir /home/runner/work/_temp/py2armhf/inc/python2.7 --include-dir /home/runner/work/_temp/py2armhf/inc-extra --force --keep-c
-[INFO] addon 目录 : /home/runner/work/CartolC_MIX_FW/CartolC_MIX_FW/B611/FCT/MIX/addon
++ ARGS='--addon-dir /home/runner/work/CartolC_MIX_FW/CartolC_MIX_FW/B611/FCT/MIX/origin/addon --cc arm-linux-gnueabihf-gcc --target-arch arm --expect-arch ARM --include-dir /home/runner/work/_temp/py2armhf/inc/python2.7 --include-dir /home/runner/work/_temp/py2armhf/inc-extra --force --keep-c'
++ python2.7 build_addon_so.py --addon-dir /home/runner/work/CartolC_MIX_FW/CartolC_MIX_FW/B611/FCT/MIX/origin/addon --cc arm-linux-gnueabihf-gcc --target-arch arm --expect-arch ARM --include-dir /home/runner/work/_temp/py2armhf/inc/python2.7 --include-dir /home/runner/work/_temp/py2armhf/inc-extra --force --keep-c
+[INFO] addon 目录 : /home/runner/work/CartolC_MIX_FW/CartolC_MIX_FW/B611/FCT/MIX/origin/addon
 [INFO] 目标编译器 : arm-linux-gnueabihf-gcc
 [INFO] 待编译文件 : 3 个
 [INFO] 

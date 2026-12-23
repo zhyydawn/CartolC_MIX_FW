@@ -1,317 +1,628 @@
 ++ date -u +%FT%TZ
-+ echo '### generated at 2026-12-23T08:11:52Z  run=51283617946'
-### generated at 2026-12-23T08:11:52Z  run=51283617946
++ echo '### generated at 2026-12-23T08:28:32Z  run=51286124162'
+### generated at 2026-12-23T08:28:32Z  run=51286124162
 + echo
 
-++ find B611/FCT/MIX/addon -name '*.so'
+++ find B611/FCT/MIX/origin/addon B611/FCT/MIX/build -name '*.so'
 ++ sort
-+ for so in $(find B611/FCT/MIX/addon -name '*.so' | sort)
-+ echo '--- B611/FCT/MIX/addon/driver/module/BQDevice.so'
---- B611/FCT/MIX/addon/driver/module/BQDevice.so
-+ file B611/FCT/MIX/addon/driver/module/BQDevice.so
-B611/FCT/MIX/addon/driver/module/BQDevice.so: ELF 32-bit LSB shared object, ARM, EABI5 version 1 (SYSV), dynamically linked, BuildID[sha1]=b1619fd59f3ae388d70f0211b156a4cf8b0ba086, stripped
-+ arm-linux-gnueabihf-readelf -d B611/FCT/MIX/addon/driver/module/BQDevice.so
++ for so in $(find B611/FCT/MIX/origin/addon B611/FCT/MIX/build -name '*.so' 2>/dev/null | sort)
++ echo '--- B611/FCT/MIX/build/addon/driver/module/BQDevice.so'
+--- B611/FCT/MIX/build/addon/driver/module/BQDevice.so
++ file B611/FCT/MIX/build/addon/driver/module/BQDevice.so
+B611/FCT/MIX/build/addon/driver/module/BQDevice.so: ELF 32-bit LSB shared object, ARM, EABI5 version 1 (SYSV), dynamically linked, BuildID[sha1]=b1619fd59f3ae388d70f0211b156a4cf8b0ba086, stripped
++ arm-linux-gnueabihf-readelf -d B611/FCT/MIX/build/addon/driver/module/BQDevice.so
 + grep NEEDED
  0x00000001 (NEEDED)                     Shared library: [libdl.so.2]
  0x00000001 (NEEDED)                     Shared library: [libm.so.6]
  0x00000001 (NEEDED)                     Shared library: [libc.so.6]
  0x00000001 (NEEDED)                     Shared library: [ld-linux-armhf.so.3]
-+ arm-linux-gnueabihf-readelf -V B611/FCT/MIX/addon/driver/module/BQDevice.so
++ arm-linux-gnueabihf-readelf -V B611/FCT/MIX/build/addon/driver/module/BQDevice.so
 + grep -oE 'GLIBC_[0-9.]+'
 + sort -u
 GLIBC_2.4
 + echo
 
-+ for so in $(find B611/FCT/MIX/addon -name '*.so' | sort)
-+ echo '--- B611/FCT/MIX/addon/driver/module/ads1115.so'
---- B611/FCT/MIX/addon/driver/module/ads1115.so
-+ file B611/FCT/MIX/addon/driver/module/ads1115.so
-B611/FCT/MIX/addon/driver/module/ads1115.so: ELF 32-bit LSB shared object, ARM, EABI5 version 1 (SYSV), dynamically linked, BuildID[sha1]=8b769de73eb15264ccf294e719510e48b1152a57, stripped
-+ arm-linux-gnueabihf-readelf -d B611/FCT/MIX/addon/driver/module/ads1115.so
++ for so in $(find B611/FCT/MIX/origin/addon B611/FCT/MIX/build -name '*.so' 2>/dev/null | sort)
++ echo '--- B611/FCT/MIX/build/addon/driver/module/ads1115.so'
+--- B611/FCT/MIX/build/addon/driver/module/ads1115.so
++ file B611/FCT/MIX/build/addon/driver/module/ads1115.so
+B611/FCT/MIX/build/addon/driver/module/ads1115.so: ELF 32-bit LSB shared object, ARM, EABI5 version 1 (SYSV), dynamically linked, BuildID[sha1]=8b769de73eb15264ccf294e719510e48b1152a57, stripped
++ arm-linux-gnueabihf-readelf -d B611/FCT/MIX/build/addon/driver/module/ads1115.so
 + grep NEEDED
  0x00000001 (NEEDED)                     Shared library: [libdl.so.2]
  0x00000001 (NEEDED)                     Shared library: [libm.so.6]
  0x00000001 (NEEDED)                     Shared library: [libc.so.6]
  0x00000001 (NEEDED)                     Shared library: [ld-linux-armhf.so.3]
-+ arm-linux-gnueabihf-readelf -V B611/FCT/MIX/addon/driver/module/ads1115.so
++ arm-linux-gnueabihf-readelf -V B611/FCT/MIX/build/addon/driver/module/ads1115.so
 + grep -oE 'GLIBC_[0-9.]+'
 + sort -u
 GLIBC_2.4
 + echo
 
-+ for so in $(find B611/FCT/MIX/addon -name '*.so' | sort)
-+ echo '--- B611/FCT/MIX/addon/driver/module/bq25622.so'
---- B611/FCT/MIX/addon/driver/module/bq25622.so
-+ file B611/FCT/MIX/addon/driver/module/bq25622.so
-B611/FCT/MIX/addon/driver/module/bq25622.so: ELF 32-bit LSB shared object, ARM, EABI5 version 1 (SYSV), dynamically linked, BuildID[sha1]=fab79a67102a48d9bc3e709652196ba05aa15a43, stripped
-+ arm-linux-gnueabihf-readelf -d B611/FCT/MIX/addon/driver/module/bq25622.so
++ for so in $(find B611/FCT/MIX/origin/addon B611/FCT/MIX/build -name '*.so' 2>/dev/null | sort)
++ echo '--- B611/FCT/MIX/build/addon/driver/module/bq25622.so'
+--- B611/FCT/MIX/build/addon/driver/module/bq25622.so
++ file B611/FCT/MIX/build/addon/driver/module/bq25622.so
+B611/FCT/MIX/build/addon/driver/module/bq25622.so: ELF 32-bit LSB shared object, ARM, EABI5 version 1 (SYSV), dynamically linked, BuildID[sha1]=fab79a67102a48d9bc3e709652196ba05aa15a43, stripped
++ arm-linux-gnueabihf-readelf -d B611/FCT/MIX/build/addon/driver/module/bq25622.so
 + grep NEEDED
  0x00000001 (NEEDED)                     Shared library: [libdl.so.2]
  0x00000001 (NEEDED)                     Shared library: [libm.so.6]
  0x00000001 (NEEDED)                     Shared library: [libc.so.6]
  0x00000001 (NEEDED)                     Shared library: [ld-linux-armhf.so.3]
-+ arm-linux-gnueabihf-readelf -V B611/FCT/MIX/addon/driver/module/bq25622.so
++ arm-linux-gnueabihf-readelf -V B611/FCT/MIX/build/addon/driver/module/bq25622.so
 + grep -oE 'GLIBC_[0-9.]+'
 + sort -u
 GLIBC_2.4
 + echo
 
-+ for so in $(find B611/FCT/MIX/addon -name '*.so' | sort)
-+ echo '--- B611/FCT/MIX/addon/driver/module/gpioArray.so'
---- B611/FCT/MIX/addon/driver/module/gpioArray.so
-+ file B611/FCT/MIX/addon/driver/module/gpioArray.so
-B611/FCT/MIX/addon/driver/module/gpioArray.so: ELF 32-bit LSB shared object, ARM, EABI5 version 1 (SYSV), dynamically linked, BuildID[sha1]=207794bd86cc6c2db1d9b25b8d3fa831b9bdcd60, stripped
-+ arm-linux-gnueabihf-readelf -d B611/FCT/MIX/addon/driver/module/gpioArray.so
++ for so in $(find B611/FCT/MIX/origin/addon B611/FCT/MIX/build -name '*.so' 2>/dev/null | sort)
++ echo '--- B611/FCT/MIX/build/addon/driver/module/gpioArray.so'
+--- B611/FCT/MIX/build/addon/driver/module/gpioArray.so
++ file B611/FCT/MIX/build/addon/driver/module/gpioArray.so
+B611/FCT/MIX/build/addon/driver/module/gpioArray.so: ELF 32-bit LSB shared object, ARM, EABI5 version 1 (SYSV), dynamically linked, BuildID[sha1]=207794bd86cc6c2db1d9b25b8d3fa831b9bdcd60, stripped
++ arm-linux-gnueabihf-readelf -d B611/FCT/MIX/build/addon/driver/module/gpioArray.so
 + grep NEEDED
  0x00000001 (NEEDED)                     Shared library: [libdl.so.2]
  0x00000001 (NEEDED)                     Shared library: [libm.so.6]
  0x00000001 (NEEDED)                     Shared library: [libc.so.6]
  0x00000001 (NEEDED)                     Shared library: [ld-linux-armhf.so.3]
-+ arm-linux-gnueabihf-readelf -V B611/FCT/MIX/addon/driver/module/gpioArray.so
++ arm-linux-gnueabihf-readelf -V B611/FCT/MIX/build/addon/driver/module/gpioArray.so
 + grep -oE 'GLIBC_[0-9.]+'
 + sort -u
 GLIBC_2.4
 + echo
 
-+ for so in $(find B611/FCT/MIX/addon -name '*.so' | sort)
-+ echo '--- B611/FCT/MIX/addon/driver/module/mcp4728.so'
---- B611/FCT/MIX/addon/driver/module/mcp4728.so
-+ file B611/FCT/MIX/addon/driver/module/mcp4728.so
-B611/FCT/MIX/addon/driver/module/mcp4728.so: ELF 32-bit LSB shared object, ARM, EABI5 version 1 (SYSV), dynamically linked, BuildID[sha1]=74113d0bfaebd55c0453991d5f675885c83240ac, stripped
-+ arm-linux-gnueabihf-readelf -d B611/FCT/MIX/addon/driver/module/mcp4728.so
++ for so in $(find B611/FCT/MIX/origin/addon B611/FCT/MIX/build -name '*.so' 2>/dev/null | sort)
++ echo '--- B611/FCT/MIX/build/addon/driver/module/mcp4728.so'
+--- B611/FCT/MIX/build/addon/driver/module/mcp4728.so
++ file B611/FCT/MIX/build/addon/driver/module/mcp4728.so
+B611/FCT/MIX/build/addon/driver/module/mcp4728.so: ELF 32-bit LSB shared object, ARM, EABI5 version 1 (SYSV), dynamically linked, BuildID[sha1]=74113d0bfaebd55c0453991d5f675885c83240ac, stripped
++ arm-linux-gnueabihf-readelf -d B611/FCT/MIX/build/addon/driver/module/mcp4728.so
 + grep NEEDED
  0x00000001 (NEEDED)                     Shared library: [libdl.so.2]
  0x00000001 (NEEDED)                     Shared library: [libm.so.6]
  0x00000001 (NEEDED)                     Shared library: [libc.so.6]
  0x00000001 (NEEDED)                     Shared library: [ld-linux-armhf.so.3]
-+ arm-linux-gnueabihf-readelf -V B611/FCT/MIX/addon/driver/module/mcp4728.so
++ arm-linux-gnueabihf-readelf -V B611/FCT/MIX/build/addon/driver/module/mcp4728.so
 + grep -oE 'GLIBC_[0-9.]+'
 + sort -u
 GLIBC_2.4
 + echo
 
-+ for so in $(find B611/FCT/MIX/addon -name '*.so' | sort)
-+ echo '--- B611/FCT/MIX/addon/driver/module/pcf8574.so'
---- B611/FCT/MIX/addon/driver/module/pcf8574.so
-+ file B611/FCT/MIX/addon/driver/module/pcf8574.so
-B611/FCT/MIX/addon/driver/module/pcf8574.so: ELF 32-bit LSB shared object, ARM, EABI5 version 1 (SYSV), dynamically linked, BuildID[sha1]=d5d8dd574039cf3c9b7a5fc8602b4d188c270009, stripped
-+ arm-linux-gnueabihf-readelf -d B611/FCT/MIX/addon/driver/module/pcf8574.so
++ for so in $(find B611/FCT/MIX/origin/addon B611/FCT/MIX/build -name '*.so' 2>/dev/null | sort)
++ echo '--- B611/FCT/MIX/build/addon/driver/module/pcf8574.so'
+--- B611/FCT/MIX/build/addon/driver/module/pcf8574.so
++ file B611/FCT/MIX/build/addon/driver/module/pcf8574.so
+B611/FCT/MIX/build/addon/driver/module/pcf8574.so: ELF 32-bit LSB shared object, ARM, EABI5 version 1 (SYSV), dynamically linked, BuildID[sha1]=d5d8dd574039cf3c9b7a5fc8602b4d188c270009, stripped
++ arm-linux-gnueabihf-readelf -d B611/FCT/MIX/build/addon/driver/module/pcf8574.so
 + grep NEEDED
  0x00000001 (NEEDED)                     Shared library: [libdl.so.2]
  0x00000001 (NEEDED)                     Shared library: [libm.so.6]
  0x00000001 (NEEDED)                     Shared library: [libc.so.6]
  0x00000001 (NEEDED)                     Shared library: [ld-linux-armhf.so.3]
-+ arm-linux-gnueabihf-readelf -V B611/FCT/MIX/addon/driver/module/pcf8574.so
++ arm-linux-gnueabihf-readelf -V B611/FCT/MIX/build/addon/driver/module/pcf8574.so
 + grep -oE 'GLIBC_[0-9.]+'
 + sort -u
 GLIBC_2.4
 + echo
 
-+ for so in $(find B611/FCT/MIX/addon -name '*.so' | sort)
-+ echo '--- B611/FCT/MIX/addon/driver/module/relay.so'
---- B611/FCT/MIX/addon/driver/module/relay.so
-+ file B611/FCT/MIX/addon/driver/module/relay.so
-B611/FCT/MIX/addon/driver/module/relay.so: ELF 32-bit LSB shared object, ARM, EABI5 version 1 (SYSV), dynamically linked, BuildID[sha1]=96da8256a571b9cb2abba24b14b27e80554a5dc0, stripped
-+ arm-linux-gnueabihf-readelf -d B611/FCT/MIX/addon/driver/module/relay.so
++ for so in $(find B611/FCT/MIX/origin/addon B611/FCT/MIX/build -name '*.so' 2>/dev/null | sort)
++ echo '--- B611/FCT/MIX/build/addon/driver/module/relay.so'
+--- B611/FCT/MIX/build/addon/driver/module/relay.so
++ file B611/FCT/MIX/build/addon/driver/module/relay.so
+B611/FCT/MIX/build/addon/driver/module/relay.so: ELF 32-bit LSB shared object, ARM, EABI5 version 1 (SYSV), dynamically linked, BuildID[sha1]=96da8256a571b9cb2abba24b14b27e80554a5dc0, stripped
++ arm-linux-gnueabihf-readelf -d B611/FCT/MIX/build/addon/driver/module/relay.so
 + grep NEEDED
  0x00000001 (NEEDED)                     Shared library: [libdl.so.2]
  0x00000001 (NEEDED)                     Shared library: [libm.so.6]
  0x00000001 (NEEDED)                     Shared library: [libc.so.6]
  0x00000001 (NEEDED)                     Shared library: [ld-linux-armhf.so.3]
-+ arm-linux-gnueabihf-readelf -V B611/FCT/MIX/addon/driver/module/relay.so
++ arm-linux-gnueabihf-readelf -V B611/FCT/MIX/build/addon/driver/module/relay.so
 + grep -oE 'GLIBC_[0-9.]+'
 + sort -u
 GLIBC_2.4
 + echo
 
-+ for so in $(find B611/FCT/MIX/addon -name '*.so' | sort)
-+ echo '--- B611/FCT/MIX/addon/driver/module/rt_capdetect.so'
---- B611/FCT/MIX/addon/driver/module/rt_capdetect.so
-+ file B611/FCT/MIX/addon/driver/module/rt_capdetect.so
-B611/FCT/MIX/addon/driver/module/rt_capdetect.so: ELF 32-bit LSB shared object, ARM, EABI5 version 1 (SYSV), dynamically linked, BuildID[sha1]=62bb824709d3a163dbf5ecab14a9256c9401d038, not stripped
-+ arm-linux-gnueabihf-readelf -d B611/FCT/MIX/addon/driver/module/rt_capdetect.so
++ for so in $(find B611/FCT/MIX/origin/addon B611/FCT/MIX/build -name '*.so' 2>/dev/null | sort)
++ echo '--- B611/FCT/MIX/build/addon/driver/module/rt_capdetect.so'
+--- B611/FCT/MIX/build/addon/driver/module/rt_capdetect.so
++ file B611/FCT/MIX/build/addon/driver/module/rt_capdetect.so
+B611/FCT/MIX/build/addon/driver/module/rt_capdetect.so: ELF 32-bit LSB shared object, ARM, EABI5 version 1 (SYSV), dynamically linked, BuildID[sha1]=62bb824709d3a163dbf5ecab14a9256c9401d038, not stripped
++ arm-linux-gnueabihf-readelf -d B611/FCT/MIX/build/addon/driver/module/rt_capdetect.so
 + grep NEEDED
 + true
-+ arm-linux-gnueabihf-readelf -V B611/FCT/MIX/addon/driver/module/rt_capdetect.so
++ arm-linux-gnueabihf-readelf -V B611/FCT/MIX/build/addon/driver/module/rt_capdetect.so
 + grep -oE 'GLIBC_[0-9.]+'
 + sort -u
 + echo
 
-+ for so in $(find B611/FCT/MIX/addon -name '*.so' | sort)
-+ echo '--- B611/FCT/MIX/addon/driver/module/rt_ccs.so'
---- B611/FCT/MIX/addon/driver/module/rt_ccs.so
-+ file B611/FCT/MIX/addon/driver/module/rt_ccs.so
-B611/FCT/MIX/addon/driver/module/rt_ccs.so: ELF 32-bit LSB shared object, ARM, EABI5 version 1 (SYSV), dynamically linked, BuildID[sha1]=f654f30ddc9ce31576fe30aae6ba88782f93626d, stripped
-+ arm-linux-gnueabihf-readelf -d B611/FCT/MIX/addon/driver/module/rt_ccs.so
++ for so in $(find B611/FCT/MIX/origin/addon B611/FCT/MIX/build -name '*.so' 2>/dev/null | sort)
++ echo '--- B611/FCT/MIX/build/addon/driver/module/rt_ccs.so'
+--- B611/FCT/MIX/build/addon/driver/module/rt_ccs.so
++ file B611/FCT/MIX/build/addon/driver/module/rt_ccs.so
+B611/FCT/MIX/build/addon/driver/module/rt_ccs.so: ELF 32-bit LSB shared object, ARM, EABI5 version 1 (SYSV), dynamically linked, BuildID[sha1]=f654f30ddc9ce31576fe30aae6ba88782f93626d, stripped
++ arm-linux-gnueabihf-readelf -d B611/FCT/MIX/build/addon/driver/module/rt_ccs.so
 + grep NEEDED
  0x00000001 (NEEDED)                     Shared library: [libdl.so.2]
  0x00000001 (NEEDED)                     Shared library: [libm.so.6]
  0x00000001 (NEEDED)                     Shared library: [libc.so.6]
  0x00000001 (NEEDED)                     Shared library: [ld-linux-armhf.so.3]
-+ arm-linux-gnueabihf-readelf -V B611/FCT/MIX/addon/driver/module/rt_ccs.so
++ arm-linux-gnueabihf-readelf -V B611/FCT/MIX/build/addon/driver/module/rt_ccs.so
 + grep -oE 'GLIBC_[0-9.]+'
 + sort -u
 GLIBC_2.4
 + echo
 
-+ for so in $(find B611/FCT/MIX/addon -name '*.so' | sort)
-+ echo '--- B611/FCT/MIX/addon/driver/module/rt_dmm.so'
---- B611/FCT/MIX/addon/driver/module/rt_dmm.so
-+ file B611/FCT/MIX/addon/driver/module/rt_dmm.so
-B611/FCT/MIX/addon/driver/module/rt_dmm.so: ELF 32-bit LSB shared object, ARM, EABI5 version 1 (SYSV), dynamically linked, BuildID[sha1]=024308b7f8b39f93d34b5f6e27dc381f4ff55958, stripped
-+ arm-linux-gnueabihf-readelf -d B611/FCT/MIX/addon/driver/module/rt_dmm.so
++ for so in $(find B611/FCT/MIX/origin/addon B611/FCT/MIX/build -name '*.so' 2>/dev/null | sort)
++ echo '--- B611/FCT/MIX/build/addon/driver/module/rt_dmm.so'
+--- B611/FCT/MIX/build/addon/driver/module/rt_dmm.so
++ file B611/FCT/MIX/build/addon/driver/module/rt_dmm.so
+B611/FCT/MIX/build/addon/driver/module/rt_dmm.so: ELF 32-bit LSB shared object, ARM, EABI5 version 1 (SYSV), dynamically linked, BuildID[sha1]=024308b7f8b39f93d34b5f6e27dc381f4ff55958, stripped
++ arm-linux-gnueabihf-readelf -d B611/FCT/MIX/build/addon/driver/module/rt_dmm.so
 + grep NEEDED
  0x00000001 (NEEDED)                     Shared library: [libdl.so.2]
  0x00000001 (NEEDED)                     Shared library: [libm.so.6]
  0x00000001 (NEEDED)                     Shared library: [libc.so.6]
  0x00000001 (NEEDED)                     Shared library: [ld-linux-armhf.so.3]
-+ arm-linux-gnueabihf-readelf -V B611/FCT/MIX/addon/driver/module/rt_dmm.so
++ arm-linux-gnueabihf-readelf -V B611/FCT/MIX/build/addon/driver/module/rt_dmm.so
 + grep -oE 'GLIBC_[0-9.]+'
 + sort -u
 GLIBC_2.4
 + echo
 
-+ for so in $(find B611/FCT/MIX/addon -name '*.so' | sort)
-+ echo '--- B611/FCT/MIX/addon/driver/module/rt_eeprom.so'
---- B611/FCT/MIX/addon/driver/module/rt_eeprom.so
-+ file B611/FCT/MIX/addon/driver/module/rt_eeprom.so
-B611/FCT/MIX/addon/driver/module/rt_eeprom.so: ELF 32-bit LSB shared object, ARM, EABI5 version 1 (SYSV), dynamically linked, BuildID[sha1]=36e741289d525331e5094a722774d3dfa7cabbbd, stripped
-+ arm-linux-gnueabihf-readelf -d B611/FCT/MIX/addon/driver/module/rt_eeprom.so
++ for so in $(find B611/FCT/MIX/origin/addon B611/FCT/MIX/build -name '*.so' 2>/dev/null | sort)
++ echo '--- B611/FCT/MIX/build/addon/driver/module/rt_eeprom.so'
+--- B611/FCT/MIX/build/addon/driver/module/rt_eeprom.so
++ file B611/FCT/MIX/build/addon/driver/module/rt_eeprom.so
+B611/FCT/MIX/build/addon/driver/module/rt_eeprom.so: ELF 32-bit LSB shared object, ARM, EABI5 version 1 (SYSV), dynamically linked, BuildID[sha1]=36e741289d525331e5094a722774d3dfa7cabbbd, stripped
++ arm-linux-gnueabihf-readelf -d B611/FCT/MIX/build/addon/driver/module/rt_eeprom.so
 + grep NEEDED
  0x00000001 (NEEDED)                     Shared library: [libdl.so.2]
  0x00000001 (NEEDED)                     Shared library: [libm.so.6]
  0x00000001 (NEEDED)                     Shared library: [libc.so.6]
  0x00000001 (NEEDED)                     Shared library: [ld-linux-armhf.so.3]
-+ arm-linux-gnueabihf-readelf -V B611/FCT/MIX/addon/driver/module/rt_eeprom.so
++ arm-linux-gnueabihf-readelf -V B611/FCT/MIX/build/addon/driver/module/rt_eeprom.so
 + grep -oE 'GLIBC_[0-9.]+'
 + sort -u
 GLIBC_2.4
 + echo
 
-+ for so in $(find B611/FCT/MIX/addon -name '*.so' | sort)
-+ echo '--- B611/FCT/MIX/addon/driver/module/rt_eload.so'
---- B611/FCT/MIX/addon/driver/module/rt_eload.so
-+ file B611/FCT/MIX/addon/driver/module/rt_eload.so
-B611/FCT/MIX/addon/driver/module/rt_eload.so: ELF 32-bit LSB shared object, ARM, EABI5 version 1 (SYSV), dynamically linked, BuildID[sha1]=ab6a3ed789136cf82ca6b19295614162bfd3ae70, stripped
-+ arm-linux-gnueabihf-readelf -d B611/FCT/MIX/addon/driver/module/rt_eload.so
++ for so in $(find B611/FCT/MIX/origin/addon B611/FCT/MIX/build -name '*.so' 2>/dev/null | sort)
++ echo '--- B611/FCT/MIX/build/addon/driver/module/rt_eload.so'
+--- B611/FCT/MIX/build/addon/driver/module/rt_eload.so
++ file B611/FCT/MIX/build/addon/driver/module/rt_eload.so
+B611/FCT/MIX/build/addon/driver/module/rt_eload.so: ELF 32-bit LSB shared object, ARM, EABI5 version 1 (SYSV), dynamically linked, BuildID[sha1]=ab6a3ed789136cf82ca6b19295614162bfd3ae70, stripped
++ arm-linux-gnueabihf-readelf -d B611/FCT/MIX/build/addon/driver/module/rt_eload.so
 + grep NEEDED
  0x00000001 (NEEDED)                     Shared library: [libdl.so.2]
  0x00000001 (NEEDED)                     Shared library: [libm.so.6]
  0x00000001 (NEEDED)                     Shared library: [libc.so.6]
  0x00000001 (NEEDED)                     Shared library: [ld-linux-armhf.so.3]
-+ arm-linux-gnueabihf-readelf -V B611/FCT/MIX/addon/driver/module/rt_eload.so
++ arm-linux-gnueabihf-readelf -V B611/FCT/MIX/build/addon/driver/module/rt_eload.so
 + grep -oE 'GLIBC_[0-9.]+'
 + sort -u
 GLIBC_2.4
 + echo
 
-+ for so in $(find B611/FCT/MIX/addon -name '*.so' | sort)
-+ echo '--- B611/FCT/MIX/addon/driver/module/rt_freq.so'
---- B611/FCT/MIX/addon/driver/module/rt_freq.so
-+ file B611/FCT/MIX/addon/driver/module/rt_freq.so
-B611/FCT/MIX/addon/driver/module/rt_freq.so: ELF 32-bit LSB shared object, ARM, EABI5 version 1 (SYSV), dynamically linked, BuildID[sha1]=e0518fbb1c84df6e3b96bf49d0ffeaa7fc9f2eb6, stripped
-+ arm-linux-gnueabihf-readelf -d B611/FCT/MIX/addon/driver/module/rt_freq.so
++ for so in $(find B611/FCT/MIX/origin/addon B611/FCT/MIX/build -name '*.so' 2>/dev/null | sort)
++ echo '--- B611/FCT/MIX/build/addon/driver/module/rt_freq.so'
+--- B611/FCT/MIX/build/addon/driver/module/rt_freq.so
++ file B611/FCT/MIX/build/addon/driver/module/rt_freq.so
+B611/FCT/MIX/build/addon/driver/module/rt_freq.so: ELF 32-bit LSB shared object, ARM, EABI5 version 1 (SYSV), dynamically linked, BuildID[sha1]=e0518fbb1c84df6e3b96bf49d0ffeaa7fc9f2eb6, stripped
++ arm-linux-gnueabihf-readelf -d B611/FCT/MIX/build/addon/driver/module/rt_freq.so
 + grep NEEDED
  0x00000001 (NEEDED)                     Shared library: [libdl.so.2]
  0x00000001 (NEEDED)                     Shared library: [libm.so.6]
  0x00000001 (NEEDED)                     Shared library: [libc.so.6]
  0x00000001 (NEEDED)                     Shared library: [ld-linux-armhf.so.3]
-+ arm-linux-gnueabihf-readelf -V B611/FCT/MIX/addon/driver/module/rt_freq.so
++ arm-linux-gnueabihf-readelf -V B611/FCT/MIX/build/addon/driver/module/rt_freq.so
 + grep -oE 'GLIBC_[0-9.]+'
 + sort -u
 GLIBC_2.4
 + echo
 
-+ for so in $(find B611/FCT/MIX/addon -name '*.so' | sort)
-+ echo '--- B611/FCT/MIX/addon/driver/module/rt_i2c.so'
---- B611/FCT/MIX/addon/driver/module/rt_i2c.so
-+ file B611/FCT/MIX/addon/driver/module/rt_i2c.so
-B611/FCT/MIX/addon/driver/module/rt_i2c.so: ELF 32-bit LSB shared object, ARM, EABI5 version 1 (SYSV), dynamically linked, BuildID[sha1]=402df0f241bc44908d141ca8380eff55211a29f5, stripped
-+ arm-linux-gnueabihf-readelf -d B611/FCT/MIX/addon/driver/module/rt_i2c.so
++ for so in $(find B611/FCT/MIX/origin/addon B611/FCT/MIX/build -name '*.so' 2>/dev/null | sort)
++ echo '--- B611/FCT/MIX/build/addon/driver/module/rt_i2c.so'
+--- B611/FCT/MIX/build/addon/driver/module/rt_i2c.so
++ file B611/FCT/MIX/build/addon/driver/module/rt_i2c.so
+B611/FCT/MIX/build/addon/driver/module/rt_i2c.so: ELF 32-bit LSB shared object, ARM, EABI5 version 1 (SYSV), dynamically linked, BuildID[sha1]=402df0f241bc44908d141ca8380eff55211a29f5, stripped
++ arm-linux-gnueabihf-readelf -d B611/FCT/MIX/build/addon/driver/module/rt_i2c.so
 + grep NEEDED
  0x00000001 (NEEDED)                     Shared library: [libdl.so.2]
  0x00000001 (NEEDED)                     Shared library: [libm.so.6]
  0x00000001 (NEEDED)                     Shared library: [libc.so.6]
  0x00000001 (NEEDED)                     Shared library: [ld-linux-armhf.so.3]
-+ arm-linux-gnueabihf-readelf -V B611/FCT/MIX/addon/driver/module/rt_i2c.so
++ arm-linux-gnueabihf-readelf -V B611/FCT/MIX/build/addon/driver/module/rt_i2c.so
 + grep -oE 'GLIBC_[0-9.]+'
 + sort -u
 GLIBC_2.4
 + echo
 
-+ for so in $(find B611/FCT/MIX/addon -name '*.so' | sort)
-+ echo '--- B611/FCT/MIX/addon/driver/module/rt_mix_board.so'
---- B611/FCT/MIX/addon/driver/module/rt_mix_board.so
-+ file B611/FCT/MIX/addon/driver/module/rt_mix_board.so
-B611/FCT/MIX/addon/driver/module/rt_mix_board.so: ELF 32-bit LSB shared object, ARM, EABI5 version 1 (SYSV), dynamically linked, BuildID[sha1]=fca153c98883672c43014453e8989c6288442e4b, stripped
-+ arm-linux-gnueabihf-readelf -d B611/FCT/MIX/addon/driver/module/rt_mix_board.so
++ for so in $(find B611/FCT/MIX/origin/addon B611/FCT/MIX/build -name '*.so' 2>/dev/null | sort)
++ echo '--- B611/FCT/MIX/build/addon/driver/module/rt_mix_board.so'
+--- B611/FCT/MIX/build/addon/driver/module/rt_mix_board.so
++ file B611/FCT/MIX/build/addon/driver/module/rt_mix_board.so
+B611/FCT/MIX/build/addon/driver/module/rt_mix_board.so: ELF 32-bit LSB shared object, ARM, EABI5 version 1 (SYSV), dynamically linked, BuildID[sha1]=fca153c98883672c43014453e8989c6288442e4b, stripped
++ arm-linux-gnueabihf-readelf -d B611/FCT/MIX/build/addon/driver/module/rt_mix_board.so
 + grep NEEDED
  0x00000001 (NEEDED)                     Shared library: [libdl.so.2]
  0x00000001 (NEEDED)                     Shared library: [libm.so.6]
  0x00000001 (NEEDED)                     Shared library: [libc.so.6]
  0x00000001 (NEEDED)                     Shared library: [ld-linux-armhf.so.3]
-+ arm-linux-gnueabihf-readelf -V B611/FCT/MIX/addon/driver/module/rt_mix_board.so
++ arm-linux-gnueabihf-readelf -V B611/FCT/MIX/build/addon/driver/module/rt_mix_board.so
 + grep -oE 'GLIBC_[0-9.]+'
 + sort -u
 GLIBC_2.4
 + echo
 
-+ for so in $(find B611/FCT/MIX/addon -name '*.so' | sort)
-+ echo '--- B611/FCT/MIX/addon/driver/module/rt_psu.so'
---- B611/FCT/MIX/addon/driver/module/rt_psu.so
-+ file B611/FCT/MIX/addon/driver/module/rt_psu.so
-B611/FCT/MIX/addon/driver/module/rt_psu.so: ELF 32-bit LSB shared object, ARM, EABI5 version 1 (SYSV), dynamically linked, BuildID[sha1]=a001eef79b57c87b975bcc7a144dec01e283b94e, stripped
-+ arm-linux-gnueabihf-readelf -d B611/FCT/MIX/addon/driver/module/rt_psu.so
++ for so in $(find B611/FCT/MIX/origin/addon B611/FCT/MIX/build -name '*.so' 2>/dev/null | sort)
++ echo '--- B611/FCT/MIX/build/addon/driver/module/rt_psu.so'
+--- B611/FCT/MIX/build/addon/driver/module/rt_psu.so
++ file B611/FCT/MIX/build/addon/driver/module/rt_psu.so
+B611/FCT/MIX/build/addon/driver/module/rt_psu.so: ELF 32-bit LSB shared object, ARM, EABI5 version 1 (SYSV), dynamically linked, BuildID[sha1]=a001eef79b57c87b975bcc7a144dec01e283b94e, stripped
++ arm-linux-gnueabihf-readelf -d B611/FCT/MIX/build/addon/driver/module/rt_psu.so
 + grep NEEDED
  0x00000001 (NEEDED)                     Shared library: [libdl.so.2]
  0x00000001 (NEEDED)                     Shared library: [libm.so.6]
  0x00000001 (NEEDED)                     Shared library: [libc.so.6]
  0x00000001 (NEEDED)                     Shared library: [ld-linux-armhf.so.3]
-+ arm-linux-gnueabihf-readelf -V B611/FCT/MIX/addon/driver/module/rt_psu.so
++ arm-linux-gnueabihf-readelf -V B611/FCT/MIX/build/addon/driver/module/rt_psu.so
 + grep -oE 'GLIBC_[0-9.]+'
 + sort -u
 GLIBC_2.4
 + echo
 
-+ for so in $(find B611/FCT/MIX/addon -name '*.so' | sort)
-+ echo '--- B611/FCT/MIX/addon/driver/module/sht85.so'
---- B611/FCT/MIX/addon/driver/module/sht85.so
-+ file B611/FCT/MIX/addon/driver/module/sht85.so
-B611/FCT/MIX/addon/driver/module/sht85.so: ELF 32-bit LSB shared object, ARM, EABI5 version 1 (SYSV), dynamically linked, BuildID[sha1]=cacd549e5f90952e3e689c06b1119de049f8ffe9, stripped
-+ arm-linux-gnueabihf-readelf -d B611/FCT/MIX/addon/driver/module/sht85.so
++ for so in $(find B611/FCT/MIX/origin/addon B611/FCT/MIX/build -name '*.so' 2>/dev/null | sort)
++ echo '--- B611/FCT/MIX/build/addon/driver/module/sht85.so'
+--- B611/FCT/MIX/build/addon/driver/module/sht85.so
++ file B611/FCT/MIX/build/addon/driver/module/sht85.so
+B611/FCT/MIX/build/addon/driver/module/sht85.so: ELF 32-bit LSB shared object, ARM, EABI5 version 1 (SYSV), dynamically linked, BuildID[sha1]=cacd549e5f90952e3e689c06b1119de049f8ffe9, stripped
++ arm-linux-gnueabihf-readelf -d B611/FCT/MIX/build/addon/driver/module/sht85.so
 + grep NEEDED
  0x00000001 (NEEDED)                     Shared library: [libdl.so.2]
  0x00000001 (NEEDED)                     Shared library: [libm.so.6]
  0x00000001 (NEEDED)                     Shared library: [libc.so.6]
  0x00000001 (NEEDED)                     Shared library: [ld-linux-armhf.so.3]
-+ arm-linux-gnueabihf-readelf -V B611/FCT/MIX/addon/driver/module/sht85.so
++ arm-linux-gnueabihf-readelf -V B611/FCT/MIX/build/addon/driver/module/sht85.so
 + grep -oE 'GLIBC_[0-9.]+'
 + sort -u
 GLIBC_2.4
 + echo
 
-+ for so in $(find B611/FCT/MIX/addon -name '*.so' | sort)
-+ echo '--- B611/FCT/MIX/addon/driver/module/uel003001.so'
---- B611/FCT/MIX/addon/driver/module/uel003001.so
-+ file B611/FCT/MIX/addon/driver/module/uel003001.so
-B611/FCT/MIX/addon/driver/module/uel003001.so: ELF 32-bit LSB shared object, ARM, EABI5 version 1 (SYSV), dynamically linked, BuildID[sha1]=07551bbfb13f9cf3eca7a2fa79d6c02a232bf05b, not stripped
-+ arm-linux-gnueabihf-readelf -d B611/FCT/MIX/addon/driver/module/uel003001.so
++ for so in $(find B611/FCT/MIX/origin/addon B611/FCT/MIX/build -name '*.so' 2>/dev/null | sort)
++ echo '--- B611/FCT/MIX/build/addon/driver/module/uel003001.so'
+--- B611/FCT/MIX/build/addon/driver/module/uel003001.so
++ file B611/FCT/MIX/build/addon/driver/module/uel003001.so
+B611/FCT/MIX/build/addon/driver/module/uel003001.so: ELF 32-bit LSB shared object, ARM, EABI5 version 1 (SYSV), dynamically linked, BuildID[sha1]=07551bbfb13f9cf3eca7a2fa79d6c02a232bf05b, not stripped
++ arm-linux-gnueabihf-readelf -d B611/FCT/MIX/build/addon/driver/module/uel003001.so
 + grep NEEDED
 + true
-+ arm-linux-gnueabihf-readelf -V B611/FCT/MIX/addon/driver/module/uel003001.so
++ arm-linux-gnueabihf-readelf -V B611/FCT/MIX/build/addon/driver/module/uel003001.so
 + grep -oE 'GLIBC_[0-9.]+'
 + sort -u
 + echo
 
-+ for so in $(find B611/FCT/MIX/addon -name '*.so' | sort)
-+ echo '--- B611/FCT/MIX/addon/test_function/MixDevice.so'
---- B611/FCT/MIX/addon/test_function/MixDevice.so
-+ file B611/FCT/MIX/addon/test_function/MixDevice.so
-B611/FCT/MIX/addon/test_function/MixDevice.so: ELF 32-bit LSB shared object, ARM, EABI5 version 1 (SYSV), dynamically linked, BuildID[sha1]=10e6089da2f096e9395d9b52dea2c7f971d3e666, not stripped
-+ arm-linux-gnueabihf-readelf -d B611/FCT/MIX/addon/test_function/MixDevice.so
++ for so in $(find B611/FCT/MIX/origin/addon B611/FCT/MIX/build -name '*.so' 2>/dev/null | sort)
++ echo '--- B611/FCT/MIX/build/addon/test_function/MixDevice.so'
+--- B611/FCT/MIX/build/addon/test_function/MixDevice.so
++ file B611/FCT/MIX/build/addon/test_function/MixDevice.so
+B611/FCT/MIX/build/addon/test_function/MixDevice.so: ELF 32-bit LSB shared object, ARM, EABI5 version 1 (SYSV), dynamically linked, BuildID[sha1]=10e6089da2f096e9395d9b52dea2c7f971d3e666, not stripped
++ arm-linux-gnueabihf-readelf -d B611/FCT/MIX/build/addon/test_function/MixDevice.so
 + grep NEEDED
 + true
-+ arm-linux-gnueabihf-readelf -V B611/FCT/MIX/addon/test_function/MixDevice.so
++ arm-linux-gnueabihf-readelf -V B611/FCT/MIX/build/addon/test_function/MixDevice.so
++ grep -oE 'GLIBC_[0-9.]+'
++ sort -u
++ echo
+
++ for so in $(find B611/FCT/MIX/origin/addon B611/FCT/MIX/build -name '*.so' 2>/dev/null | sort)
++ echo '--- B611/FCT/MIX/origin/addon/driver/module/BQDevice.so'
+--- B611/FCT/MIX/origin/addon/driver/module/BQDevice.so
++ file B611/FCT/MIX/origin/addon/driver/module/BQDevice.so
+B611/FCT/MIX/origin/addon/driver/module/BQDevice.so: ELF 32-bit LSB shared object, ARM, EABI5 version 1 (SYSV), dynamically linked, BuildID[sha1]=b1619fd59f3ae388d70f0211b156a4cf8b0ba086, stripped
++ arm-linux-gnueabihf-readelf -d B611/FCT/MIX/origin/addon/driver/module/BQDevice.so
++ grep NEEDED
+ 0x00000001 (NEEDED)                     Shared library: [libdl.so.2]
+ 0x00000001 (NEEDED)                     Shared library: [libm.so.6]
+ 0x00000001 (NEEDED)                     Shared library: [libc.so.6]
+ 0x00000001 (NEEDED)                     Shared library: [ld-linux-armhf.so.3]
++ arm-linux-gnueabihf-readelf -V B611/FCT/MIX/origin/addon/driver/module/BQDevice.so
++ sort -u
++ grep -oE 'GLIBC_[0-9.]+'
+GLIBC_2.4
++ echo
+
++ for so in $(find B611/FCT/MIX/origin/addon B611/FCT/MIX/build -name '*.so' 2>/dev/null | sort)
++ echo '--- B611/FCT/MIX/origin/addon/driver/module/ads1115.so'
+--- B611/FCT/MIX/origin/addon/driver/module/ads1115.so
++ file B611/FCT/MIX/origin/addon/driver/module/ads1115.so
+B611/FCT/MIX/origin/addon/driver/module/ads1115.so: ELF 32-bit LSB shared object, ARM, EABI5 version 1 (SYSV), dynamically linked, BuildID[sha1]=8b769de73eb15264ccf294e719510e48b1152a57, stripped
++ arm-linux-gnueabihf-readelf -d B611/FCT/MIX/origin/addon/driver/module/ads1115.so
++ grep NEEDED
+ 0x00000001 (NEEDED)                     Shared library: [libdl.so.2]
+ 0x00000001 (NEEDED)                     Shared library: [libm.so.6]
+ 0x00000001 (NEEDED)                     Shared library: [libc.so.6]
+ 0x00000001 (NEEDED)                     Shared library: [ld-linux-armhf.so.3]
++ arm-linux-gnueabihf-readelf -V B611/FCT/MIX/origin/addon/driver/module/ads1115.so
++ grep -oE 'GLIBC_[0-9.]+'
++ sort -u
+GLIBC_2.4
++ echo
+
++ for so in $(find B611/FCT/MIX/origin/addon B611/FCT/MIX/build -name '*.so' 2>/dev/null | sort)
++ echo '--- B611/FCT/MIX/origin/addon/driver/module/bq25622.so'
+--- B611/FCT/MIX/origin/addon/driver/module/bq25622.so
++ file B611/FCT/MIX/origin/addon/driver/module/bq25622.so
+B611/FCT/MIX/origin/addon/driver/module/bq25622.so: ELF 32-bit LSB shared object, ARM, EABI5 version 1 (SYSV), dynamically linked, BuildID[sha1]=fab79a67102a48d9bc3e709652196ba05aa15a43, stripped
++ arm-linux-gnueabihf-readelf -d B611/FCT/MIX/origin/addon/driver/module/bq25622.so
++ grep NEEDED
+ 0x00000001 (NEEDED)                     Shared library: [libdl.so.2]
+ 0x00000001 (NEEDED)                     Shared library: [libm.so.6]
+ 0x00000001 (NEEDED)                     Shared library: [libc.so.6]
+ 0x00000001 (NEEDED)                     Shared library: [ld-linux-armhf.so.3]
++ arm-linux-gnueabihf-readelf -V B611/FCT/MIX/origin/addon/driver/module/bq25622.so
++ grep -oE 'GLIBC_[0-9.]+'
++ sort -u
+GLIBC_2.4
++ echo
+
++ for so in $(find B611/FCT/MIX/origin/addon B611/FCT/MIX/build -name '*.so' 2>/dev/null | sort)
++ echo '--- B611/FCT/MIX/origin/addon/driver/module/gpioArray.so'
+--- B611/FCT/MIX/origin/addon/driver/module/gpioArray.so
++ file B611/FCT/MIX/origin/addon/driver/module/gpioArray.so
+B611/FCT/MIX/origin/addon/driver/module/gpioArray.so: ELF 32-bit LSB shared object, ARM, EABI5 version 1 (SYSV), dynamically linked, BuildID[sha1]=207794bd86cc6c2db1d9b25b8d3fa831b9bdcd60, stripped
++ arm-linux-gnueabihf-readelf -d B611/FCT/MIX/origin/addon/driver/module/gpioArray.so
++ grep NEEDED
+ 0x00000001 (NEEDED)                     Shared library: [libdl.so.2]
+ 0x00000001 (NEEDED)                     Shared library: [libm.so.6]
+ 0x00000001 (NEEDED)                     Shared library: [libc.so.6]
+ 0x00000001 (NEEDED)                     Shared library: [ld-linux-armhf.so.3]
++ arm-linux-gnueabihf-readelf -V B611/FCT/MIX/origin/addon/driver/module/gpioArray.so
++ grep -oE 'GLIBC_[0-9.]+'
++ sort -u
+GLIBC_2.4
++ echo
+
++ for so in $(find B611/FCT/MIX/origin/addon B611/FCT/MIX/build -name '*.so' 2>/dev/null | sort)
++ echo '--- B611/FCT/MIX/origin/addon/driver/module/mcp4728.so'
+--- B611/FCT/MIX/origin/addon/driver/module/mcp4728.so
++ file B611/FCT/MIX/origin/addon/driver/module/mcp4728.so
+B611/FCT/MIX/origin/addon/driver/module/mcp4728.so: ELF 32-bit LSB shared object, ARM, EABI5 version 1 (SYSV), dynamically linked, BuildID[sha1]=74113d0bfaebd55c0453991d5f675885c83240ac, stripped
++ arm-linux-gnueabihf-readelf -d B611/FCT/MIX/origin/addon/driver/module/mcp4728.so
++ grep NEEDED
+ 0x00000001 (NEEDED)                     Shared library: [libdl.so.2]
+ 0x00000001 (NEEDED)                     Shared library: [libm.so.6]
+ 0x00000001 (NEEDED)                     Shared library: [libc.so.6]
+ 0x00000001 (NEEDED)                     Shared library: [ld-linux-armhf.so.3]
++ arm-linux-gnueabihf-readelf -V B611/FCT/MIX/origin/addon/driver/module/mcp4728.so
++ grep -oE 'GLIBC_[0-9.]+'
++ sort -u
+GLIBC_2.4
++ echo
+
++ for so in $(find B611/FCT/MIX/origin/addon B611/FCT/MIX/build -name '*.so' 2>/dev/null | sort)
++ echo '--- B611/FCT/MIX/origin/addon/driver/module/pcf8574.so'
+--- B611/FCT/MIX/origin/addon/driver/module/pcf8574.so
++ file B611/FCT/MIX/origin/addon/driver/module/pcf8574.so
+B611/FCT/MIX/origin/addon/driver/module/pcf8574.so: ELF 32-bit LSB shared object, ARM, EABI5 version 1 (SYSV), dynamically linked, BuildID[sha1]=d5d8dd574039cf3c9b7a5fc8602b4d188c270009, stripped
++ arm-linux-gnueabihf-readelf -d B611/FCT/MIX/origin/addon/driver/module/pcf8574.so
++ grep NEEDED
+ 0x00000001 (NEEDED)                     Shared library: [libdl.so.2]
+ 0x00000001 (NEEDED)                     Shared library: [libm.so.6]
+ 0x00000001 (NEEDED)                     Shared library: [libc.so.6]
+ 0x00000001 (NEEDED)                     Shared library: [ld-linux-armhf.so.3]
++ arm-linux-gnueabihf-readelf -V B611/FCT/MIX/origin/addon/driver/module/pcf8574.so
++ grep -oE 'GLIBC_[0-9.]+'
++ sort -u
+GLIBC_2.4
++ echo
+
++ for so in $(find B611/FCT/MIX/origin/addon B611/FCT/MIX/build -name '*.so' 2>/dev/null | sort)
++ echo '--- B611/FCT/MIX/origin/addon/driver/module/relay.so'
+--- B611/FCT/MIX/origin/addon/driver/module/relay.so
++ file B611/FCT/MIX/origin/addon/driver/module/relay.so
+B611/FCT/MIX/origin/addon/driver/module/relay.so: ELF 32-bit LSB shared object, ARM, EABI5 version 1 (SYSV), dynamically linked, BuildID[sha1]=96da8256a571b9cb2abba24b14b27e80554a5dc0, stripped
++ arm-linux-gnueabihf-readelf -d B611/FCT/MIX/origin/addon/driver/module/relay.so
++ grep NEEDED
+ 0x00000001 (NEEDED)                     Shared library: [libdl.so.2]
+ 0x00000001 (NEEDED)                     Shared library: [libm.so.6]
+ 0x00000001 (NEEDED)                     Shared library: [libc.so.6]
+ 0x00000001 (NEEDED)                     Shared library: [ld-linux-armhf.so.3]
++ arm-linux-gnueabihf-readelf -V B611/FCT/MIX/origin/addon/driver/module/relay.so
++ grep -oE 'GLIBC_[0-9.]+'
++ sort -u
+GLIBC_2.4
++ echo
+
++ for so in $(find B611/FCT/MIX/origin/addon B611/FCT/MIX/build -name '*.so' 2>/dev/null | sort)
++ echo '--- B611/FCT/MIX/origin/addon/driver/module/rt_capdetect.so'
+--- B611/FCT/MIX/origin/addon/driver/module/rt_capdetect.so
++ file B611/FCT/MIX/origin/addon/driver/module/rt_capdetect.so
+B611/FCT/MIX/origin/addon/driver/module/rt_capdetect.so: ELF 32-bit LSB shared object, ARM, EABI5 version 1 (SYSV), dynamically linked, BuildID[sha1]=62bb824709d3a163dbf5ecab14a9256c9401d038, not stripped
++ arm-linux-gnueabihf-readelf -d B611/FCT/MIX/origin/addon/driver/module/rt_capdetect.so
++ grep NEEDED
++ true
++ arm-linux-gnueabihf-readelf -V B611/FCT/MIX/origin/addon/driver/module/rt_capdetect.so
++ grep -oE 'GLIBC_[0-9.]+'
++ sort -u
++ echo
+
++ for so in $(find B611/FCT/MIX/origin/addon B611/FCT/MIX/build -name '*.so' 2>/dev/null | sort)
++ echo '--- B611/FCT/MIX/origin/addon/driver/module/rt_ccs.so'
+--- B611/FCT/MIX/origin/addon/driver/module/rt_ccs.so
++ file B611/FCT/MIX/origin/addon/driver/module/rt_ccs.so
+B611/FCT/MIX/origin/addon/driver/module/rt_ccs.so: ELF 32-bit LSB shared object, ARM, EABI5 version 1 (SYSV), dynamically linked, BuildID[sha1]=f654f30ddc9ce31576fe30aae6ba88782f93626d, stripped
++ arm-linux-gnueabihf-readelf -d B611/FCT/MIX/origin/addon/driver/module/rt_ccs.so
++ grep NEEDED
+ 0x00000001 (NEEDED)                     Shared library: [libdl.so.2]
+ 0x00000001 (NEEDED)                     Shared library: [libm.so.6]
+ 0x00000001 (NEEDED)                     Shared library: [libc.so.6]
+ 0x00000001 (NEEDED)                     Shared library: [ld-linux-armhf.so.3]
++ arm-linux-gnueabihf-readelf -V B611/FCT/MIX/origin/addon/driver/module/rt_ccs.so
++ grep -oE 'GLIBC_[0-9.]+'
++ sort -u
+GLIBC_2.4
++ echo
+
++ for so in $(find B611/FCT/MIX/origin/addon B611/FCT/MIX/build -name '*.so' 2>/dev/null | sort)
++ echo '--- B611/FCT/MIX/origin/addon/driver/module/rt_dmm.so'
+--- B611/FCT/MIX/origin/addon/driver/module/rt_dmm.so
++ file B611/FCT/MIX/origin/addon/driver/module/rt_dmm.so
+B611/FCT/MIX/origin/addon/driver/module/rt_dmm.so: ELF 32-bit LSB shared object, ARM, EABI5 version 1 (SYSV), dynamically linked, BuildID[sha1]=024308b7f8b39f93d34b5f6e27dc381f4ff55958, stripped
++ arm-linux-gnueabihf-readelf -d B611/FCT/MIX/origin/addon/driver/module/rt_dmm.so
++ grep NEEDED
+ 0x00000001 (NEEDED)                     Shared library: [libdl.so.2]
+ 0x00000001 (NEEDED)                     Shared library: [libm.so.6]
+ 0x00000001 (NEEDED)                     Shared library: [libc.so.6]
+ 0x00000001 (NEEDED)                     Shared library: [ld-linux-armhf.so.3]
++ arm-linux-gnueabihf-readelf -V B611/FCT/MIX/origin/addon/driver/module/rt_dmm.so
++ grep -oE 'GLIBC_[0-9.]+'
++ sort -u
+GLIBC_2.4
++ echo
+
++ for so in $(find B611/FCT/MIX/origin/addon B611/FCT/MIX/build -name '*.so' 2>/dev/null | sort)
++ echo '--- B611/FCT/MIX/origin/addon/driver/module/rt_eeprom.so'
+--- B611/FCT/MIX/origin/addon/driver/module/rt_eeprom.so
++ file B611/FCT/MIX/origin/addon/driver/module/rt_eeprom.so
+B611/FCT/MIX/origin/addon/driver/module/rt_eeprom.so: ELF 32-bit LSB shared object, ARM, EABI5 version 1 (SYSV), dynamically linked, BuildID[sha1]=36e741289d525331e5094a722774d3dfa7cabbbd, stripped
++ arm-linux-gnueabihf-readelf -d B611/FCT/MIX/origin/addon/driver/module/rt_eeprom.so
++ grep NEEDED
+ 0x00000001 (NEEDED)                     Shared library: [libdl.so.2]
+ 0x00000001 (NEEDED)                     Shared library: [libm.so.6]
+ 0x00000001 (NEEDED)                     Shared library: [libc.so.6]
+ 0x00000001 (NEEDED)                     Shared library: [ld-linux-armhf.so.3]
++ arm-linux-gnueabihf-readelf -V B611/FCT/MIX/origin/addon/driver/module/rt_eeprom.so
++ grep -oE 'GLIBC_[0-9.]+'
++ sort -u
+GLIBC_2.4
++ echo
+
++ for so in $(find B611/FCT/MIX/origin/addon B611/FCT/MIX/build -name '*.so' 2>/dev/null | sort)
++ echo '--- B611/FCT/MIX/origin/addon/driver/module/rt_eload.so'
+--- B611/FCT/MIX/origin/addon/driver/module/rt_eload.so
++ file B611/FCT/MIX/origin/addon/driver/module/rt_eload.so
+B611/FCT/MIX/origin/addon/driver/module/rt_eload.so: ELF 32-bit LSB shared object, ARM, EABI5 version 1 (SYSV), dynamically linked, BuildID[sha1]=ab6a3ed789136cf82ca6b19295614162bfd3ae70, stripped
++ arm-linux-gnueabihf-readelf -d B611/FCT/MIX/origin/addon/driver/module/rt_eload.so
++ grep NEEDED
+ 0x00000001 (NEEDED)                     Shared library: [libdl.so.2]
+ 0x00000001 (NEEDED)                     Shared library: [libm.so.6]
+ 0x00000001 (NEEDED)                     Shared library: [libc.so.6]
+ 0x00000001 (NEEDED)                     Shared library: [ld-linux-armhf.so.3]
++ arm-linux-gnueabihf-readelf -V B611/FCT/MIX/origin/addon/driver/module/rt_eload.so
++ grep -oE 'GLIBC_[0-9.]+'
++ sort -u
+GLIBC_2.4
++ echo
+
++ for so in $(find B611/FCT/MIX/origin/addon B611/FCT/MIX/build -name '*.so' 2>/dev/null | sort)
++ echo '--- B611/FCT/MIX/origin/addon/driver/module/rt_freq.so'
+--- B611/FCT/MIX/origin/addon/driver/module/rt_freq.so
++ file B611/FCT/MIX/origin/addon/driver/module/rt_freq.so
+B611/FCT/MIX/origin/addon/driver/module/rt_freq.so: ELF 32-bit LSB shared object, ARM, EABI5 version 1 (SYSV), dynamically linked, BuildID[sha1]=e0518fbb1c84df6e3b96bf49d0ffeaa7fc9f2eb6, stripped
++ arm-linux-gnueabihf-readelf -d B611/FCT/MIX/origin/addon/driver/module/rt_freq.so
++ grep NEEDED
+ 0x00000001 (NEEDED)                     Shared library: [libdl.so.2]
+ 0x00000001 (NEEDED)                     Shared library: [libm.so.6]
+ 0x00000001 (NEEDED)                     Shared library: [libc.so.6]
+ 0x00000001 (NEEDED)                     Shared library: [ld-linux-armhf.so.3]
++ arm-linux-gnueabihf-readelf -V B611/FCT/MIX/origin/addon/driver/module/rt_freq.so
++ grep -oE 'GLIBC_[0-9.]+'
++ sort -u
+GLIBC_2.4
++ echo
+
++ for so in $(find B611/FCT/MIX/origin/addon B611/FCT/MIX/build -name '*.so' 2>/dev/null | sort)
++ echo '--- B611/FCT/MIX/origin/addon/driver/module/rt_i2c.so'
+--- B611/FCT/MIX/origin/addon/driver/module/rt_i2c.so
++ file B611/FCT/MIX/origin/addon/driver/module/rt_i2c.so
+B611/FCT/MIX/origin/addon/driver/module/rt_i2c.so: ELF 32-bit LSB shared object, ARM, EABI5 version 1 (SYSV), dynamically linked, BuildID[sha1]=402df0f241bc44908d141ca8380eff55211a29f5, stripped
++ arm-linux-gnueabihf-readelf -d B611/FCT/MIX/origin/addon/driver/module/rt_i2c.so
++ grep NEEDED
+ 0x00000001 (NEEDED)                     Shared library: [libdl.so.2]
+ 0x00000001 (NEEDED)                     Shared library: [libm.so.6]
+ 0x00000001 (NEEDED)                     Shared library: [libc.so.6]
+ 0x00000001 (NEEDED)                     Shared library: [ld-linux-armhf.so.3]
++ arm-linux-gnueabihf-readelf -V B611/FCT/MIX/origin/addon/driver/module/rt_i2c.so
++ grep -oE 'GLIBC_[0-9.]+'
++ sort -u
+GLIBC_2.4
++ echo
+
++ for so in $(find B611/FCT/MIX/origin/addon B611/FCT/MIX/build -name '*.so' 2>/dev/null | sort)
++ echo '--- B611/FCT/MIX/origin/addon/driver/module/rt_mix_board.so'
+--- B611/FCT/MIX/origin/addon/driver/module/rt_mix_board.so
++ file B611/FCT/MIX/origin/addon/driver/module/rt_mix_board.so
+B611/FCT/MIX/origin/addon/driver/module/rt_mix_board.so: ELF 32-bit LSB shared object, ARM, EABI5 version 1 (SYSV), dynamically linked, BuildID[sha1]=fca153c98883672c43014453e8989c6288442e4b, stripped
++ arm-linux-gnueabihf-readelf -d B611/FCT/MIX/origin/addon/driver/module/rt_mix_board.so
++ grep NEEDED
+ 0x00000001 (NEEDED)                     Shared library: [libdl.so.2]
+ 0x00000001 (NEEDED)                     Shared library: [libm.so.6]
+ 0x00000001 (NEEDED)                     Shared library: [libc.so.6]
+ 0x00000001 (NEEDED)                     Shared library: [ld-linux-armhf.so.3]
++ arm-linux-gnueabihf-readelf -V B611/FCT/MIX/origin/addon/driver/module/rt_mix_board.so
++ grep -oE 'GLIBC_[0-9.]+'
++ sort -u
+GLIBC_2.4
++ echo
+
++ for so in $(find B611/FCT/MIX/origin/addon B611/FCT/MIX/build -name '*.so' 2>/dev/null | sort)
++ echo '--- B611/FCT/MIX/origin/addon/driver/module/rt_psu.so'
+--- B611/FCT/MIX/origin/addon/driver/module/rt_psu.so
++ file B611/FCT/MIX/origin/addon/driver/module/rt_psu.so
+B611/FCT/MIX/origin/addon/driver/module/rt_psu.so: ELF 32-bit LSB shared object, ARM, EABI5 version 1 (SYSV), dynamically linked, BuildID[sha1]=a001eef79b57c87b975bcc7a144dec01e283b94e, stripped
++ arm-linux-gnueabihf-readelf -d B611/FCT/MIX/origin/addon/driver/module/rt_psu.so
++ grep NEEDED
+ 0x00000001 (NEEDED)                     Shared library: [libdl.so.2]
+ 0x00000001 (NEEDED)                     Shared library: [libm.so.6]
+ 0x00000001 (NEEDED)                     Shared library: [libc.so.6]
+ 0x00000001 (NEEDED)                     Shared library: [ld-linux-armhf.so.3]
++ arm-linux-gnueabihf-readelf -V B611/FCT/MIX/origin/addon/driver/module/rt_psu.so
++ grep -oE 'GLIBC_[0-9.]+'
++ sort -u
+GLIBC_2.4
++ echo
+
++ for so in $(find B611/FCT/MIX/origin/addon B611/FCT/MIX/build -name '*.so' 2>/dev/null | sort)
++ echo '--- B611/FCT/MIX/origin/addon/driver/module/sht85.so'
+--- B611/FCT/MIX/origin/addon/driver/module/sht85.so
++ file B611/FCT/MIX/origin/addon/driver/module/sht85.so
+B611/FCT/MIX/origin/addon/driver/module/sht85.so: ELF 32-bit LSB shared object, ARM, EABI5 version 1 (SYSV), dynamically linked, BuildID[sha1]=cacd549e5f90952e3e689c06b1119de049f8ffe9, stripped
++ arm-linux-gnueabihf-readelf -d B611/FCT/MIX/origin/addon/driver/module/sht85.so
++ grep NEEDED
+ 0x00000001 (NEEDED)                     Shared library: [libdl.so.2]
+ 0x00000001 (NEEDED)                     Shared library: [libm.so.6]
+ 0x00000001 (NEEDED)                     Shared library: [libc.so.6]
+ 0x00000001 (NEEDED)                     Shared library: [ld-linux-armhf.so.3]
++ arm-linux-gnueabihf-readelf -V B611/FCT/MIX/origin/addon/driver/module/sht85.so
++ grep -oE 'GLIBC_[0-9.]+'
++ sort -u
+GLIBC_2.4
++ echo
+
++ for so in $(find B611/FCT/MIX/origin/addon B611/FCT/MIX/build -name '*.so' 2>/dev/null | sort)
++ echo '--- B611/FCT/MIX/origin/addon/driver/module/uel003001.so'
+--- B611/FCT/MIX/origin/addon/driver/module/uel003001.so
++ file B611/FCT/MIX/origin/addon/driver/module/uel003001.so
+B611/FCT/MIX/origin/addon/driver/module/uel003001.so: ELF 32-bit LSB shared object, ARM, EABI5 version 1 (SYSV), dynamically linked, BuildID[sha1]=07551bbfb13f9cf3eca7a2fa79d6c02a232bf05b, not stripped
++ arm-linux-gnueabihf-readelf -d B611/FCT/MIX/origin/addon/driver/module/uel003001.so
++ grep NEEDED
++ true
++ arm-linux-gnueabihf-readelf -V B611/FCT/MIX/origin/addon/driver/module/uel003001.so
++ grep -oE 'GLIBC_[0-9.]+'
++ sort -u
++ echo
+
++ for so in $(find B611/FCT/MIX/origin/addon B611/FCT/MIX/build -name '*.so' 2>/dev/null | sort)
++ echo '--- B611/FCT/MIX/origin/addon/test_function/MixDevice.so'
+--- B611/FCT/MIX/origin/addon/test_function/MixDevice.so
++ file B611/FCT/MIX/origin/addon/test_function/MixDevice.so
+B611/FCT/MIX/origin/addon/test_function/MixDevice.so: ELF 32-bit LSB shared object, ARM, EABI5 version 1 (SYSV), dynamically linked, BuildID[sha1]=10e6089da2f096e9395d9b52dea2c7f971d3e666, not stripped
++ arm-linux-gnueabihf-readelf -d B611/FCT/MIX/origin/addon/test_function/MixDevice.so
++ grep NEEDED
++ true
++ arm-linux-gnueabihf-readelf -V B611/FCT/MIX/origin/addon/test_function/MixDevice.so
 + grep -oE 'GLIBC_[0-9.]+'
 + sort -u
 + echo
