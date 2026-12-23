@@ -81,49 +81,70 @@ jobs:
       # ------------------------------------------------------------------
       - name: Fetch armhf Python 2.7 headers
         run: |
-          set -eux
+          set -ux
           WORK="$RUNNER_TEMP/py2armhf"
           mkdir -p "$WORK/root" "$WORK/inc"
+          LOG="$WORK/fetch.log"
 
-          ARMHF_DEB="$WORK/libpython2.7-dev_armhf.deb"
-          ARMHF_URL="http://ports.ubuntu.com/ubuntu-ports/pool/universe/p/python2.7/libpython2.7-dev_2.7.18~rc1-2_armhf.deb"
+          {
+            set -eux
+            ARMHF_DEB="$WORK/libpython2.7-dev_armhf.deb"
+            ARMHF_URL="http://ports.ubuntu.com/ubuntu-ports/pool/universe/p/python2.7/libpython2.7-dev_2.7.18~rc1-2_armhf.deb"
 
-          if ! curl -fsSL --retry 3 --max-time 180 -o "$ARMHF_DEB" "$ARMHF_URL"; then
-            echo ">> 硬编码 URL 失效，改用 apt 从 ports.ubuntu.com 下载"
-            sudo dpkg --add-architecture armhf
-            echo "deb [arch=armhf] http://ports.ubuntu.com/ubuntu-ports jammy main universe" \
-              | sudo tee -a /etc/apt/sources.list.d/ports-armhf.list
-            echo "deb [arch=armhf] http://ports.ubuntu.com/ubuntu-ports jammy-updates main universe" \
-              | sudo tee -a /etc/apt/sources.list.d/ports-armhf.list
-            sudo apt-get update
-            ( cd "$WORK" && apt-get download libpython2.7-dev:armhf )
-            mv "$WORK"/libpython2.7-dev_*_armhf.deb "$ARMHF_DEB"
+            echo ">> probing $ARMHF_URL"
+            curl -sS -o /dev/null -w "probe http=%{http_code}\n" --max-time 60 "$ARMHF_URL" || true
+
+            if curl -fsSL --retry 3 --max-time 180 -o "$ARMHF_DEB" "$ARMHF_URL"; then
+              echo ">> curl OK: $(ls -la "$ARMHF_DEB")"
+            else
+              echo ">> 硬编码 URL 失效，改用 apt 从 ports.ubuntu.com 下载"
+              curl -sS -o "$ARMHF_DEB" --max-time 180 "$ARMHF_URL" || true
+              if [ ! -s "$ARMHF_DEB" ]; then
+                sudo dpkg --add-architecture armhf
+                echo "deb [arch=armhf] http://ports.ubuntu.com/ubuntu-ports jammy main universe" \
+                  | sudo tee -a /etc/apt/sources.list.d/ports-armhf.list
+                echo "deb [arch=armhf] http://ports.ubuntu.com/ubuntu-ports jammy-updates main universe" \
+                  | sudo tee -a /etc/apt/sources.list.d/ports-armhf.list
+                sudo apt-get update
+                ( cd "$WORK" && apt-get download libpython2.7-dev:armhf )
+                mv "$WORK"/libpython2.7-dev_*_armhf.deb "$ARMHF_DEB"
+              fi
+            fi
+
+            echo ">> 解包 armhf libpython2.7-dev"
+            dpkg-deb -x "$ARMHF_DEB" "$WORK/root"
+
+            echo ">> 包内 pyconfig.h 清单："
+            find "$WORK/root/usr/include" -name 'pyconfig.h' | sort
+            echo ">> 通用头文件数量："
+            find "$WORK/root/usr/include/python2.7" -maxdepth 1 -name '*.h' | wc -l
+
+            # 拼装最终 include 目录
+            cp -r "$WORK/root/usr/include/python2.7" "$WORK/inc/"
+            cp -f "$WORK/root/usr/include/arm-linux-gnueabihf/python2.7/pyconfig.h" \
+                  "$WORK/inc/python2.7/pyconfig.h"
+
+            echo ">> resulting include dir:"
+            ls -la "$WORK/inc/python2.7" | head -8
+
+            # 断言 pyconfig.h 确实是 armhf 的（SIZEOF_VOID_P 必须是 4）
+            echo ">> asserting armhf pyconfig.h"
+            grep -E '^#define SIZEOF_VOID_P 4$' "$WORK/inc/python2.7/pyconfig.h"
+            grep -E '^#define SIZEOF_LONG 4$'   "$WORK/inc/python2.7/pyconfig.h"
+
+            echo "$WORK/inc/python2.7" >> "$GITHUB_ENV"
+            echo "PY2ARMHF_INC=$WORK/inc/python2.7" >> "$GITHUB_ENV"
+          } > "$LOG" 2>&1
+          RC=$?
+
+          cat "$LOG"
+          if [ "$RC" != "0" ]; then
+            echo "::error title=armhf header fetch failed::exit=$RC; 见下方日志"
+            head -60 "$LOG" | while IFS= read -r line; do
+              echo "::error::$line"
+            done
+            exit "$RC"
           fi
-
-          echo ">> 解包 armhf libpython2.7-dev"
-          dpkg-deb -x "$ARMHF_DEB" "$WORK/root"
-
-          echo ">> 包内 pyconfig.h 清单："
-          find "$WORK/root/usr/include" -name 'pyconfig.h' | sort
-          echo ">> 通用头文件数量："
-          find "$WORK/root/usr/include/python2.7" -maxdepth 1 -name '*.h' | wc -l
-
-          # 拼装最终 include 目录
-          cp -r "$WORK/root/usr/include/python2.7" "$WORK/inc/"
-          # 用 armhf 的真实 pyconfig.h 覆盖 wrapper
-          cp -f "$WORK/root/usr/include/arm-linux-gnueabihf/python2.7/pyconfig.h" \
-                "$WORK/inc/python2.7/pyconfig.h"
-
-          echo ">> resulting include dir:"
-          ls -la "$WORK/inc/python2.7" | head -8
-
-          # 断言 pyconfig.h 确实是 armhf 的（SIZEOF_VOID_P 必须是 4）
-          echo ">> asserting armhf pyconfig.h"
-          grep -E '^#define SIZEOF_VOID_P 4$' "$WORK/inc/python2.7/pyconfig.h"
-          grep -E '^#define SIZEOF_LONG 4$'   "$WORK/inc/python2.7/pyconfig.h"
-
-          echo "$WORK/inc/python2.7" >> "$GITHUB_ENV"
-          echo "PY2ARMHF_INC=$WORK/inc/python2.7" >> "$GITHUB_ENV"
 
       # ------------------------------------------------------------------
       # 3) 编译
