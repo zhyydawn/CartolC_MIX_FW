@@ -385,7 +385,11 @@ jobs:
           # 用 -f 强制添加：本仓库的 .gitignore 是白名单模式（/* 忽略根目录
           # 下的一切），不带 -f 的话 build-logs/ 和 dist/ 会被静默忽略，
           # 导致这一步变成 "nothing to publish"，永远拿不到诊断信息。
-          git add -A -f build-logs dist || true
+          #
+          # B611/FCT/MIX/build 也在列表里 —— 它是本次产出的打包目录，
+          # 设备部署的就是它。不提交的话，远程仓库里的 build/ 会停留在
+          # 上一次本机打包的状态，与本次编译的产物脱节。
+          git add -A -f build-logs dist B611/FCT/MIX/build || true
           git status --short | head -20 || true
           if git diff --cached --quiet; then
             echo ">> nothing to publish"
