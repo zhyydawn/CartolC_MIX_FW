@@ -1,0 +1,6 @@
++ set -eux
++ ARGS='--addon-dir /home/runner/work/CartolC_MIX_FW/CartolC_MIX_FW/B611/FCT/MIX/addon'
++ ARGS='--addon-dir /home/runner/work/CartolC_MIX_FW/CartolC_MIX_FW/B611/FCT/MIX/addon --cc arm-linux-gnueabihf-gcc'
++ ARGS='--addon-dir /home/runner/work/CartolC_MIX_FW/CartolC_MIX_FW/B611/FCT/MIX/addon --cc arm-linux-gnueabihf-gcc --target-arch arm'
++ ARGS='--addon-dir /home/runner/work/CartolC_MIX_FW/CartolC_MIX_FW/B611/FCT/MIX/addon --cc arm-linux-gnueabihf-gcc --target-arch arm --expect-arch ARM'
+/home/runner/work/_temp/c932e06e-fa83-444f-a16e-4973a3356820.sh: line 9: PY2ARMHF_INC: unbound variable

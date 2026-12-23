@@ -1,0 +1,60 @@
++ set -eux
++ ARMHF_DEB=/home/runner/work/_temp/py2armhf/libpython2.7-dev_armhf.deb
++ ARMHF_URL=http://ports.ubuntu.com/ubuntu-ports/pool/universe/p/python2.7/libpython2.7-dev_2.7.18~rc1-2_armhf.deb
++ echo '>> probing http://ports.ubuntu.com/ubuntu-ports/pool/universe/p/python2.7/libpython2.7-dev_2.7.18~rc1-2_armhf.deb'
+>> probing http://ports.ubuntu.com/ubuntu-ports/pool/universe/p/python2.7/libpython2.7-dev_2.7.18~rc1-2_armhf.deb
++ curl -sS -o /dev/null -w 'probe http=%{http_code}\n' --max-time 60 http://ports.ubuntu.com/ubuntu-ports/pool/universe/p/python2.7/libpython2.7-dev_2.7.18~rc1-2_armhf.deb
+probe http=200
++ curl -fsSL --retry 3 --max-time 180 -o /home/runner/work/_temp/py2armhf/libpython2.7-dev_armhf.deb http://ports.ubuntu.com/ubuntu-ports/pool/universe/p/python2.7/libpython2.7-dev_2.7.18~rc1-2_armhf.deb
++ echo '>> curl OK'
+>> curl OK
++ echo '>> 解包 armhf libpython2.7-dev'
+>> 解包 armhf libpython2.7-dev
++ dpkg-deb -x /home/runner/work/_temp/py2armhf/libpython2.7-dev_armhf.deb /home/runner/work/_temp/py2armhf/root
++ echo '>> 包内 pyconfig.h 清单：'
+>> 包内 pyconfig.h 清单：
++ find /home/runner/work/_temp/py2armhf/root/usr/include -name pyconfig.h
++ sort
+/home/runner/work/_temp/py2armhf/root/usr/include/arm-linux-gnueabihf/python2.7/pyconfig.h
+/home/runner/work/_temp/py2armhf/root/usr/include/python2.7/pyconfig.h
++ echo '>> 通用头文件数量：'
+>> 通用头文件数量：
++ find /home/runner/work/_temp/py2armhf/root/usr/include/python2.7 -maxdepth 1 -name '*.h'
++ wc -l
+92
++ cp -r /home/runner/work/_temp/py2armhf/root/usr/include/python2.7 /home/runner/work/_temp/py2armhf/inc/
++ cp -f /home/runner/work/_temp/py2armhf/root/usr/include/arm-linux-gnueabihf/python2.7/pyconfig.h /home/runner/work/_temp/py2armhf/inc/python2.7/pyconfig.h
++ echo '>> resulting include dir:'
+>> resulting include dir:
++ ls -la /home/runner/work/_temp/py2armhf/inc/python2.7
++ head -8
+total 692
+drwxr-xr-x 2 runner runner  4096 Dec 23 07:22 .
+drwxr-xr-x 3 runner runner  4096 Dec 23 07:22 ..
+-rw-r--r-- 1 runner runner 21113 Dec 23 07:22 Python-ast.h
+-rw-r--r-- 1 runner runner  4375 Dec 23 07:22 Python.h
+-rw-r--r-- 1 runner runner 45225 Dec 23 07:22 abstract.h
+-rw-r--r-- 1 runner runner  1099 Dec 23 07:22 asdl.h
+-rw-r--r-- 1 runner runner   230 Dec 23 07:22 ast.h
++ echo '>> asserting armhf pyconfig.h'
+>> asserting armhf pyconfig.h
++ grep -E '^#define SIZEOF_VOID_P 4$' /home/runner/work/_temp/py2armhf/inc/python2.7/pyconfig.h
+#define SIZEOF_VOID_P 4
++ grep -E '^#define SIZEOF_LONG 4$' /home/runner/work/_temp/py2armhf/inc/python2.7/pyconfig.h
+#define SIZEOF_LONG 4
++ echo '>> 补齐 crypt.h（libcrypt-dev, armhf）'
+>> 补齐 crypt.h（libcrypt-dev, armhf）
++ CRYPT_DEB=/home/runner/work/_temp/py2armhf/libcrypt-dev_armhf.deb
++ CRYPT_URL=http://ports.ubuntu.com/ubuntu-ports/pool/main/libx/libxcrypt/libcrypt-dev_4.4.27-1_armhf.deb
++ curl -fsSL --retry 3 --max-time 180 -o /home/runner/work/_temp/py2armhf/libcrypt-dev_armhf.deb http://ports.ubuntu.com/ubuntu-ports/pool/main/libx/libxcrypt/libcrypt-dev_4.4.27-1_armhf.deb
++ mkdir -p /home/runner/work/_temp/py2armhf/crypt
++ dpkg-deb -x /home/runner/work/_temp/py2armhf/libcrypt-dev_armhf.deb /home/runner/work/_temp/py2armhf/crypt
++ cp -f /home/runner/work/_temp/py2armhf/crypt/usr/include/crypt.h /home/runner/work/_temp/py2armhf/inc-extra/
++ echo '>> inc-extra 内容：'
+>> inc-extra 内容：
++ ls /home/runner/work/_temp/py2armhf/inc-extra
+crypt.h
++ echo /home/runner/work/_temp/py2armhf/inc/python2.7
++ echo PY2ARMHF_INC=/home/runner/work/_temp/py2armhf/inc/python2.7
++ echo /home/runner/work/_temp/py2armhf/inc-extra
++ echo PY2ARMHF_INC_EXTRA=/home/runner/work/_temp/py2armhf/inc-extra
