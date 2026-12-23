@@ -17,18 +17,16 @@
 [INFO] 
 [INFO] Python 头文件: /home/runner/work/_temp/py2armhf/inc/python2.7
 [INFO] Python 头文件: /home/runner/work/_temp/py2armhf/inc-extra
-[INFO] 目标 ABI : ARM 32-bit EABI5 hard-float (-march=armv7-a -mfloat-abi=hard)
+[INFO] 目标 ABI : ARM 32-bit EABI5 hard-float (-march=armv7-a -mfpu=vfpv3-d16 -mfloat-abi=hard)
 [INFO] 
 [INFO] pyconfig.h 指针宽度: 4 字节 (32-bit)  OK  [/home/runner/work/_temp/py2armhf/inc/python2.7/pyconfig.h]
 [INFO] 
 [WARN] 跳过（已存在 .so，未指定 --force）: driver/module/rt_capdetect.py
-[ERROR] 编译失败，跳过 driver/module/uel003001.py:
-cc1: error: ‘-mfloat-abi=hard’: selected architecture lacks an FPU
-
-[ERROR] 编译失败，跳过 test_function/MixDevice.py:
-cc1: error: ‘-mfloat-abi=hard’: selected architecture lacks an FPU
-
+[INFO] OK  driver/module/uel003001.py                   -> uel003001.so                 (23536 字节 .so, 内嵌 17146 字节码, 32-bit ARM)
+[INFO] OK  test_function/MixDevice.py                   -> MixDevice.so                 (72688 字节 .so, 内嵌 63895 字节码, 32-bit ARM)
 [INFO] 
 [INFO] ==================================================================
-[INFO] 成功 0 个，失败 2 个
+[INFO] 成功 2 个，失败 0 个
 [INFO] ==================================================================
+[INFO]   driver/module/uel003001.py                     uel003001.so                  23536 B
+[INFO]   test_function/MixDevice.py                     MixDevice.so                  72688 B

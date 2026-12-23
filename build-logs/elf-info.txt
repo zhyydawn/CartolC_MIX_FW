@@ -1,6 +1,6 @@
 ++ date -u +%FT%TZ
-+ echo '### generated at 2026-12-23T07:24:42Z  run=51275515984'
-### generated at 2026-12-23T07:24:42Z  run=51275515984
++ echo '### generated at 2026-12-23T07:26:29Z  run=51275785535'
+### generated at 2026-12-23T07:26:29Z  run=51275785535
 + echo
 
 ++ find B611/FCT/MIX/addon -name '*.so'
@@ -112,8 +112,8 @@ GLIBC_2.4
 --- B611/FCT/MIX/addon/driver/module/relay.so
 + file B611/FCT/MIX/addon/driver/module/relay.so
 B611/FCT/MIX/addon/driver/module/relay.so: ELF 32-bit LSB shared object, ARM, EABI5 version 1 (SYSV), dynamically linked, BuildID[sha1]=96da8256a571b9cb2abba24b14b27e80554a5dc0, stripped
-+ grep NEEDED
 + arm-linux-gnueabihf-readelf -d B611/FCT/MIX/addon/driver/module/relay.so
++ grep NEEDED
  0x00000001 (NEEDED)                     Shared library: [libdl.so.2]
  0x00000001 (NEEDED)                     Shared library: [libm.so.6]
  0x00000001 (NEEDED)                     Shared library: [libc.so.6]
@@ -292,5 +292,31 @@ B611/FCT/MIX/addon/driver/module/sht85.so: ELF 32-bit LSB shared object, ARM, EA
 + grep -oE 'GLIBC_[0-9.]+'
 + sort -u
 GLIBC_2.4
++ echo
+
++ for so in $(find B611/FCT/MIX/addon -name '*.so' | sort)
++ echo '--- B611/FCT/MIX/addon/driver/module/uel003001.so'
+--- B611/FCT/MIX/addon/driver/module/uel003001.so
++ file B611/FCT/MIX/addon/driver/module/uel003001.so
+B611/FCT/MIX/addon/driver/module/uel003001.so: ELF 32-bit LSB shared object, ARM, EABI5 version 1 (SYSV), dynamically linked, BuildID[sha1]=07551bbfb13f9cf3eca7a2fa79d6c02a232bf05b, not stripped
++ arm-linux-gnueabihf-readelf -d B611/FCT/MIX/addon/driver/module/uel003001.so
++ grep NEEDED
++ true
++ arm-linux-gnueabihf-readelf -V B611/FCT/MIX/addon/driver/module/uel003001.so
++ grep -oE 'GLIBC_[0-9.]+'
++ sort -u
++ echo
+
++ for so in $(find B611/FCT/MIX/addon -name '*.so' | sort)
++ echo '--- B611/FCT/MIX/addon/test_function/MixDevice.so'
+--- B611/FCT/MIX/addon/test_function/MixDevice.so
++ file B611/FCT/MIX/addon/test_function/MixDevice.so
+B611/FCT/MIX/addon/test_function/MixDevice.so: ELF 32-bit LSB shared object, ARM, EABI5 version 1 (SYSV), dynamically linked, BuildID[sha1]=1a7af698c0f9bb5631ff0a9214ed86ffdcdd3a68, not stripped
++ arm-linux-gnueabihf-readelf -d B611/FCT/MIX/addon/test_function/MixDevice.so
++ grep NEEDED
++ true
++ arm-linux-gnueabihf-readelf -V B611/FCT/MIX/addon/test_function/MixDevice.so
++ grep -oE 'GLIBC_[0-9.]+'
++ sort -u
 + echo
 
