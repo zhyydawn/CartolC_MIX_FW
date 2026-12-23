@@ -1,6 +1,6 @@
 ++ date -u +%FT%TZ
-+ echo '### generated at 2026-12-23T08:46:36Z  run=51290032354'
-### generated at 2026-12-23T08:46:36Z  run=51290032354
++ echo '### generated at 2026-12-23T08:49:20Z  run=51290523660'
+### generated at 2026-12-23T08:49:20Z  run=51290523660
 + echo
 
 ++ find B611/FCT/MIX/origin/addon B611/FCT/MIX/build -name '*.so'
@@ -200,8 +200,8 @@ B611/FCT/MIX/build/addon/driver/module/rt_eload.so: ELF 32-bit LSB shared object
  0x00000001 (NEEDED)                     Shared library: [libc.so.6]
  0x00000001 (NEEDED)                     Shared library: [ld-linux-armhf.so.3]
 + arm-linux-gnueabihf-readelf -V B611/FCT/MIX/build/addon/driver/module/rt_eload.so
-+ grep -oE 'GLIBC_[0-9.]+'
 + sort -u
++ grep -oE 'GLIBC_[0-9.]+'
 GLIBC_2.4
 + echo
 
@@ -345,8 +345,8 @@ B611/FCT/MIX/origin/addon/driver/module/ads1115.so: ELF 32-bit LSB shared object
  0x00000001 (NEEDED)                     Shared library: [libc.so.6]
  0x00000001 (NEEDED)                     Shared library: [ld-linux-armhf.so.3]
 + arm-linux-gnueabihf-readelf -V B611/FCT/MIX/origin/addon/driver/module/ads1115.so
-+ sort -u
 + grep -oE 'GLIBC_[0-9.]+'
++ sort -u
 GLIBC_2.4
 + echo
 
@@ -562,8 +562,8 @@ B611/FCT/MIX/origin/addon/driver/module/rt_mix_board.so: ELF 32-bit LSB shared o
  0x00000001 (NEEDED)                     Shared library: [libc.so.6]
  0x00000001 (NEEDED)                     Shared library: [ld-linux-armhf.so.3]
 + arm-linux-gnueabihf-readelf -V B611/FCT/MIX/origin/addon/driver/module/rt_mix_board.so
-+ sort -u
 + grep -oE 'GLIBC_[0-9.]+'
++ sort -u
 GLIBC_2.4
 + echo
 
