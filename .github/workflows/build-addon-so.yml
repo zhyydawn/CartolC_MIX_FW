@@ -29,9 +29,19 @@ on:
         type: boolean
         default: false
   push:
+    # 触发范围（刻意不含 .so / .c）：
+    #   *.py   -> 需要重新编译成 .so
+    #   *.json -> 虽不编译，但 build/addon/ 是打包产物，必须重新生成才同步
+    # 排除 .so 是为了避免 CI 自己回传产物时再次触发，形成编译循环。
+    # 同时把参与构建/校验/打包的脚本也纳入触发条件，
+    # 否则改了脚本却不会重新跑流水线。
     paths:
       - 'B611/FCT/MIX/origin/addon/**/*.py'
+      - 'B611/FCT/MIX/origin/addon/**/*.json'
       - 'B611/FCT/MIX/build_addon_so.py'
+      - 'B611/FCT/MIX/build_addon_so.sh'
+      - 'B611/FCT/MIX/verify_addon_so.py'
+      - 'B611/FCT/MIX/package_addon.sh'
       - '.github/workflows/build-addon-so.yml'
 
 permissions:
@@ -279,13 +289,18 @@ jobs:
       # 用仓库自带的 verify_addon_so.py 做纯 Python 的 ELF 校验，
       # 不依赖交叉 binutils，因此任何环境都能跑，且检查项与设备上
       # 既有产物的实测基线严格对齐。
+      #
+      # 注意路径：源码目录已经拆成 origin/addon（原始）与 build/addon
+      # （打包产物），这里必须校验 origin/addon —— 也就是本次刚编译出
+      # .so 的那个目录。早先版本写的是 ./addon，目录拆分后必然报
+      # "目录不存在"，校验形同虚设，CI job 也会红。
       # ------------------------------------------------------------------
       - name: Verify ABI against device baseline
         if: always()
         working-directory: B611/FCT/MIX
         run: |
           set -eux
-          python2.7 verify_addon_so.py ./addon 2>&1 | tee "$RUNNER_TEMP/verify.log"
+          python2.7 verify_addon_so.py ./origin/addon 2>&1 | tee "$RUNNER_TEMP/verify.log"
           exit "${PIPESTATUS[0]}"
 
       - name: Show ELF details of produced .so
@@ -293,35 +308,35 @@ jobs:
         working-directory: B611/FCT/MIX
         run: |
           set -eux
-          echo ">> all .so under addon/ (name + arch):"
-          for so in $(find addon -name '*.so' | sort); do
+          echo ">> all .so under origin/addon/ (name + arch):"
+          for so in $(find origin/addon -name '*.so' | sort); do
             printf '%-46s %s\n' "$so" "$(file -b "$so" | cut -d, -f1-2)"
           done
           echo ""
           echo ">> newly built (this run):"
-          ls -la addon/test_function/MixDevice.so || true
+          ls -la origin/addon/test_function/MixDevice.so || true
           echo ""
           echo ">> file(1) on MixDevice.so:"
-          file addon/test_function/MixDevice.so || true
+          file origin/addon/test_function/MixDevice.so || true
           echo ""
           echo ">> ELF header of MixDevice.so:"
-          arm-linux-gnueabihf-readelf -h addon/test_function/MixDevice.so \
+          arm-linux-gnueabihf-readelf -h origin/addon/test_function/MixDevice.so \
             | grep -E 'Class|Data|Machine|Flags|Type' || true
           echo ""
           echo ">> exported init symbol (must be initMixDevice):"
-          arm-linux-gnueabihf-nm -D --defined-only addon/test_function/MixDevice.so \
+          arm-linux-gnueabihf-nm -D --defined-only origin/addon/test_function/MixDevice.so \
             | grep -E ' init' || true
           echo ""
           echo ">> undefined Python symbols (resolved by interpreter at runtime):"
-          arm-linux-gnueabihf-nm -D -u addon/test_function/MixDevice.so \
+          arm-linux-gnueabihf-nm -D -u origin/addon/test_function/MixDevice.so \
             | grep -E 'PyMarshal_ReadObjectFromString|PyImport_ExecCodeModuleEx|_Py_PackageContext' || true
           echo ""
           echo ">> dynamic dependencies (must NOT include libpython2.7):"
-          arm-linux-gnueabihf-readelf -d addon/test_function/MixDevice.so \
+          arm-linux-gnueabihf-readelf -d origin/addon/test_function/MixDevice.so \
             | grep NEEDED || true
           echo ""
           echo ">> required GLIBC versions (must be <= device glibc):"
-          arm-linux-gnueabihf-readelf -V addon/test_function/MixDevice.so \
+          arm-linux-gnueabihf-readelf -V origin/addon/test_function/MixDevice.so \
             | grep -oE 'GLIBC_[0-9.]+' | sort -u || true
 
       # ------------------------------------------------------------------

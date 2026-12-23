@@ -84,7 +84,7 @@ B611/FCT/MIX/origin/addon/
 ├── driver/module/
 │   ├── __init__.py
 │   ├── uel003001.py          ← 会编译成 uel003001.so
-│   └── rt_capdetect.py      ← 已有 .so，默认跳过
+│   └── rt_capdetect.py      ← 会编译成 rt_capdetect.so
 └── test_function/
     ├── __init__.py
     └── MixDevice.py         ← 会编译成 MixDevice.so
@@ -94,8 +94,12 @@ B611/FCT/MIX/origin/addon/
 
 - **只改 `.py`**。`.so` 是产物，不要手改。
 - `__init__.py` **永远保持 `.py`**，不要变成 `.so`（会破坏包结构）。
-- 已经存在 `.so` 的模块**默认不会被覆盖**（保护既有可用产物）。
-  确实要重编时加 `--force`（见 §4）。
+- `origin/addon/` 里**不放自建的 `.so`** —— 那些是产物，统一放 `dist/`。
+  本地编译时脚本会把新 `.so` 写在 `.py` 旁边，记得用
+  `git rm --cached` 把它从版本控制里摘掉，别提交进 `origin/`。
+- 本地直接跑构建脚本时，已经存在同名 `.so` 的模块**默认不会被覆盖**
+  （保护既有可用产物），确实要重编时加 `--force`（见 §4）。
+  **push 触发的 CI 不受此限制**，会强制重编。
 
 ### 步骤 2 · 推送，触发自动编译
 
@@ -106,7 +110,22 @@ git commit -m "fix(mix): 修正 starlordEnable 的 channel 与 index"
 git push origin main
 ```
 
-push 后 GitHub Actions 自动触发（路径过滤：`B611/FCT/MIX/origin/addon/**/*.py`）。
+push 后 GitHub Actions 自动触发。路径过滤规则（见 `.github/workflows/build-addon-so.yml`
+的 `on.push.paths`）：
+
+| 改动路径 | 是否触发 |
+|---|---|
+| `origin/addon/**/*.py` | ✅ 触发（重新编译成 `.so`） |
+| `origin/addon/**/*.json` | ✅ 触发（配置不进二进制，但 `build/addon/` 需重新打包才同步） |
+| `build_addon_so.py` / `build_addon_so.sh` | ✅ 触发 |
+| `verify_addon_so.py` / `package_addon.sh` | ✅ 触发 |
+| `.github/workflows/build-addon-so.yml` | ✅ 触发 |
+| `origin/addon/**` 下的 `.so` / `.c` | ❌ 不触发（避免 CI 回传产物时自触发循环） |
+| `build/`、`dist/`、`build-logs/` | ❌ 不触发（都是产物目录） |
+
+> **push 触发时 CI 会强制加 `--force`**，即全部 `.py` 重编一遍，不是增量。
+> 手动触发（`workflow_dispatch`）默认**不加** `--force`，已有的 `.so` 会被跳过，
+> 需要重编时要在输入框把 `force` 勾上。
 
 ### 步骤 3 · 等编译（2~4 分钟）
 

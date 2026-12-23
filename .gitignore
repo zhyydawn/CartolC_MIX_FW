@@ -32,6 +32,14 @@ __pycache__/
 # 构建中间产物（生成的 C 源码）
 *.c
 
+# 自建的 .so 不属于 origin/（那里只放原始文件：.py 源码 + 厂商原厂 .so）。
+# 这些模块的产物统一放在 dist/ 与 build/addon/ 下。
+# 本地编译时 build_addon_so.py 会把新 .so 写在 .py 旁边，
+# 下面几条规则防止它们被误提交进 origin/。
+/B611/FCT/MIX/origin/addon/driver/module/rt_capdetect.so
+/B611/FCT/MIX/origin/addon/driver/module/uel003001.so
+/B611/FCT/MIX/origin/addon/test_function/MixDevice.so
+
 # 固件/压缩包等大文件
 *.tgz
 *.tar.gz
