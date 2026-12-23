@@ -257,6 +257,11 @@ sudo apt-get install python2.7 python2.7-dev gcc
 | Actions 页面看不到日志 | job 日志接口要管理员权限 | 看仓库里的 `build-logs/`（已自动回传） |
 | `git pull` 后没有新产物 | `.gitignore` 是白名单模式，`dist/` `build-logs/` 被忽略 | 加 `!/dist/` `!/build-logs/`（放在 `*.c` 规则**之后**） |
 | `git add` 提示 "ignored by one of your .gitignore files" | 同上，新增源文件被白名单挡掉 | 在 `.gitignore` 里为该路径加 `!` 放行行，或 `git add -f` |
+| 改了 `.py` 推送后设备行为没变 | push 触发时没带 `--force`，构建脚本跳过了已存在的 `.so` | workflow 已改为 push 时强制 `--force` |
+| 改了 `.py` 推送后 `.so` 没更新 | 编译目标目录指向了旧的 `addon/` | 编译目标是 `origin/addon/`，产物在 `dist/` |
+| `build/` 里出现 `.c` 文件 | `build_addon_so.py --keep-c` 的产物没被清掉 | `package_addon.sh` 已加 `*.c` 清理 |
+| `build/` 里出现 `.so.bak` | `--force` 覆盖前的备份留在原地 | `package_addon.sh` 已加 `*.so.bak` 清理 |
+| 设备上模块行为与源码不符 | 设备 `/mix/addon/` 里还留着旧的 `.py` / `.pyc` | 部署 `build/addon/` 后清掉设备上的 `.pyc` |
 
 ---
 
