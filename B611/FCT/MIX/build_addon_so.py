@@ -245,7 +245,12 @@ def default_cflags():
 
 # 目标 ABI 参数：与设备上既有 .so 保持一致
 #   ARM 32-bit / EABI5 / hard-float (ld-linux-armhf.so.3)
-ARM_TARGET_CFLAGS = ["-march=armv7-a", "-mfloat-abi=hard"]
+#
+# -mfpu 不能省：单独指定 -march=armv7-a 会把 FPU 选择重置为"无"，
+# 于是 gcc 报 "selected architecture lacks an FPU"。
+# 设备上既有 17 个 .so 的 .ARM.attributes 里 Tag_CPU_arch = "7-A"，
+# Ubuntu armhf 的默认 FPU 是 vfpv3-d16，与之对齐。
+ARM_TARGET_CFLAGS = ["-march=armv7-a", "-mfpu=vfpv3-d16", "-mfloat-abi=hard"]
 
 
 def run(cmd):
