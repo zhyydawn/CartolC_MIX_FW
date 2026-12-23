@@ -1,6 +1,34 @@
 + set -eux
++ '[' -z /home/runner/work/_temp/py2armhf/inc/python2.7 ']'
++ '[' '!' -f /home/runner/work/_temp/py2armhf/inc/python2.7/pyconfig.h ']'
 + ARGS='--addon-dir /home/runner/work/CartolC_MIX_FW/CartolC_MIX_FW/B611/FCT/MIX/addon'
 + ARGS='--addon-dir /home/runner/work/CartolC_MIX_FW/CartolC_MIX_FW/B611/FCT/MIX/addon --cc arm-linux-gnueabihf-gcc'
 + ARGS='--addon-dir /home/runner/work/CartolC_MIX_FW/CartolC_MIX_FW/B611/FCT/MIX/addon --cc arm-linux-gnueabihf-gcc --target-arch arm'
 + ARGS='--addon-dir /home/runner/work/CartolC_MIX_FW/CartolC_MIX_FW/B611/FCT/MIX/addon --cc arm-linux-gnueabihf-gcc --target-arch arm --expect-arch ARM'
-/home/runner/work/_temp/c932e06e-fa83-444f-a16e-4973a3356820.sh: line 9: PY2ARMHF_INC: unbound variable
++ ARGS='--addon-dir /home/runner/work/CartolC_MIX_FW/CartolC_MIX_FW/B611/FCT/MIX/addon --cc arm-linux-gnueabihf-gcc --target-arch arm --expect-arch ARM --include-dir /home/runner/work/_temp/py2armhf/inc/python2.7'
++ '[' -n /home/runner/work/_temp/py2armhf/inc-extra ']'
++ ARGS='--addon-dir /home/runner/work/CartolC_MIX_FW/CartolC_MIX_FW/B611/FCT/MIX/addon --cc arm-linux-gnueabihf-gcc --target-arch arm --expect-arch ARM --include-dir /home/runner/work/_temp/py2armhf/inc/python2.7 --include-dir /home/runner/work/_temp/py2armhf/inc-extra'
++ '[' '' = true ']'
++ ARGS='--addon-dir /home/runner/work/CartolC_MIX_FW/CartolC_MIX_FW/B611/FCT/MIX/addon --cc arm-linux-gnueabihf-gcc --target-arch arm --expect-arch ARM --include-dir /home/runner/work/_temp/py2armhf/inc/python2.7 --include-dir /home/runner/work/_temp/py2armhf/inc-extra --keep-c'
++ python2.7 build_addon_so.py --addon-dir /home/runner/work/CartolC_MIX_FW/CartolC_MIX_FW/B611/FCT/MIX/addon --cc arm-linux-gnueabihf-gcc --target-arch arm --expect-arch ARM --include-dir /home/runner/work/_temp/py2armhf/inc/python2.7 --include-dir /home/runner/work/_temp/py2armhf/inc-extra --keep-c
+[INFO] addon 目录 : /home/runner/work/CartolC_MIX_FW/CartolC_MIX_FW/B611/FCT/MIX/addon
+[INFO] 目标编译器 : arm-linux-gnueabihf-gcc
+[INFO] 待编译文件 : 3 个
+[INFO] 
+[INFO] Python 头文件: /home/runner/work/_temp/py2armhf/inc/python2.7
+[INFO] Python 头文件: /home/runner/work/_temp/py2armhf/inc-extra
+[INFO] 目标 ABI : ARM 32-bit EABI5 hard-float (-march=armv7-a -mfloat-abi=hard)
+[INFO] 
+[INFO] pyconfig.h 指针宽度: 4 字节 (32-bit)  OK  [/home/runner/work/_temp/py2armhf/inc/python2.7/pyconfig.h]
+[INFO] 
+[WARN] 跳过（已存在 .so，未指定 --force）: driver/module/rt_capdetect.py
+[ERROR] 编译失败，跳过 driver/module/uel003001.py:
+cc1: error: ‘-mfloat-abi=hard’: selected architecture lacks an FPU
+
+[ERROR] 编译失败，跳过 test_function/MixDevice.py:
+cc1: error: ‘-mfloat-abi=hard’: selected architecture lacks an FPU
+
+[INFO] 
+[INFO] ==================================================================
+[INFO] 成功 0 个，失败 2 个
+[INFO] ==================================================================
