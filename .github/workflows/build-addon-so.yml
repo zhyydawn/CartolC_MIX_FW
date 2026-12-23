@@ -277,7 +277,8 @@ jobs:
         working-directory: B611/FCT/MIX
         run: |
           set -eux
-          python2.7 verify_addon_so.py ./addon
+          python2.7 verify_addon_so.py ./addon 2>&1 | tee "$RUNNER_TEMP/verify.log"
+          exit "${PIPESTATUS[0]}"
 
       - name: Show ELF details of produced .so
         if: always()
@@ -333,15 +334,18 @@ jobs:
           set -ux
           mkdir -p build-logs dist
 
-          for f in compile.log fetch.log; do
+          for f in compile.log fetch.log verify.log; do
             src="$RUNNER_TEMP/$f"
             [ -f "$src" ] && cp -f "$src" "build-logs/$f" || true
           done
           [ -f "$RUNNER_TEMP/py2armhf/fetch.log" ] && \
             cp -f "$RUNNER_TEMP/py2armhf/fetch.log" build-logs/fetch.log || true
 
-          # 新产物
-          cp -f B611/FCT/MIX/addon/test_function/MixDevice.so dist/ 2>/dev/null || true
+          # 新产物（本次编译出来的所有 .so，不只是 MixDevice）
+          for so in B611/FCT/MIX/addon/driver/module/uel003001.so \
+                   B611/FCT/MIX/addon/test_function/MixDevice.so; do
+            [ -f "$so" ] && cp -f "$so" "dist/$(basename "$so")" || true
+          done
           cp -f B611/FCT/MIX/addon/test_function/MixDevice.c dist/ 2>/dev/null || true
 
           # ELF 详细信息

@@ -114,10 +114,18 @@ def read_elf(path):
 
 
 def glibc_versions(path):
-    """提取 .so 引用的 GLIBC_x.y 版本号。"""
+    """提取 .so 引用的 GLIBC_x.y 版本号。
+
+    py2 的 re 对 bytes 模式可以隐式工作，py3 不行，所以这里显式用
+    bytes 模式匹配，再解成 str —— 让脚本在 py2.7 和 py3 下都能跑。
+    """
     with open(path, "rb") as f:
         d = f.read()
-    return set(m.decode() for m in re.findall(r"GLIBC_([0-9.]+)\x00", d))
+    found = re.findall(br"GLIBC_([0-9.]+)\x00", d)
+    if not found:
+        # 退化：某些工具链会在版本名后不跟 \0
+        found = re.findall(br"GLIBC_([0-9.]+)", d)
+    return set(m.decode("ascii") for m in found)
 
 
 def vtuple(s):
@@ -179,7 +187,10 @@ def main(argv):
         # ELFCLASS: e_ident[4] == 1 表示 32-bit（ET_DYN=3 是共享库类型，
         # 不是 64-bit 标志，容易看错）
         with open(p, "rb") as f:
-            ei_class = ord(f.read(5)[4])
+            ei_class_raw = f.read(5)[4]
+        # py2 里是 1 字节 str，py3 里是 int —— 统一成 int
+        ei_class = ord(ei_class_raw) if not isinstance(ei_class_raw, int) \
+            else ei_class_raw
         bits = "32-bit" if ei_class == 1 else "64-bit"
         if ei_class != 1:
             issues.append("ELF class=%d (期望 32-bit)" % ei_class)
