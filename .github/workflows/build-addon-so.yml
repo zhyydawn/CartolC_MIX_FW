@@ -386,10 +386,24 @@ jobs:
           # 下的一切），不带 -f 的话 build-logs/ 和 dist/ 会被静默忽略，
           # 导致这一步变成 "nothing to publish"，永远拿不到诊断信息。
           #
-          # B611/FCT/MIX/build 也在列表里 —— 它是本次产出的打包目录，
-          # 设备部署的就是它。不提交的话，远程仓库里的 build/ 会停留在
-          # 上一次本机打包的状态，与本次编译的产物脱节。
-          git add -A -f build-logs dist B611/FCT/MIX/build || true
+          # B611/FCT/MIX/build 也要提交 —— 它是本次产出的打包目录，
+          # 设备部署的就是它。
+          #
+          # 注意只加具体文件，不加整个目录：CI 编译时会在 origin/addon/ 里
+          # 留下 .c（--keep-c）和 .so.bak（--force 的备份），package_addon.sh
+          # 已经把 build/ 清干净了，但 origin/ 里的这些中间产物不能进仓库。
+          git add -A -f build-logs dist || true
+          # 只加打包目录里的正式产物：.so、必须保留的 .py、配置和
+          # i2cdetect（无扩展名的 ARM 可执行文件）
+          # （package_addon.sh 已经清掉 .c/.pyc/.bak，这里再兜一层底，
+          #   防止清理逻辑改动后把中间产物提交进仓库）
+          ( cd B611/FCT/MIX/build/addon 2>/dev/null && \
+            find . -type f \( -name '*.so' -o -name '*.py' -o -name '*.json' \
+                             -o -name 'i2cdetect' \) \
+              -exec git add -f {} + ) || true
+          # 清掉 origin/ 里 CI 产生的中间产物，避免污染原始目录
+          find B611/FCT/MIX/origin -name '*.c' -delete 2>/dev/null || true
+          find B611/FCT/MIX/origin -name '*.so.bak' -delete 2>/dev/null || true
           git status --short | head -20 || true
           if git diff --cached --quiet; then
             echo ">> nothing to publish"

@@ -115,9 +115,14 @@ Actions 会依次做：
 1. 装交叉工具链 + Python 2.7
 2. 工具链自检（编一个探针程序验证 sysroot 完整）
 3. 拉 **armhf** 的 Python 2.7 头文件（含 `pyconfig.h`）+ `libcrypt-dev`
-4. `.py` → marshal 字节码 → 交叉编译 → `.so`
+4. `origin/addon/**/*.py` → marshal 字节码 → 交叉编译 → `.so`
 5. ABI 校验（架构 / 浮点 / init 符号 / libpython / GLIBC）
-6. **把日志和产物 commit 回仓库**
+6. 跑 `package_addon.sh` 生成 `build/addon/` 打包目录
+7. **把日志、产物、打包目录 commit 回仓库**
+
+> 第 6 步在 CI 里也执行，所以**远程仓库的 `build/addon/` 本身就是可部署的**。
+> 本地再跑一次 `package_addon.sh` 是为了用本机的 `dist/` 覆盖它 —— 两者
+> 应当完全一致，可以直接对比。
 
 ### 步骤 4 · 取产物
 
@@ -130,8 +135,10 @@ git pull
 
 | 路径 | 内容 |
 |---|---|
+| `build/addon/` | **打包好的部署目录**（19 个 `.so` + 4 个 `__init__.py`，无 `.pyc`） |
 | `dist/MixDevice.so` | 新编译的 MixDevice 扩展 |
 | `dist/uel003001.so` | 新编译的 uel003001 扩展 |
+| `dist/rt_capdetect.so` | 新编译的 rt_capdetect 扩展 |
 | `dist/MixDevice.c` | 生成的 C 源码（排查用） |
 | `build-logs/compile.log` | 完整编译日志 |
 | `build-logs/fetch.log` | 头文件获取日志 |
@@ -142,19 +149,25 @@ git pull
 > GitHub 的 job 日志接口对非管理员账号返回 403，未认证 REST 配额只有 60 次/小时，
 > 两条路都不适合自动化诊断。commit 回仓库后，任何能 clone 的人都能直接拿到日志和产物。
 
-### 步骤 5 · 部署到设备
+### 步骤 5 · 打包并部署到设备
 
-```bash
-cd /Users/yingyuan/Desktop/B610_611
-
-本地打包（把 `origin/` + `dist/` 合成 `build/`）：
+CI 跑完后先在本地打包（把 `origin/` + `dist/` 合成 `build/`）：
 
 ```bash
 cd B611/FCT/MIX
 ./package_addon.sh --verify      # 打包 + ABI 自检
 ```
 
-整个 `build/addon/` 传到设备：
+`package_addon.sh` 做四件事：
+
+| 步骤 | 动作 |
+|---|---|
+| 1 | `origin/addon/` → `build/addon/` 整体复制 |
+| 2 | 从 `dist/` 取自建的 `.so` 放进对应位置 |
+| 3 | 删除所有 `.pyc` / `__pycache__` |
+| 4 | 删除已被同名 `.so` 取代的 `.py`（`__init__.py` 保留） |
+
+然后整个 `build/addon/` 传到设备：
 
 ```bash
 cd B611/FCT/MIX

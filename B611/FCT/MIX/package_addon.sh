@@ -148,16 +148,25 @@ else
 fi
 
 # ---------------------------------------------------------------------------
-# 3) 清理字节码缓存
+# 3) 清理字节码缓存与构建中间产物
+#
+# 需要清掉的三类：
+#   .pyc / .pyo / __pycache__  —— Python 字节码缓存
+#   *.c                        —— build_addon_so.py --keep-c 生成的 C 源码
+#                                  （排查用，不该进部署包）
+#   *.so.bak                   —— --force 覆盖前的备份
+#                                  （CI 编译时产生，同样不该进部署包）
 # ---------------------------------------------------------------------------
-log_step "删除字节码缓存 (.pyc / __pycache__)"
+log_step "删除字节码缓存与构建中间产物 (.pyc / __pycache__ / *.c / *.so.bak)"
 
 if [ "$DRY_RUN" = "1" ]; then
-    find "$BUILD_ADDON" \( -name '*.pyc' -o -name '*.pyo' -o -name '__pycache__' \) \
+    find "$BUILD_ADDON" \( -name '*.pyc' -o -name '*.pyo' -o -name '__pycache__' \
+                          -o -name '*.c' -o -name '*.so.bak' \) \
         2>/dev/null | sed "s|^$BUILD_ADDON|  [dry-run] rm |" || true
 else
     find "$BUILD_ADDON" \( -name '*.pyc' -o -name '*.pyo' \) -delete
     find "$BUILD_ADDON" -type d -name '__pycache__' -prune -exec rm -rf {} + 2>/dev/null || true
+    find "$BUILD_ADDON" \( -name '*.c' -o -name '*.so.bak' \) -delete
 fi
 
 # ---------------------------------------------------------------------------
